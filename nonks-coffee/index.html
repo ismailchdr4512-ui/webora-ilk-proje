@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nonK's Coffee Patisserie · Menü</title>
+<meta name="description" content="nonK's Coffee Patisserie, Modern Evler, Isparta. Kahvaltı, tatlılar ve kahveler. Her gün 09:30 – 24:00.">
+<meta name="theme-color" content="#2b1d14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bean:#2b1d14;
+    --bean-2:#4a3628;
+    --milk:#faf6f0;
+    --foam:#f1e9de;
+    --line:#e3d7c8;
+    --muted:#8a7766;
+    --pist:#7d8f4e;
+    --cherry:#a8442f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--milk);color:var(--bean);font-family:Figtree,system-ui,sans-serif;font-size:16px;line-height:1.5}
+  a{color:inherit}
+  .serif{font-family:"Young Serif",Georgia,serif;font-weight:400}
+  .shell{max-width:560px;margin:0 auto;padding:0 18px}
+
+  .demo{background:var(--bean);color:#d8c9b8;font-size:12px;text-align:center;padding:7px 14px}
+  .demo b{color:#fff;font-weight:600}
+
+  /* top */
+  .top{padding:30px 0 22px;text-align:center}
+  .mark{width:64px;height:64px;border-radius:50%;background:var(--bean);color:var(--milk);display:grid;place-items:center;margin:0 auto 14px;font-family:"Young Serif",serif;font-size:24px}
+  .top h1{font-size:34px;line-height:1.05}
+  .top .sub{font-size:12px;letter-spacing:.24em;color:var(--muted);margin-top:6px;font-weight:600}
+  .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;font-size:13px}
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:var(--foam);font-weight:600}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+  .pill.open i{background:var(--pist)}
+  .pill.closed i{background:var(--cherry)}
+  .stars{color:var(--cherry)}
+
+  /* tabs */
+  .tabs{position:sticky;top:0;z-index:10;background:rgba(250,246,240,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .tabs .shell{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+  .tabs .shell::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--bean-2)}
+  .tabs a.on{background:var(--bean);color:var(--milk);border-color:var(--bean)}
+
+  /* favorites */
+  .fav{margin:22px 0 6px;background:var(--bean);color:var(--milk);border-radius:14px;padding:20px}
+  .fav .k{font-size:11px;letter-spacing:.2em;color:#c9b29c;font-weight:700}
+  .fav h2{font-size:24px;margin:6px 0 4px}
+  .fav p{font-size:14px;color:#d8c9b8}
+  .fav .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .fav .card{background:#3a2a1f;border-radius:10px;padding:14px}
+  .fav .card b{font-family:"Young Serif",serif;font-weight:400;font-size:19px;display:block}
+  .fav .card span{font-size:12.5px;color:#c9b29c}
+
+  /* menu */
+  .cat{padding:30px 0 6px;scroll-margin-top:64px}
+  .cat-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--bean);padding-bottom:8px}
+  .cat-h h2{font-size:26px}
+  .tag{font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--muted);border:1px dashed var(--muted);padding:3px 7px;border-radius:3px;white-space:nowrap}
+  .items{list-style:none}
+  .items li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .items h3{font-size:16.5px;font-weight:700}
+  .items h3 .badge{font-size:10.5px;letter-spacing:.1em;color:var(--pist);margin-left:6px;font-weight:700;vertical-align:2px}
+  .items p{grid-column:1;font-size:13.5px;color:var(--muted)}
+  .items .pr{grid-row:1;grid-column:2;font-weight:700;color:#c2b3a3;font-variant-numeric:tabular-nums}
+
+  .note{font-size:13px;color:var(--muted);margin-top:12px}
+
+  /* info */
+  .info{margin:36px 0 0;border-top:1px solid var(--line);padding:26px 0 0}
+  .info h2{font-size:24px;margin-bottom:12px}
+  .info dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:15px}
+  .info dt{color:var(--muted);font-weight:600}
+  .info dd{font-weight:600}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+  .btn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--bean)}
+  .btn-solid{background:var(--bean);color:var(--milk)}
+  .btn-line{color:var(--bean)}
+  .map{margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--foam)}
+  .map iframe{width:100%;height:100%;border:0;display:block;filter:sepia(.2) saturate(.8)}
+
+  /* qr pitch */
+  .qr{margin:34px 0 0;border:1.5px dashed var(--muted);border-radius:14px;padding:20px;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+  .qr .box{width:96px;height:96px;border-radius:8px;background:
+     linear-gradient(90deg,var(--bean) 0 22%,transparent 22% 78%,var(--bean) 78%) top/100% 22% no-repeat,
+     linear-gradient(90deg,var(--bean) 0 22%,transparent 22%) bottom/100% 22% no-repeat,
+     repeating-linear-gradient(45deg,var(--foam) 0 6px,#e4d8c8 6px 12px);border:1px solid var(--line)}
+  .qr b{display:block;font-size:15px}
+  .qr p{font-size:13.5px;color:var(--muted);margin-top:4px}
+
+  footer{text-align:center;font-size:13px;color:var(--muted);padding:34px 0 40px}
+  footer a{color:var(--bean);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>QR menü demosu</b> · Webora tarafından nonK's Coffee Patisserie için hazırlanmıştır. Ürünler ve fiyatlar örnektir.</div>
+
+<div class="shell top">
+  <div class="mark">nK</div>
+  <h1 class="serif">nonK's</h1>
+  <div class="sub">COFFEE · PATISSERIE</div>
+  <div class="meta">
+    <span class="pill" id="status"><i></i><span>Saatler yükleniyor</span></span>
+    <span class="pill"><span class="stars">★</span> 4.4 · 193 Google yorumu</span>
+  </div>
+</div>
+
+<nav class="tabs">
+  <div class="shell">
+    <a href="#tatlilar" class="on">Tatlılar</a>
+    <a href="#kahvalti">Kahvaltı</a>
+    <a href="#kahveler">Kahveler</a>
+    <a href="#soguk">Soğuk içecekler</a>
+    <a href="#bilgi">Bilgi</a>
+  </div>
+</nav>
+
+<main class="shell">
+
+  <div class="fav">
+    <div class="k">MİSAFİRLERİN FAVORİLERİ</div>
+    <h2 class="serif">Google yorumlarında en çok övülenler</h2>
+    <p>Tatlılar ve kahvaltı, nonK's'ın en çok konuşulan tarafı.</p>
+    <div class="row">
+      <div class="card"><b>Profiterol</b><span>Tatlılar</span></div>
+      <div class="card"><b>Brownie</b><span>Tatlılar</span></div>
+    </div>
+  </div>
+
+  <section class="cat" id="tatlilar">
+    <div class="cat-h"><h2 class="serif">Tatlılar</h2><span class="tag">ÖRNEK FİYAT</span></div>
+    <ul class="items">
+      <li><h3>Profiterol <span class="badge">FAVORİ</span></h3><span class="pr">₺ —</span><p>Açıklama işletmeyle birlikte yazılacak.</p></li>
+      <li><h3>Brownie <span class="badge">FAVORİ</span></h3><span class="pr">₺ —</span><p>Açıklama işletmeyle birlikte yazılacak.</p></li>
+      <li><h3>Örnek tatlı</h3><span class="pr">₺ —</span><p>Menüdeki diğer tatlılar buraya eklenecek.</p></li>
+      <li><h3>Örnek pasta dilimi</h3><span class="pr">₺ —</span><p>Menüdeki diğer tatlılar buraya eklenecek.</p></li>
+    </ul>
+  </section>
+
+  <section class="cat" id="kahvalti">
+    <div class="cat-h"><h2 class="serif">Kahvaltı</h2><span class="tag">ÖRNEK</span></div>
+    <ul class="items">
+      <li><h3>Örnek kahvaltı tabağı</h3><span class="pr">₺ —</span><p>Kahvaltı menüsü işletmeden alınıp eklenecek.</p></li>
+      <li><h3>Örnek serpme kahvaltı</h3><span class="pr">₺ —</span><p>Kahvaltı menüsü işletmeden alınıp eklenecek.</p></li>
+      <li><h3>Örnek tost / sandviç</h3><span class="pr">₺ —</span><p>Kahvaltı menüsü işletmeden alınıp eklenecek.</p></li>
+    </ul>
+  </section>
+
+  <section class="cat" id="kahveler">
+    <div class="cat-h"><h2 class="serif">Kahveler</h2><span class="tag">ÖRNEK</span></div>
+    <ul class="items">
+      <li><h3>Türk kahvesi</h3><span class="pr">₺ —</span><p>Örnek ürün, menüyle netleştirilecek.</p></li>
+      <li><h3>Espresso</h3><span class="pr">₺ —</span><p>Örnek ürün, menüyle netleştirilecek.</p></li>
+      <li><h3>Latte</h3><span class="pr">₺ —</span><p>Örnek ürün, menüyle netleştirilecek.</p></li>
+      <li><h3>Filtre kahve</h3><span class="pr">₺ —</span><p>Örnek ürün, menüyle netleştirilecek.</p></li>
+    </ul>
+  </section>
+
+  <section class="cat" id="soguk">
+    <div class="cat-h"><h2 class="serif">Soğuk içecekler</h2><span class="tag">ÖRNEK</span></div>
+    <ul class="items">
+      <li><h3>Ice latte</h3><span class="pr">₺ —</span><p>Örnek ürün, menüyle netleştirilecek.</p></li>
+      <li><h3>Limonata</h3><span class="pr">₺ —</span><p>Örnek ürün, menüyle netleştirilecek.</p></li>
+    </ul>
+    <p class="note">Ürün adları ve fiyatlar örnektir. Gerçek menü işletmeden alınıp yüklenecek. Fiyat değişince menü aynı gün güncellenir.</p>
+  </section>
+
+  <section class="info" id="bilgi">
+    <h2 class="serif">nonK's'a uğrayın</h2>
+    <dl>
+      <dt>Adres</dt><dd>Modern Evler, 3102. Sk. No:41, Isparta</dd>
+      <dt>Saatler</dt><dd>Her gün 09:30 – 24:00</dd>
+      <dt>Telefon</dt><dd>0551 724 22 52</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn btn-solid" href="https://wa.me/905517242252?text=Merhaba%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-line" href="tel:+905517242252">Ara</a>
+    </div>
+    <a class="btn btn-line" style="margin-top:8px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=nonK%27s+Coffee+Patisserie+Modern+Evler+Isparta">Yol tarifi al</a>
+    <div class="map">
+      <iframe loading="lazy" title="Harita" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=nonK%27s%20Coffee%20Patisserie%2C%20Modern%20Evler%2C%203102.%20Sk.%20No%3A41%2C%20Isparta&z=16&output=embed"></iframe>
+    </div>
+  </section>
+
+  <div class="qr">
+    <div class="box" aria-hidden="true"></div>
+    <div>
+      <b>Masadaki QR kodu bu sayfayı açar</b>
+      <p>Her masaya nonK's logolu bir QR kartı konur. Misafir telefonla okutur, menü saniyesinde açılır. Uygulama indirmek gerekmez.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © nonK's Coffee Patisserie · Isparta<br>
+  QR menü &amp; web tasarım: <a href="https://webora.net.tr" target="_blank" rel="noopener">Webora</a>
+</footer>
+
+<script>
+(function(){
+  // her gün 09:30 - 24:00
+  var now;
+  try{
+    var p = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+    var o = {}; p.forEach(function(x){o[x.type]=x.value});
+    now = (parseInt(o.hour,10)%24)*60+parseInt(o.minute,10);
+  }catch(e){ var d=new Date(); now=d.getHours()*60+d.getMinutes(); }
+  var el = document.getElementById("status"), t = el.querySelector("span");
+  if(now >= 570){ el.classList.add("open"); t.textContent = "Şu an açık · 24:00'e kadar"; }
+  else { el.classList.add("closed"); t.textContent = "Şu an kapalı · 09:30'da açılır"; }
+
+  // aktif sekme
+  var tabs = [].slice.call(document.querySelectorAll(".tabs a"));
+  var secs = tabs.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = 0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop <= y) idx = i; });
+    tabs.forEach(function(a,i){ a.classList.toggle("on", i===idx); });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
