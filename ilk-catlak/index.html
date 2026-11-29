@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>İlk Çatlak Kavurmahanesi</title>
+<meta name="description" content="Alsancak, İzmir'de nitelikli kahve kavurmahanesi. Haftalık taze kavrum, çekirdek ve öğütülmüş kahve siparişi, demleme hesaplayıcı ve cupping atölyeleri.">
+<meta property="og:title" content="İlk Çatlak · Kahve Kavurmahanesi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Karla:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#c98f5c; --fg:#24140b; --soft:color-mix(in srgb,var(--fg) 14%,transparent); --dim:color-mix(in srgb,var(--fg) 66%,transparent);
+  --fire:#e8461e; --on-fire:#fff7ef; --paper:#f7efe4; --ink:#1c120c;
+  --wdth:110; --wght:760;
+  --f-display:"Anybody", "Arial Narrow", system-ui, sans-serif;
+  --f-body:"Karla", system-ui, sans-serif;
+  --f-mono:"Space Mono", ui-monospace, monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--f-body);transition:background .35s,color .35s}
+img{max-width:100%}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,*{transition:none!important}}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:16px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:.92;font-variation-settings:"wdth" var(--wdth);font-weight:var(--wght);text-transform:uppercase;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,7vw,5rem)}
+h3{font-size:1.4rem;line-height:1}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
+.mono{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.04em}
+.label{font:700 .72rem var(--f-mono);letter-spacing:.16em;text-transform:uppercase}
+section{padding-block:88px;display:grid;gap:40px;scroll-margin-top:64px}
+.rule{border:0;border-top:2px solid var(--fg);margin:0}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);transition:background .35s;border-bottom:2px solid var(--fg)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:12px}
+.nav .logo{font:800 1.05rem var(--f-display);font-variation-settings:"wdth" 130;text-transform:uppercase;text-decoration:none;letter-spacing:.02em}
+.nav .links{display:flex;gap:22px;font-weight:700;font-size:.92rem}
+.nav .links a{text-decoration:none}
+.nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.nav .links{display:none}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--fg);cursor:pointer;background:transparent}
+.pill.fire{background:var(--fire);border-color:var(--fire);color:var(--on-fire)}
+.pill:hover{transform:translateY(-1px)}
+
+/* hero */
+.hero{padding-block:36px 24px;display:grid;gap:28px}
+.word{font-family:var(--f-display);text-transform:uppercase;line-height:.8;margin:0;font-size:clamp(4rem,17vw,15rem);font-variation-settings:"wdth" var(--wdth);font-weight:var(--wght);letter-spacing:-.03em;transition:font-variation-settings .35s,font-weight .35s;overflow-wrap:anywhere}
+.word span{color:var(--fire)}
+.hero-sub{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end}
+@media (max-width:860px){.hero-sub{grid-template-columns:1fr}}
+.hero-sub .lead{font-size:1.2rem;max-width:44ch}
+
+/* roast console */
+.console{display:grid;grid-template-columns:.9fr 1.1fr;gap:2px;background:var(--fg);border:2px solid var(--fg);border-radius:22px;overflow:hidden}
+@media (max-width:860px){.console{grid-template-columns:1fr}}
+.pane{background:var(--bg);padding:26px;display:grid;gap:18px;align-content:start;transition:background .35s;min-width:0}
+.dial-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.level{font:800 2.4rem/1 var(--f-display);text-transform:uppercase;font-variation-settings:"wdth" var(--wdth);font-weight:var(--wght)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:99px;background:linear-gradient(90deg,#c9cfa2,#d9b27a 30%,#a3602f 60%,#4a2a17 82%,#1b110c);border:2px solid var(--fg)}
+input[type=range]::-moz-range-track{height:14px;border-radius:99px;background:linear-gradient(90deg,#c9cfa2,#d9b27a 30%,#a3602f 60%,#4a2a17 82%,#1b110c);border:2px solid var(--fg)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--fire);border:3px solid var(--paper);margin-top:-10px;box-shadow:0 2px 8px rgb(0 0 0 / .35)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--fire);border:3px solid var(--paper)}
+.ticks{display:flex;justify-content:space-between}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{display:grid;gap:4px;border-top:2px solid var(--fg);padding-top:10px}
+.stat b{font:700 1.5rem var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.notes{display:flex;flex-wrap:wrap;gap:8px}
+.note{padding:6px 12px;border-radius:99px;background:var(--fg);color:var(--bg);font-weight:700;font-size:.9rem;transition:background .35s,color .35s}
+.curve{width:100%;height:auto;display:block}
+.curve text{font:10px var(--f-mono);fill:var(--fg)}
+.curve .grid line{stroke:var(--soft);stroke-width:1}
+.curve .axis{stroke:var(--fg);stroke-width:1.5}
+
+/* bags rail */
+.rail-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,300px);gap:18px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory;scrollbar-color:var(--fg) transparent}
+.bag{scroll-snap-align:start;background:var(--paper);color:var(--ink);border-radius:20px 20px 8px 8px;display:grid;grid-template-rows:auto auto 1fr auto;overflow:hidden;border:2px solid var(--ink)}
+.bag-top{height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 7px);opacity:.85}
+.bag-main{padding:20px 20px 12px;display:grid;gap:10px}
+.bag h3{font-size:2rem;font-variation-settings:"wdth" 80;font-weight:800}
+.bag .origin{font:700 .72rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fire)}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font:.78rem var(--f-mono)}
+.spec span:nth-child(odd){opacity:.6}
+.rl{height:10px;border-radius:99px;background:linear-gradient(90deg,#c9cfa2,#d9b27a 30%,#a3602f 60%,#4a2a17 82%,#1b110c);position:relative;border:1.5px solid var(--ink)}
+.rl i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--fire);border:2px solid var(--paper);transform:translate(-50%,-50%)}
+.cup{padding:0 20px;font-size:.95rem}
+.bag-foot{padding:14px 20px 18px;display:grid;gap:10px;border-top:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+.price{display:flex;justify-content:space-between;align-items:baseline}
+.price b{font:700 1.35rem var(--f-mono)}
+.bag select{font:600 .9rem var(--f-body);padding:9px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);width:100%}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qty button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:1.2rem;cursor:pointer}
+.qty output{font:700 1.1rem var(--f-mono)}
+.qty .add{flex:1;width:auto;border-radius:99px;background:var(--ink);color:var(--paper);font-size:.95rem}
+
+/* cart bar */
+.cart{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;max-width:760px;margin-inline:auto;background:var(--ink);color:var(--paper);border-radius:18px;padding:12px 12px 12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 18px 40px rgb(0 0 0 / .35)}
+.cart .sum{display:grid;line-height:1.25;min-width:0}
+.cart .sum b{font:700 1.1rem var(--f-mono)}
+.cart .sum span{font-size:.82rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* brew */
+.brew{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--fg);border:2px solid var(--fg);border-radius:22px;overflow:hidden}
+@media (max-width:860px){.brew{grid-template-columns:1fr}}
+.methods{display:flex;flex-wrap:wrap;gap:8px}
+.methods button{padding:10px 16px;border-radius:99px;border:2px solid var(--fg);background:transparent;font-weight:700;cursor:pointer}
+.methods button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.cups{display:flex;align-items:center;gap:14px}
+.cups button{width:44px;height:44px;border-radius:50%;border:2px solid var(--fg);background:transparent;font-size:1.3rem;font-weight:700;cursor:pointer}
+.cups output{font:700 2rem var(--f-mono);min-width:2ch;text-align:center}
+.recipe{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.recipe div{display:grid;gap:2px;border-top:2px solid var(--fg);padding-top:10px}
+.recipe b{font:700 clamp(1.6rem,4vw,2.4rem) var(--f-mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tip{padding:14px 16px;border-radius:14px;background:var(--soft);font-size:.95rem}
+
+/* cupping & sub */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.block{border:2px solid var(--fg);border-radius:22px;padding:28px;display:grid;gap:16px;align-content:start}
+.block.inv{background:var(--fg);color:var(--bg)}
+.block.inv .pill{border-color:var(--bg)}
+.block ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.when{font:700 1.8rem var(--f-mono);letter-spacing:-.03em}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+.kv{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px;border-bottom:2px solid var(--fg)}
+.kv span:last-child{font-weight:700;user-select:all}
+footer{padding-block:28px 120px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Ana menü">
+  <div class="wrap">
+    <a class="logo" href="#top">İlk Çatlak</a>
+    <div class="links"><a href="#kavrum">Kavrum</a><a href="#cekirdekler">Bu hafta</a><a href="#demleme">Demleme</a><a href="#atolye">Atölye</a><a href="#iletisim">İletişim</a></div>
+    <a class="pill fire" href="#cekirdekler">Sipariş</a>
+  </div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <span class="label">Kahve kavurmahanesi · Alsancak, İzmir · Her salı ve cuma kavrum</span>
+    <h1 class="word">İlk<br>Çatlak<span>.</span></h1>
+    <div class="hero-sub">
+      <p class="lead">Çekirdek 196 °C civarında ilk kez çatlar. O andan sonra geçen her saniye fincandaki tadı değiştirir. Aşağıdaki kadranı çevirin, farkı görün.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="pill fire" href="#cekirdekler">Bu haftanın kavrumları</a><a class="pill" href="#demleme">Demleme hesaplayıcı</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="kavrum" style="padding-top:24px">
+    <div class="console">
+      <div class="pane">
+        <div class="dial-row"><span class="label">Kavrum derecesi</span><span class="mono" id="agtron">Agtron 58</span></div>
+        <div class="level" id="level">Orta</div>
+        <div>
+          <input type="range" id="roast" min="0" max="100" value="55" aria-label="Kavrum derecesi">
+          <div class="ticks mono"><span>Açık</span><span>Orta</span><span>Koyu</span></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="mono">Çıkış</span><b id="drop">215°</b></div>
+          <div class="stat"><span class="mono">Gelişim</span><b id="dev">1:52</b></div>
+          <div class="stat"><span class="mono">Toplam</span><b id="tot">10:28</b></div>
+        </div>
+        <div><span class="label">Fincanda</span></div>
+        <div class="notes" id="notes"></div>
+        <p id="use" style="color:var(--dim)"></p>
+      </div>
+      <div class="pane">
+        <div class="dial-row"><span class="label">Kavrum eğrisi</span><span class="mono">Çekirdek sıcaklığı · °C / dakika</span></div>
+        <svg class="curve" id="curve" viewBox="0 0 460 300" role="img" aria-label="Kavrum eğrisi grafiği"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="cekirdekler">
+    <div class="rail-head">
+      <div style="display:grid;gap:14px"><span class="label">Bu hafta kavrulanlar</span><h2>Taze, 250 gram</h2></div>
+      <p style="max-width:40ch;color:var(--dim)">Her paket kavrum tarihiyle gelir. Filtre için 4–21, espresso için 7–30 gün arası en iyi dönemdir.</p>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Kahveler, yana kaydırın"></div>
+    <p class="mono">1.000 ₺ üzeri siparişlerde kargo ücretsiz · İzmir içi aynı gün kurye</p>
+  </section>
+
+  <hr class="rule">
+
+  <section id="demleme">
+    <div style="display:grid;gap:14px"><span class="label">Demleme hesaplayıcı</span><h2>Kaç gram, kaç ml?</h2></div>
+    <div class="brew">
+      <div class="pane">
+        <span class="label">Yöntem</span>
+        <div class="methods" id="methods"></div>
+        <span class="label">Fincan</span>
+        <div class="cups"><button type="button" id="cm" aria-label="Azalt">−</button><output id="cn">2</output><button type="button" id="cp" aria-label="Artır">+</button></div>
+      </div>
+      <div class="pane">
+        <div class="recipe">
+          <div><span class="mono">Kahve</span><b id="rg">30 g</b></div>
+          <div><span class="mono">Su</span><b id="rw">500 ml</b></div>
+          <div><span class="mono">Öğütme</span><b id="rgr" style="font-size:1.3rem">Orta-ince</b></div>
+          <div><span class="mono">Süre</span><b id="rt">3:00</b></div>
+        </div>
+        <p class="tip" id="rtip"></p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="atolye">
+    <div style="display:grid;gap:14px"><span class="label">Kavurmahanede</span><h2>Gel, tat, öğren</h2></div>
+    <div class="duo">
+      <div class="block">
+        <span class="label">Cupping · ücretsiz</span>
+        <span class="when">Cumartesi 11:00</span>
+        <p>Haftanın kavrumlarını profesyonel tadım usulüyle, kaşıkla birlikte tadıyoruz. Kontenjan 10 kişi.</p>
+        <a class="pill" id="cupBtn" href="https://wa.me/905550000000" target="_blank" rel="noopener">Yer ayırt</a>
+      </div>
+      <div class="block inv">
+        <span class="label">Abonelik</span>
+        <span class="when">Her ay kapında</span>
+        <ul>
+          <li>Ayda 2 paket, kavurmacının seçimi</li>
+          <li>Kavrumdan 48 saat sonra kargoda</li>
+          <li>Paket fiyatı üzerinden %15 indirim</li>
+          <li>İstediğin ay durdur, iptal et</li>
+        </ul>
+        <a class="pill" id="subBtn" href="https://wa.me/905550000000" target="_blank" rel="noopener">Abone ol</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="iletisim">
+    <div class="contact">
+      <div style="display:grid;gap:14px"><span class="label">Kavurmahane</span><h2>Kapı açıkken içeri koku dolar.</h2></div>
+      <div>
+        <div class="kv"><span>Adres</span><span>Alsancak, Konak / İzmir</span></div>
+        <div class="kv"><span>Saatler</span><span>Sal–Paz 09:00–19:00</span></div>
+        <div class="kv"><span>WhatsApp</span><span>0555 000 00 00</span></div>
+        <div class="kv"><span>Instagram</span><span>@ilkcatlak</span></div>
+        <div style="padding-top:16px"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Alsancak+%C4%B0zmir" target="_blank" rel="noopener">Yol tarifi</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<div class="wrap"><footer class="mono"><span>© 2026 İlk Çatlak Kavurmahanesi</span><span>Web tasarım: Webora</span></footer></div>
+
+<div class="cart" id="cart" hidden>
+  <div class="sum"><b id="ctot">0 ₺</b><span id="clist"></span></div>
+  <a class="pill fire" id="cgo" href="#" target="_blank" rel="noopener">WhatsApp'tan sipariş</a>
+</div>
+
+<script>
+(function(){
+  var WA="905550000000";
+  var $=function(id){return document.getElementById(id)};
+  var root=document.documentElement;
+
+  /* ---------- roast world ---------- */
+  var stops=[
+    {r:0,  bg:[214,216,180], fg:[40,46,28]},
+    {r:30, bg:[226,186,135], fg:[42,23,12]},
+    {r:58, bg:[189,128,79],  fg:[33,18,9]},
+    {r:78, bg:[110,62,34],   fg:[250,236,220]},
+    {r:100,bg:[30,19,14],    fg:[242,227,211]}
+  ];
+  function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
+  function colorAt(r,key){
+    for(var i=0;i<stops.length-1;i++){var a=stops[i],b=stops[i+1];if(r<=b.r){var t=(r-a.r)/(b.r-a.r);
+      if(key==="fg"){return t<.5?a.fg:b.fg} return mix(a.bg,b.bg,t)}}
+    return stops[stops.length-1][key];
+  }
+  var levels=[
+    {max:22,name:"Çok açık",notes:["Yasemin","Bergamot","Limon kabuğu"],use:"Filtre kahve ve soğuk demleme için. Asidite parlak, gövde hafif."},
+    {max:42,name:"Açık",notes:["Şeftali","Çiçeksi","Bal"],use:"V60 ve Chemex için ideal. Menşenin karakteri öne çıkar."},
+    {max:62,name:"Orta",notes:["Kırmızı elma","Karamel","Sütlü çikolata"],use:"Hem filtre hem espresso. Dengeli, her gün içilir."},
+    {max:80,name:"Orta-koyu",notes:["Fındık","Esmer şeker","Bitter çikolata"],use:"Sütlü espresso içecekleri ve French press için."},
+    {max:101,name:"Koyu",notes:["Kakao","İs","Pekmez"],use:"Türk kahvesi ve moka pot. Gövde ağır, asidite düşük."}
+  ];
+  var FC=196, A=250, B=160, K=7; // BT(t)=A-B*e^(-t/K)
+  var tAt=function(T){return K*Math.log(B/(A-T))};
+  var tFC=tAt(FC);
+  var fmt=function(m){var s=Math.round(m*60);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+
+  var svg=$("curve"), NS="http://www.w3.org/2000/svg";
+  var W=460,H=300,L=44,R=14,T=16,Bm=34, t0=0,t1=15, y0=80,y1=250;
+  var X=function(t){return L+(t-t0)/(t1-t0)*(W-L-R)}, Y=function(v){return H-Bm-(v-y0)/(y1-y0)*(H-T-Bm)};
+  function E(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+  var g=E("g",{"class":"grid"});
+  [100,150,200,250].forEach(function(v){g.appendChild(E("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v)}));svg.appendChild(E("text",{x:L-8,y:Y(v)+3,"text-anchor":"end"},v))});
+  [0,3,6,9,12,15].forEach(function(t){g.appendChild(E("line",{y1:T,y2:H-Bm,x1:X(t),x2:X(t)}));svg.appendChild(E("text",{x:X(t),y:H-Bm+16,"text-anchor":"middle"},t+" dk"))});
+  svg.insertBefore(g,svg.firstChild);
+  svg.appendChild(E("line",{"class":"axis",x1:L,x2:W-R,y1:H-Bm,y2:H-Bm}));
+  var devArea=E("path",{fill:"#e8461e","fill-opacity":".22"}); svg.appendChild(devArea);
+  var path=E("path",{fill:"none",stroke:"currentColor","stroke-width":"3","stroke-linecap":"round"}); svg.appendChild(path);
+  var fcLine=E("line",{x1:X(tFC),x2:X(tFC),y1:T,y2:H-Bm,stroke:"#e8461e","stroke-dasharray":"4 4","stroke-width":"1.5"}); svg.appendChild(fcLine);
+  svg.appendChild(E("text",{x:X(tFC)-6,y:T+10,"text-anchor":"end"},"İlk çatlak · 196°"));
+  var dot=E("circle",{r:7,fill:"#e8461e",stroke:"#f7efe4","stroke-width":"2.5"}); svg.appendChild(dot);
+  var dropLbl=E("text",{"font-weight":"700"}); svg.appendChild(dropLbl);
+
+  function curvePts(tEnd,from){var p=[];for(var t=from;t<=tEnd+1e-6;t+=0.1){p.push([X(t),Y(Math.max(y0,A-B*Math.exp(-t/K)))])}p.push([X(tEnd),Y(A-B*Math.exp(-tEnd/K))]);return p}
+  function setRoast(r){
+    var bg=colorAt(r,"bg"), fg=colorAt(r,"fg");
+    root.style.setProperty("--bg","rgb("+bg+")"); root.style.setProperty("--fg","rgb("+fg+")");
+    root.style.setProperty("--wdth", Math.round(62+r*0.86)); root.style.setProperty("--wght", Math.round(380+r*5.2));
+    var drop=203+r*0.25, tD=tAt(drop);
+    $("drop").textContent=Math.round(drop)+"°"; $("dev").textContent=fmt(tD-tFC); $("tot").textContent=fmt(tD);
+    $("agtron").textContent="Agtron "+Math.round(95-r*0.6);
+    var lv=levels.filter(function(l){return r<l.max})[0];
+    $("level").textContent=lv.name; $("use").textContent=lv.use;
+    $("notes").innerHTML=""; lv.notes.forEach(function(n){var s=document.createElement("span");s.className="note";s.textContent=n;$("notes").appendChild(s)});
+    var pts=curvePts(tD,0.6);
+    path.setAttribute("d","M"+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join("L"));
+    var dp=curvePts(tD,tFC);
+    devArea.setAttribute("d","M"+X(tFC)+","+(H-Bm)+"L"+dp.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join("L")+"L"+X(tD)+","+(H-Bm)+"Z");
+    dot.setAttribute("cx",X(tD)); dot.setAttribute("cy",Y(drop));
+    dropLbl.setAttribute("x",X(tD)+(X(tD)>W-90?-12:12)); dropLbl.setAttribute("y",Y(drop)+4);
+    dropLbl.setAttribute("text-anchor",X(tD)>W-90?"end":"start"); dropLbl.textContent="Çıkış "+Math.round(drop)+"°";
+  }
+  svg.style.color="var(--fg)";
+  $("roast").addEventListener("input",function(e){setRoast(+e.target.value)});
+  setRoast(55);
+
+  /* ---------- bags ---------- */
+  var bags=[
+    {id:"guji",o:"Etiyopya",n:"Guji Hambela",p:"Yıkanmış",alt:"2.150 m",v:"Heirloom",r:28,d:"09.10.2026",cup:"Şeftali, bergamot ve yasemin. Çay gibi ipeksi.",price:540},
+    {id:"huila",o:"Kolombiya",n:"Huila",p:"Yıkanmış",alt:"1.750 m",v:"Caturra",r:50,d:"09.10.2026",cup:"Kırmızı elma, karamel, temiz bir bitiş.",price:470},
+    {id:"nyeri",o:"Kenya",n:"Nyeri AA",p:"Yıkanmış",alt:"1.800 m",v:"SL28 · SL34",r:34,d:"13.10.2026",cup:"Frenk üzümü, greyfurt, canlı asidite.",price:590},
+    {id:"cerrado",o:"Brezilya",n:"Cerrado",p:"Doğal",alt:"1.100 m",v:"Yellow Bourbon",r:66,d:"13.10.2026",cup:"Fındık, sütlü çikolata, yuvarlak gövde.",price:390},
+    {id:"vardiya",o:"Espresso harmanı",n:"Sabah Vardiyası",p:"Brezilya + Etiyopya",alt:"—",v:"Harman",r:72,d:"13.10.2026",cup:"Bitter çikolata, esmer şeker. Sütle çok iyi.",price:420}
+  ];
+  var grinds=["Çekirdek","Filtre (V60, Chemex)","French press","Espresso","Moka pot","Türk kahvesi"];
+  var cart={};
+  var rail=$("rail");
+  bags.forEach(function(b){
+    var el=document.createElement("article"); el.className="bag";
+    el.innerHTML='<div class="bag-top"></div><div class="bag-main"><span class="origin">'+b.o+'</span><h3>'+b.n+'</h3>'+
+      '<div class="spec"><span>İşleme</span><span>'+b.p+'</span><span>Rakım</span><span>'+b.alt+'</span><span>Varyete</span><span>'+b.v+'</span><span>Kavrum</span><span>'+b.d+'</span></div>'+
+      '<div class="rl" aria-label="Kavrum seviyesi"><i style="left:'+b.r+'%"></i></div></div>'+
+      '<p class="cup">'+b.cup+'</p>'+
+      '<div class="bag-foot"><div class="price"><span class="mono">250 g</span><b>'+b.price.toLocaleString("tr-TR")+' ₺</b></div>'+
+      '<label class="mono" for="g-'+b.id+'">Öğütme</label><select id="g-'+b.id+'">'+grinds.map(function(x){return"<option>"+x+"</option>"}).join("")+'</select>'+
+      '<div class="qty"><button type="button" data-m aria-label="Azalt">−</button><output id="q-'+b.id+'">0</output><button type="button" data-p aria-label="Artır">+</button><button type="button" class="add" data-a>Sepete ekle</button></div></div>';
+    rail.appendChild(el);
+    var q=el.querySelector("output");
+    function set(n){n=Math.max(0,Math.min(9,n));q.value=n;q.textContent=n;if(n)cart[b.id]=n;else delete cart[b.id];el.querySelector("[data-a]").textContent=n?"Sepette ✓":"Sepete ekle";upd()}
+    el.querySelector("[data-m]").onclick=function(){set((cart[b.id]||0)-1)};
+    el.querySelector("[data-p]").onclick=function(){set((cart[b.id]||0)+1)};
+    el.querySelector("[data-a]").onclick=function(){set(Math.max(1,cart[b.id]||0))};
+    el.querySelector("select").onchange=upd;
+  });
+  function upd(){
+    var ids=Object.keys(cart), tot=0, lines=[];
+    ids.forEach(function(id){var b=bags.find(function(x){return x.id===id});tot+=b.price*cart[id];lines.push(cart[id]+"× "+b.n+" ("+$("g-"+id).value+")")});
+    $("cart").hidden=!ids.length;
+    var ship=tot>=1000?"Kargo ücretsiz":"Kargo ücretsize "+(1000-tot).toLocaleString("tr-TR")+" ₺";
+    $("ctot").textContent=tot.toLocaleString("tr-TR")+" ₺";
+    $("clist").textContent=ship+" · "+lines.join(", ");
+    $("cgo").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Merhaba, sipariş vermek istiyorum:\n"+lines.map(function(l){return"• "+l}).join("\n")+"\nToplam: "+tot.toLocaleString("tr-TR")+" ₺");
+  }
+
+  /* ---------- brew ---------- */
+  var M=[
+    {n:"V60",g:15,w:250,gr:"Orta-ince",t:"3:00",tip:"Önce 2 katı su ile 30 sn ön demleme (blooming), sonra dairesel dökün. Su 92–94 °C."},
+    {n:"Chemex",g:20,w:320,gr:"Orta-kaba",t:"4:30",tip:"Kağıt filtreyi önce sıcak suyla yıkayın. Kalın filtre daha temiz, hafif bir fincan verir."},
+    {n:"French press",g:16,w:240,gr:"Kaba",t:"4:00",tip:"4 dakika sonra üstteki köpüğü kaşıkla alın, pistonu yavaşça bastırın."},
+    {n:"Espresso",g:18,w:36,gr:"İnce",t:"0:28",tip:"18 g kahveden 36 g espresso, 25–30 saniyede. Akış hızlıysa öğütmeyi inceltin.",shot:true},
+    {n:"Türk kahvesi",g:7,w:70,gr:"Pudra",t:"2:30",tip:"Soğuk suyla, kısık ateşte. Köpük kabardığında ocaktan alın, kaynatmayın."}
+  ];
+  var mi=0, cups=2, mwrap=$("methods");
+  M.forEach(function(m,i){var b=document.createElement("button");b.type="button";b.textContent=m.n;b.setAttribute("aria-pressed",i===mi);b.onclick=function(){mi=i;mwrap.querySelectorAll("button").forEach(function(x,j){x.setAttribute("aria-pressed",j===i)});brew()};mwrap.appendChild(b)});
+  function brew(){var m=M[mi];$("cn").textContent=cups;$("rg").textContent=(m.g*cups)+" g";$("rw").textContent=(m.w*cups)+(m.shot?" g çıkış":" ml");$("rgr").textContent=m.gr;$("rt").textContent=m.t;$("rtip").textContent=m.tip}
+  $("cm").onclick=function(){cups=Math.max(1,cups-1);brew()}; $("cp").onclick=function(){cups=Math.min(8,cups+1);brew()};
+  brew();
+
+  $("cupBtn").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Merhaba, cumartesi 11:00 cupping için yer ayırtmak istiyorum.");
+  $("subBtn").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Merhaba, aylık kahve aboneliği hakkında bilgi almak istiyorum.");
+})();
+</script>
+</body>
+</html>
