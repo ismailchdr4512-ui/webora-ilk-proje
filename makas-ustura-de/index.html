@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Makas & Ustura · Barbershop Berlin-Kreuzberg</title>
+<meta name="description" content="Türkischer Barbershop in Berlin-Kreuzberg. Haarschnitt, Nassrasur mit dem Messer, Bräutigam-Paket. Termin per WhatsApp. Türk berber, Berlin.">
+<meta property="og:title" content="Makas & Ustura · Barbershop Berlin">
+<meta property="og:description" content="Heißes Handtuch, scharfes Messer, ein ruhiger Stuhl. Termin per WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BarberShop","name":"Makas & Ustura","telephone":"+49 30 0000000","address":{"@type":"PostalAddress","streetAddress":"Oranienstraße","addressLocality":"Berlin","postalCode":"10999","addressCountry":"DE"},"openingHours":["Mo-Fr 09:00-20:00","Sa 09:00-18:00"],"priceRange":"€€","knowsLanguage":["de","tr"],"makesOffer":[{"@type":"Offer","name":"Haarschnitt","price":"25","priceCurrency":"EUR"},{"@type":"Offer","name":"Nassrasur","price":"20","priceCurrency":"EUR"}]}
+</script>
+<style>
+:root{
+  --bg:#f3f1ec; --surface:#ffffff; --fg:#1b2129; --muted:#5d6670; --line:#d9d5cc;
+  --accent:#9e2b25; --blue:#2f5aa8; --brass:#a77b1c; --on-accent:#fff; --ink:#1b2129; --ink-fg:#f3f1ec;
+  --f-display:"Alfa Slab One", Georgia, serif;
+  --f-body:"Figtree", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#12171d; --surface:#1a2129; --fg:#ece8e0; --muted:#9aa3ad; --line:#2c3540;
+  --accent:#d9534a; --blue:#5b84cf; --brass:#d6a93f; --ink:#0b0f13; --ink-fg:#ece8e0; color-scheme:dark}}
+
+/* dil: sadece aktif dilin metinleri görünür */
+html[data-lang="de"] .tr, html[data-lang="tr"] .de{display:none!important}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body)}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:16px}
+h1,h2,h3{text-wrap:balance}
+h1,h2{font-family:var(--f-display);font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(1.9rem,5vw,2.8rem)}
+h3{margin:0;font-size:1.1rem}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.eyebrow{font:500 .78rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.lead{color:var(--muted);max-width:56ch}
+section{padding-block:72px;display:grid;gap:28px;scroll-margin-top:70px}
+.sec-head{display:grid;gap:12px}
+
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.logo{font-family:var(--f-display);font-size:1.2rem;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:22px;font-weight:500;font-size:.95rem}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--fg)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.nav .btn{padding:10px 16px;font-size:.9rem}
+@media (max-width:820px){.links{display:none}}
+
+.lang{display:inline-flex;border:2px solid var(--fg);border-radius:10px;overflow:hidden}
+.lang button{font:700 .8rem var(--f-mono);padding:8px 10px;border:0;background:transparent;color:var(--fg);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--fg);cursor:pointer;font-size:1rem;font-family:inherit;background:transparent;color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:hover{transform:translateY(-1px)}
+
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center;padding-block:56px 72px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-block:36px 56px}.pole-art{display:none}}
+.hero-copy{display:grid;gap:22px;min-width:0}
+.hero h1{font-size:clamp(2.6rem,8vw,5.2rem)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:1.12rem}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.status{font:500 .8rem var(--f-mono);display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;justify-self:start}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.status.open .dot{background:#2e9d5b;box-shadow:0 0 0 4px color-mix(in srgb,#2e9d5b 25%,transparent)}
+.facts{display:flex;gap:32px;flex-wrap:wrap;font:500 .85rem var(--f-mono);color:var(--muted);padding-top:8px}
+.facts b{display:block;font:400 1.8rem var(--f-display);color:var(--fg)}
+.pill{font:500 .8rem var(--f-mono);color:var(--muted)}
+
+.pole-art{justify-self:center;display:grid;justify-items:center}
+.cap{width:110px;height:34px;border-radius:55px 55px 8px 8px;background:var(--brass)}
+.glass{width:84px;height:320px;border-radius:6px;overflow:hidden;border:4px solid var(--brass);border-block:0;background:var(--surface)}
+.stripes{width:100%;height:200%;background:repeating-linear-gradient(-35deg,var(--accent) 0 22px,var(--surface) 22px 36px,var(--blue) 36px 58px,var(--surface) 58px 72px);animation:rise 4s linear infinite}
+@keyframes rise{to{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.stripes{animation:none}}
+.base{width:110px;height:24px;border-radius:8px 8px 55px 55px;background:var(--brass)}
+
+.board{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 24px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding-block:18px;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row p{color:var(--muted);font-size:.93rem;grid-column:1}
+.price{font:500 1.15rem var(--f-mono);font-variant-numeric:tabular-nums;grid-row:1/span 2;grid-column:2;align-self:center;white-space:nowrap}
+.dur{font:500 .75rem var(--f-mono);color:var(--brass);margin-left:6px}
+.tag{font:500 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:2px}
+
+.band{background:var(--ink);color:var(--ink-fg)}
+.band .lead{color:color-mix(in srgb,var(--ink-fg) 70%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:color-mix(in srgb,var(--ink-fg) 15%,transparent);border-radius:14px;overflow:hidden}
+.step{background:var(--ink);padding:24px;display:grid;gap:8px;align-content:start}
+.step .n{font:400 2.4rem var(--f-display);color:var(--brass);line-height:1}
+.step p{color:color-mix(in srgb,var(--ink-fg) 70%,transparent);font-size:.93rem}
+
+.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.style{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);display:grid}
+.style canvas{width:100%;height:150px;display:block;background:var(--bg)}
+.style div{padding:18px;display:grid;gap:6px}
+.style p{color:var(--muted);font-size:.92rem}
+
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.person{display:grid;gap:6px;padding:22px;border:1px solid var(--line);border-radius:14px}
+.mono{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:400 1.4rem var(--f-display);background:var(--fg);color:var(--bg);margin-bottom:6px}
+.person .role{font:500 .78rem var(--f-mono);color:var(--brass);text-transform:uppercase;letter-spacing:.08em}
+.person p{color:var(--muted);font-size:.93rem}
+
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:32px;align-items:start}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:11px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-family:var(--f-mono)}
+tr.today td{color:var(--accent);font-weight:700}
+.contact{display:grid;gap:10px;margin-top:22px}
+.contact div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.contact span:first-child{color:var(--muted)}
+.contact span:last-child{font-weight:500}
+form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+form h3{font-size:1.3rem}
+label{display:grid;gap:6px;font-weight:500;font-size:.92rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select{font:inherit;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.note{font-size:.85rem;color:var(--muted)}
+#out{display:grid;gap:8px}
+
+details{border-bottom:1px solid var(--line);padding-block:16px}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--accent)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;max-width:65ch}
+
+.loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;align-items:center}
+.loc p{color:var(--muted)}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-block:28px 96px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;background:#1f9d55;color:#fff;border-radius:99px;padding:14px 18px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgb(0 0 0 / .25);display:flex;align-items:center;gap:8px}
+.fab svg{width:22px;height:22px;fill:#fff}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Menü">
+  <div class="wrap">
+    <a class="logo" href="#top">Makas <span>&amp;</span> Ustura</a>
+    <div class="links">
+      <a href="#leistungen"><span class="de">Leistungen</span><span class="tr">Hizmetler</span></a>
+      <a href="#ritual"><span class="de">Rasur</span><span class="tr">Tıraş</span></a>
+      <a href="#team"><span class="de">Team</span><span class="tr">Ustalar</span></a>
+      <a href="#faq"><span class="de">FAQ</span><span class="tr">SSS</span></a>
+      <a href="#anfahrt"><span class="de">Anfahrt</span><span class="tr">Konum</span></a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Sprache / Dil">
+        <button type="button" data-set="de" aria-pressed="true">DE</button>
+        <button type="button" data-set="tr" aria-pressed="false">TR</button>
+      </div>
+      <a class="btn primary" href="#termin"><span class="de">Termin</span><span class="tr">Randevu</span></a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="status" id="status"><span class="dot"></span><span id="statusText">…</span></div>
+      <h1 class="de">Heißes Handtuch, scharfes <em>Messer</em>, ein ruhiger Stuhl.</h1>
+      <h1 class="tr">Sıcak havlu, keskin <em>ustura</em>, sakin bir koltuk.</h1>
+      <p class="lead de">Türkische Barbierkunst mitten in Kreuzberg: Haarschnitt und klassische Nassrasur wie in Istanbul. Kein Warten – Uhrzeit wählen, Ihr Stuhl ist bereit.</p>
+      <p class="lead tr">Kreuzberg'in ortasında, İstanbul usulü klasik berber. Saç kesimi ve ustura tıraşı. Sıra beklemeyin; saatinizi seçin, koltuğunuz hazır olsun.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#termin"><span class="de">Termin buchen</span><span class="tr">Randevu al</span></a>
+        <a class="btn" href="#leistungen"><span class="de">Preise ansehen</span><span class="tr">Fiyatları gör</span></a>
+      </div>
+      <div class="facts">
+        <div><b>2009</b><span class="de">gegründet</span><span class="tr">kuruluş</span></div>
+        <div><b>3</b><span class="de">Barbiere</span><span class="tr">usta</span></div>
+        <div><b>DE · TR</b><span class="de">wir sprechen</span><span class="tr">konuşuyoruz</span></div>
+      </div>
+    </div>
+    <div class="pole-art" aria-hidden="true"><div class="cap"></div><div class="glass"><div class="stripes"></div></div><div class="base"></div></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="leistungen">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="de">Leistungen &amp; Preise</span><span class="tr">Hizmetler ve fiyatlar</span></span>
+      <h2><span class="de">Was wir auf dem Stuhl machen</span><span class="tr">Koltukta neler yapıyoruz</span></h2>
+    </div>
+    <div class="board">
+      <div class="row"><h3><span class="de">Haarschnitt</span><span class="tr">Saç kesimi</span></h3><span class="price">25 €</span><p><span class="de">Waschen, Schneiden, Styling</span><span class="tr">Yıkama, kesim ve şekillendirme</span><span class="dur">40 min</span></p></div>
+      <div class="row"><h3><span class="de">Nassrasur mit Messer</span><span class="tr">Ustura ile sakal tıraşı</span></h3><span class="price">20 €</span><p><span class="de">Heißes Handtuch, Schaum, Klinge, Kolonya</span><span class="tr">Sıcak havlu, köpük, tek bıçak, kolonya</span><span class="dur">30 min</span></p></div>
+      <div class="row"><h3><span class="de">Haar + Bart</span><span class="tr">Saç + sakal</span> <span class="tag"><span class="de">Beliebt</span><span class="tr">Favori</span></span></h3><span class="price">39 €</span><p><span class="de">Beides zusammen – unser Bestseller</span><span class="tr">İkisi bir arada, en çok tercih edilen</span><span class="dur">65 min</span></p></div>
+      <div class="row"><h3><span class="de">Bart trimmen</span><span class="tr">Sakal düzeltme</span></h3><span class="price">12 €</span><p><span class="de">Konturen mit Maschine und Schere</span><span class="tr">Makine ve makasla şekil verme</span><span class="dur">20 min</span></p></div>
+      <div class="row"><h3><span class="de">Kinderhaarschnitt</span><span class="tr">Çocuk kesimi</span></h3><span class="price">18 €</span><p><span class="de">Bis 12 Jahre</span><span class="tr">12 yaş altı</span><span class="dur">25 min</span></p></div>
+      <div class="row"><h3><span class="de">Gesichtspflege</span><span class="tr">Cilt bakımı</span></h3><span class="price">25 €</span><p><span class="de">Dampf, Black-Mask, Feuchtigkeit</span><span class="tr">Buhar, siyah nokta maskesi, nemlendirme</span><span class="dur">30 min</span></p></div>
+      <div class="row"><h3><span class="de">Bräutigam-Paket</span><span class="tr">Damat tıraşı</span></h3><span class="price">120 €</span><p><span class="de">Haar, Bart, Pflege und Styling für die Hochzeit</span><span class="tr">Saç, sakal, cilt bakımı ve düğün için şekillendirme</span><span class="dur">120 min</span></p></div>
+    </div>
+  </section>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <section id="ritual">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="de">Türkische Nassrasur</span><span class="tr">Ustura tıraşı</span></span>
+        <h2><span class="de">Klassische Rasur in vier Schritten</span><span class="tr">Dört adımda klasik tıraş</span></h2>
+        <p class="lead"><span class="de">Ohne Eile, Schritt für Schritt. Danach ist die Haut glatt – ohne Rötungen.</span><span class="tr">Acele etmeden, sırasıyla. Tıraştan sonra cildiniz tahriş olmadan pürüzsüz kalır.</span></p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3><span class="de">Heißes Handtuch</span><span class="tr">Sıcak havlu</span></h3><p><span class="de">Poren öffnen sich, Barthaare werden weich.</span><span class="tr">Gözenekler açılır, kıllar yumuşar.</span></p></div>
+        <div class="step"><span class="n">2</span><h3><span class="de">Schaum mit Pinsel</span><span class="tr">Fırçayla köpük</span></h3><p><span class="de">Der Pinsel stellt jedes Haar von der Wurzel auf.</span><span class="tr">Köpük fırçayla kabartılır, kılı kökünden kaldırır.</span></p></div>
+        <div class="step"><span class="n">3</span><h3><span class="de">Einweg-Klinge</span><span class="tr">Tek kullanımlık ustura</span></h3><p><span class="de">Für jeden Kunden eine neue Klinge. Erst mit, dann gegen den Strich.</span><span class="tr">Her müşteri için yeni bıçak. Önce kıl yönünde, sonra ters.</span></p></div>
+        <div class="step"><span class="n">4</span><h3><span class="de">Kolonya &amp; Balsam</span><span class="tr">Kolonya ve balsam</span></h3><p><span class="de">Frische mit Zitronen-Kolonya, dann ein beruhigender Balsam.</span><span class="tr">Limon kolonyası ile ferahlık, ardından yatıştırıcı balsam.</span></p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="stile">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="de">Schnitte</span><span class="tr">Kesim stilleri</span></span>
+      <h2><span class="de">Wenn es schwer zu beschreiben ist</span><span class="tr">Ne istediğinizi tarif etmek zorsa</span></h2>
+      <p class="lead"><span class="de">Die beliebtesten Schnitte. Auf dem Stuhl reicht der Name.</span><span class="tr">En çok istenen kesimler. Koltuğa oturunca adını söylemeniz yeterli.</span></p>
+    </div>
+    <div class="styles">
+      <div class="style"><canvas data-s="fade" aria-hidden="true"></canvas><div><h3>Skin Fade</h3><p><span class="de">Seiten von null an weich nach oben verlaufend, oben locker.</span><span class="tr">Yanlar sıfırdan başlayıp yukarı doğru yumuşakça açılır. Üst kısım serbest.</span></p></div></div>
+      <div class="style"><canvas data-s="side" aria-hidden="true"></canvas><div><h3><span class="de">Klassischer Seitenscheitel</span><span class="tr">Klasik yan ayrım</span></h3><p><span class="de">Scherenschnitt mit klarem Scheitel. Zeitlos und bürotauglich.</span><span class="tr">Makasla kesim, belirgin ayrım çizgisi. İş hayatına uygun, zamansız.</span></p></div></div>
+      <div class="style"><canvas data-s="crop" aria-hidden="true"></canvas><div><h3>Crop</h3><p><span class="de">Kurz, texturiert, gerader Pony. Am pflegeleichtesten.</span><span class="tr">Kısa, dokulu üst ve düz kahkül. Bakımı en kolay kesim.</span></p></div></div>
+      <div class="style"><canvas data-s="pomp" aria-hidden="true"></canvas><div><h3>Pompadour</h3><p><span class="de">Voluminös nach hinten gestylt – mit Föhn und Wax.</span><span class="tr">Hacimli, geriye taranmış üst. Fön ve wax ile şekillenir.</span></p></div></div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="sec-head"><span class="eyebrow"><span class="de">Team</span><span class="tr">Ustalar</span></span><h2><span class="de">Wer am Stuhl steht</span><span class="tr">Koltukta kim var</span></h2></div>
+    <div class="team">
+      <div class="person"><div class="mono">M</div><span class="role"><span class="de">Gründer</span><span class="tr">Kurucu usta</span></span><h3>Mehmet Usta</h3><p><span class="de">25 Jahre Erfahrung. Meister der klassischen Messerrasur.</span><span class="tr">25 yıllık tecrübe. Klasik kesim ve ustura tıraşının ustası.</span></p></div>
+      <div class="person"><div class="mono">K</div><span class="role">Barbier · Usta</span><h3>Kerem</h3><p><span class="de">Fades, moderne Schnitte, Bartdesign.</span><span class="tr">Fade ve modern kesimler, sakal tasarımı.</span></p></div>
+      <div class="person"><div class="mono">A</div><span class="role">Barbier · Usta</span><h3>Ali</h3><p><span class="de">Kinderhaarschnitte und Bräutigam-Pakete.</span><span class="tr">Çocuk kesimleri ve damat paketleri.</span></p></div>
+    </div>
+  </section>
+
+  <section id="termin">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="de">Termin</span><span class="tr">Randevu</span></span>
+      <h2><span class="de">Uhrzeit reservieren</span><span class="tr">Saatinizi ayırtın</span></h2>
+      <p class="lead"><span class="de">Formular ausfüllen – Ihre Nachricht öffnet sich fertig in WhatsApp. Wir antworten innerhalb von 30 Minuten.</span><span class="tr">Formu doldurun, mesajınız WhatsApp'ta hazır açılsın. En geç 30 dakika içinde dönüş yapıyoruz.</span></p>
+    </div>
+    <div class="split">
+      <form id="f">
+        <h3><span class="de">Terminanfrage</span><span class="tr">Randevu talebi</span></h3>
+        <label for="ad"><span class="de">Ihr Name</span><span class="tr">Adınız</span><input id="ad" required autocomplete="name"></label>
+        <label for="hizmet"><span class="de">Leistung</span><span class="tr">Hizmet</span><select id="hizmet"></select></label>
+        <label for="usta"><span class="de">Barbier</span><span class="tr">Usta tercihi</span><select id="usta"></select></label>
+        <div class="two">
+          <label for="gun"><span class="de">Tag</span><span class="tr">Gün</span><input id="gun" type="date" required></label>
+          <label for="saat"><span class="de">Uhrzeit</span><span class="tr">Saat</span>
+            <select id="saat"><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option selected>17:00</option><option>18:00</option><option>19:00</option></select>
+          </label>
+        </div>
+        <button class="btn primary" type="submit"><span class="de">Per WhatsApp senden</span><span class="tr">WhatsApp ile gönder</span></button>
+        <div id="out" class="note"><span class="de">Die Nachricht öffnet sich in WhatsApp – Sie müssen nur noch senden.</span><span class="tr">Mesaj WhatsApp'ta açılır, göndermek için onaylamanız yeterli.</span></div>
+      </form>
+      <div style="min-width:0">
+        <h3 style="margin-bottom:8px"><span class="de">Öffnungszeiten</span><span class="tr">Çalışma saatleri</span></h3>
+        <table id="hours">
+          <tr data-d="1"><td><span class="de">Montag</span><span class="tr">Pazartesi</span></td><td>09:00–20:00</td></tr>
+          <tr data-d="2"><td><span class="de">Dienstag</span><span class="tr">Salı</span></td><td>09:00–20:00</td></tr>
+          <tr data-d="3"><td><span class="de">Mittwoch</span><span class="tr">Çarşamba</span></td><td>09:00–20:00</td></tr>
+          <tr data-d="4"><td><span class="de">Donnerstag</span><span class="tr">Perşembe</span></td><td>09:00–20:00</td></tr>
+          <tr data-d="5"><td><span class="de">Freitag</span><span class="tr">Cuma</span></td><td>09:00–20:00</td></tr>
+          <tr data-d="6"><td><span class="de">Samstag</span><span class="tr">Cumartesi</span></td><td>09:00–18:00</td></tr>
+          <tr data-d="0"><td><span class="de">Sonntag</span><span class="tr">Pazar</span></td><td><span class="de">Geschlossen</span><span class="tr">Kapalı</span></td></tr>
+        </table>
+        <div class="contact">
+          <div><span><span class="de">Telefon</span><span class="tr">Telefon</span></span><span>030 000 0000</span></div>
+          <div><span>Instagram</span><span>@makasundustura</span></div>
+          <div><span><span class="de">Zahlung</span><span class="tr">Ödeme</span></span><span><span class="de">Bar · Karte · kontaktlos</span><span class="tr">Nakit · Kart · Temassız</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head"><span class="eyebrow"><span class="de">Häufige Fragen</span><span class="tr">Sık sorulanlar</span></span><h2><span class="de">Gut zu wissen</span><span class="tr">Merak edilenler</span></h2></div>
+    <div>
+      <details><summary><span class="de">Kann ich ohne Termin kommen?</span><span class="tr">Randevusuz gelebilir miyim?</span></summary><p><span class="de">Ja, wenn ein Stuhl frei ist, sofort. Abends und samstags ist viel los – ein Termin lohnt sich.</span><span class="tr">Gelebilirsiniz, boş usta varsa hemen alırız. Akşam ve cumartesi yoğun olduğu için randevu öneririz.</span></p></details>
+      <details><summary><span class="de">Wird die Klinge bei jedem Kunden gewechselt?</span><span class="tr">Ustura her müşteride değişiyor mu?</span></summary><p><span class="de">Ja. Jede Rasur mit neuer Einweg-Klinge, Scheren und Kämme werden nach jedem Kunden desinfiziert.</span><span class="tr">Evet. Her tıraşta yeni, tek kullanımlık bıçak takılır. Makas ve taraklar her kullanımdan sonra dezenfekte edilir.</span></p></details>
+      <details><summary><span class="de">Sprechen Sie Deutsch und Türkisch?</span><span class="tr">Almanca ve Türkçe konuşuyor musunuz?</span></summary><p><span class="de">Ja, unser ganzes Team spricht beide Sprachen.</span><span class="tr">Evet, tüm ekibimiz iki dili de konuşuyor.</span></p></details>
+      <details><summary><span class="de">Wie früh für das Bräutigam-Paket buchen?</span><span class="tr">Damat tıraşı için ne kadar önce randevu almalıyım?</span></summary><p><span class="de">In der Hochzeitssaison mindestens zwei Wochen vorher. Auf Wunsch reservieren wir am selben Tag auch für Trauzeugen.</span><span class="tr">Düğün sezonunda en az iki hafta önce yazın. İsterseniz sağdıçlar için de aynı gün saat ayırırız.</span></p></details>
+      <details><summary><span class="de">Termin absagen?</span><span class="tr">Randevumu iptal etmem gerekirse?</span></summary><p><span class="de">Einfach mindestens zwei Stunden vorher per WhatsApp Bescheid geben.</span><span class="tr">WhatsApp'tan en az iki saat önce haber vermeniz yeterli.</span></p></details>
+    </div>
+  </section>
+
+  <section id="anfahrt">
+    <div class="loc">
+      <div style="display:grid;gap:10px;min-width:0">
+        <span class="eyebrow"><span class="de">Anfahrt</span><span class="tr">Konum</span></span>
+        <h2><span class="de">Mitten in Kreuzberg</span><span class="tr">Kreuzberg'in kalbinde</span></h2>
+        <p>Oranienstraße, 10999 Berlin<br><span class="de">U-Bahn Kottbusser Tor, 3 Minuten zu Fuß</span><span class="tr">Kottbusser Tor metro durağına 3 dakika yürüme</span></p>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Oranienstra%C3%9Fe+Berlin" target="_blank" rel="noopener"><span class="de">Route planen</span><span class="tr">Yol tarifi al</span></a>
+        <a class="btn" href="#termin"><span class="de">Termin buchen</span><span class="tr">Randevu al</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Makas &amp; Ustura · Berlin</span><span><span class="de">Webdesign</span><span class="tr">Web tasarım</span>: Webora</span></div></footer>
+
+<a class="fab" href="https://wa.me/4915100000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+  <span class="de">Schreiben</span><span class="tr">Yazın</span>
+</a>
+
+<script>
+(function(){
+  var WA="4915100000000";
+  var T={
+    de:{open:"Jetzt geöffnet",closed:"Jetzt geschlossen",sun:"Heute geschlossen · Montag ab 09:00",name:"Vor- und Nachname",any:"Egal",
+        svc:["Haarschnitt","Nassrasur mit Messer","Haar + Bart","Bart trimmen","Kinderhaarschnitt","Gesichtspflege","Bräutigam-Paket"],
+        sunday:"Sonntags haben wir geschlossen. Bitte anderen Tag wählen.",btn:"WhatsApp öffnen",your:"Ihre Nachricht: ",
+        msg:function(n,d,t,s,u){return "Hallo, ich bin "+n+". Ich möchte am "+d+" um "+t+" Uhr einen Termin für "+s+"."+(u?" Wunsch-Barbier: "+u+".":"")}},
+    tr:{open:"Şu an açık",closed:"Şu an kapalı",sun:"Bugün kapalı · Pazartesi 09:00'da açılıyor",name:"Adınız soyadınız",any:"Fark etmez",
+        svc:["Saç kesimi","Ustura ile sakal tıraşı","Saç + sakal","Sakal düzeltme","Çocuk kesimi","Cilt bakımı","Damat tıraşı"],
+        sunday:"Pazar günleri kapalıyız. Lütfen başka bir gün seçin.",btn:"WhatsApp'ı aç",your:"Mesajınız: ",
+        msg:function(n,d,t,s,u){return "Merhaba, ben "+n+". "+d+" günü saat "+t+" için "+s+" randevusu almak istiyorum."+(u?" Usta tercihim: "+u+".":"")}}
+  };
+  var lang="de";
+  try{var q=new URLSearchParams(location.search).get("lang");lang=(q==="tr"||q==="de")?q:(localStorage.getItem("mu-lang")||"de")}catch(e){}
+
+  var now=new Date(), d=now.getDay(), h=now.getHours()+now.getMinutes()/60;
+  var open = d!==0 && h>=9 && h<(d===6?18:20);
+  if(open) document.getElementById("status").classList.add("open");
+  var tr=document.querySelector('#hours tr[data-d="'+d+'"]'); if(tr) tr.classList.add("today");
+
+  var hz=document.getElementById("hizmet"), us=document.getElementById("usta");
+  function setLang(l){
+    lang=l; var L=T[l];
+    document.documentElement.lang=l; document.documentElement.dataset.lang=l;
+    try{localStorage.setItem("mu-lang",l)}catch(e){}
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.set===l)});
+    document.getElementById("statusText").textContent = open ? L.open : (d===0 ? L.sun : L.closed);
+    document.getElementById("ad").placeholder=L.name;
+    var si=hz.selectedIndex<0?2:hz.selectedIndex, ui=us.selectedIndex<0?0:us.selectedIndex;
+    hz.innerHTML=""; L.svc.forEach(function(s){hz.add(new Option(s))}); hz.selectedIndex=si;
+    us.innerHTML=""; [L.any,"Mehmet Usta","Kerem","Ali"].forEach(function(s){us.add(new Option(s))}); us.selectedIndex=ui;
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.set)})});
+  setLang(lang);
+
+  var g=document.getElementById("gun"), t=new Date(now.getTime()+864e5);
+  if(t.getDay()===0) t=new Date(t.getTime()+864e5);
+  var iso=function(x){return new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+  g.value=iso(t); g.min=iso(now);
+
+  document.getElementById("f").addEventListener("submit",function(e){
+    e.preventDefault();
+    var L=T[lang], out=document.getElementById("out");
+    if(new Date(g.value+"T12:00").getDay()===0){out.textContent=L.sunday;return}
+    var u=us.selectedIndex>0?us.value:"";
+    var msg=L.msg(document.getElementById("ad").value,g.value.split("-").reverse().join("."),document.getElementById("saat").value,hz.value,u);
+    out.innerHTML="";
+    var a=document.createElement("a"); a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg); a.target="_blank"; a.rel="noopener"; a.className="btn primary"; a.textContent=L.btn;
+    var p=document.createElement("div"); p.textContent=L.your+msg;
+    out.appendChild(a); out.appendChild(p);
+  });
+
+  function draw(){
+    var cs=getComputedStyle(document.documentElement);
+    var fg=cs.getPropertyValue("--fg").trim(), ac=cs.getPropertyValue("--accent").trim(), mu=cs.getPropertyValue("--line").trim();
+    document.querySelectorAll("canvas[data-s]").forEach(function(c){
+      var w=c.clientWidth||240, hh=150, r=window.devicePixelRatio||1;
+      c.width=w*r; c.height=hh*r; var x=c.getContext("2d"); x.scale(r,r); x.clearRect(0,0,w,hh);
+      var cx=w/2, cy=92;
+      x.fillStyle=mu; x.beginPath(); x.ellipse(cx,cy,34,42,0,0,Math.PI*2); x.fill();
+      x.fillRect(cx-14,cy+34,28,30);
+      x.fillStyle=fg; x.beginPath();
+      var s=c.dataset.s;
+      if(s==="fade"){x.ellipse(cx,cy-26,35,22,0,Math.PI,0);x.fill();
+        var gr=x.createLinearGradient(0,cy-22,0,cy+10);gr.addColorStop(0,fg);gr.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=gr;x.fillRect(cx-35,cy-24,70,30);}
+      if(s==="side"){x.ellipse(cx+2,cy-24,38,24,-.1,Math.PI,0);x.fill();x.fillRect(cx-36,cy-26,8,26);x.fillRect(cx+28,cy-26,8,26);
+        x.strokeStyle=ac;x.lineWidth=2;x.beginPath();x.moveTo(cx-14,cy-46);x.lineTo(cx-8,cy-24);x.stroke();}
+      if(s==="crop"){x.ellipse(cx,cy-24,36,20,0,Math.PI,0);x.fill();x.fillRect(cx-28,cy-26,56,10);x.fillRect(cx-36,cy-26,6,22);x.fillRect(cx+30,cy-26,6,22);}
+      if(s==="pomp"){x.moveTo(cx-36,cy-10);x.quadraticCurveTo(cx-40,cy-56,cx-4,cy-70);x.quadraticCurveTo(cx+38,cy-74,cx+42,cy-44);x.quadraticCurveTo(cx+40,cy-22,cx+36,cy-10);x.lineTo(cx+30,cy-22);x.quadraticCurveTo(cx,cy-36,cx-30,cy-22);x.closePath();x.fill();}
+    });
+  }
+  draw(); addEventListener("resize",draw);
+  try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw)}catch(e){}
+})();
+</script>
+</body>
+</html>
