@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saloon Locca · Bornova</title>
+<meta name="description" content="Saloon Locca — Bornova, İzmir. Saç kesimi, renk, head spa ve organik bakım. WhatsApp'tan randevu alın.">
+<meta property="og:title" content="Saloon Locca · Bornova / İzmir">
+<meta property="og:description" content="Saç kesimi, renk ve head spa. Hair, colour & head spa in Bornova, İzmir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Manrope:wght@400;500;700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"Saloon Locca","telephone":"+90 232 342 03 13","address":{"@type":"PostalAddress","streetAddress":"Kazımdirik, Mustafa Kemal Cd. No:65 K1 D1","addressLocality":"Bornova","addressRegion":"İzmir","postalCode":"35100","addressCountry":"TR"},"openingHours":["We-Sa 08:30-20:00","Su 10:00-20:00"],"knowsLanguage":["tr","en"]}
+</script>
+<style>
+/*
+VOICE: quiet luxury, a salon that clients fly back to; few words, lots of air.
+IDEA: a strand of silk-copper hair caught in light — the page moves like hair in slow motion.
+PICTURE: live 3D hair strands (WebGL) flowing across the hero, following the cursor; 3D tilt cards below.
+COLOUR and TYPE: deep plum ground, copper-rose strands, blush paper sections; Bodoni Moda + Manrope.
+LAYOUT: full-bleed 3D hero, service menu, head spa band with ripple rings, colour chips, visit + hours, footer.
+*/
+:root{
+  --plum:#24101b; --plum-2:#331828; --blush:#f5e8e3; --paper:#1a0b14; --card:#26111c;
+  --copper:#c9845f; --rose:#e3a99a; --gold:#e8c690; --ink:#f5e8e3; --mute:#d2bcc4; --line:#43273a;
+  --f-d:"Bodoni Moda",Didot,Georgia,serif; --f-b:"Manrope",system-ui,sans-serif;
+}
+html[data-lang="tr"] .en, html[data-lang="en"] .tr{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--f-b);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-d);font-weight:500;margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.25rem)}
+h3{font-size:1.4rem}
+p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.lead{color:var(--mute);max-width:58ch;font-size:1.05rem}
+.kicker{font-size:.9rem;color:var(--copper);font-weight:700}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,backdrop-filter .4s}
+.nav.solid{background:color-mix(in srgb,var(--plum) 82%,transparent);backdrop-filter:blur(14px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:72px;color:var(--blush)}
+.logo{font:italic 500 1.6rem var(--f-d);text-decoration:none;letter-spacing:.01em}
+.logo b{font-style:normal;font-weight:500}
+.links{display:flex;gap:26px;font-size:.95rem}
+.links a{text-decoration:none;opacity:.78}.links a:hover{opacity:1}
+.right{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1px solid color-mix(in srgb,var(--blush) 40%,transparent);border-radius:99px;padding:3px}
+.lang button{font:700 .78rem var(--f-b);border:0;background:none;color:var(--blush);padding:8px 11px;border-radius:99px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:var(--blush);color:var(--plum)}
+@media (max-width:860px){.links{display:none}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;border:1px solid currentColor;cursor:pointer;font-family:inherit;font-size:1rem;background:none;color:inherit;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:linear-gradient(135deg,var(--gold),var(--copper));color:var(--plum);border-color:transparent;box-shadow:0 10px 30px -10px #c9845faa}
+.nav .btn{min-height:40px;padding:0 18px;font-size:.9rem}
+@media (max-width:480px){.nav .btn{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:#160812;color:var(--blush);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+/* animated aurora background */
+.aurora{position:absolute;inset:-20%;z-index:-2;filter:blur(70px) saturate(1.3);opacity:.95}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:55vw;height:55vw;left:45%;top:5%;background:radial-gradient(circle,#b8325a,transparent 65%)}
+.aurora i:nth-child(2){width:50vw;height:50vw;left:10%;top:35%;background:radial-gradient(circle,#c9845f,transparent 65%);animation-duration:22s;animation-delay:-6s}
+.aurora i:nth-child(3){width:40vw;height:40vw;left:60%;top:50%;background:radial-gradient(circle,#6b2fa0,transparent 65%);animation-duration:26s;animation-delay:-12s}
+.aurora i:nth-child(4){width:35vw;height:35vw;left:25%;top:-5%;background:radial-gradient(circle,#e8c690,transparent 65%);opacity:.55;animation-duration:20s;animation-delay:-3s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-8vw,6vh) scale(1.15)}100%{transform:translate(6vw,-4vh) scale(.9)}}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.14;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .gridlines{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/calc(100%/6) 100%;mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* spinning badge */
+.badge{position:absolute;right:max(6vw,20px);top:120px;z-index:2;width:150px;height:150px;display:grid;place-items:center}
+.badge svg{position:absolute;inset:0;animation:spin 18s linear infinite}
+.badge text{font:700 10.5px var(--f-b);letter-spacing:.22em;fill:var(--gold)}
+.badge b{font:italic 500 2.2rem var(--f-d);color:var(--blush)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:700px){.badge{width:104px;height:104px;top:96px}.badge b{font-size:1.5rem}}
+/* letter reveal */
+.hero h1 .ch{display:inline-block;transform:translateY(110%) rotate(8deg);opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none;opacity:1}}
+.hero h1 i .ch{background:linear-gradient(100deg,#e8c690,#fff3dc 30%,#c9845f 55%,#e8c690 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation-name:up,shine;animation-duration:.9s,5s;animation-timing-function:cubic-bezier(.2,.8,.2,1),linear;animation-iteration-count:1,infinite;animation-fill-mode:forwards,none;padding-right:.04em}
+#hizmet{background:radial-gradient(60% 50% at 85% 10%,#4a1a30,transparent 70%),radial-gradient(50% 40% at 5% 90%,#3a1f14,transparent 70%),var(--paper)}
+.spa{background:radial-gradient(70% 60% at 20% 50%,#4a1830,transparent 70%),radial-gradient(60% 60% at 90% 10%,#3b1a45,transparent 70%),#1a0912!important}
+#renk{background:radial-gradient(60% 60% at 80% 30%,#3b1a45,transparent 70%),var(--paper)}
+@keyframes shine{to{background-position:-250% 0}}
+/* marquee ribbon */
+.ribbon{background:linear-gradient(90deg,var(--copper),var(--gold),var(--rose));color:var(--plum);overflow:hidden;transform:rotate(-1.5deg);margin:-26px -10px 0;position:relative;z-index:3;box-shadow:0 20px 40px -20px #24101b88}
+.ribbon div{display:flex;gap:42px;width:max-content;padding:16px 0;font:italic 500 1.5rem var(--f-d);animation:mq 28s linear infinite;white-space:nowrap}
+.ribbon span::after{content:"✦";margin-left:42px;font-style:normal;font-size:1rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* scroll progress + cursor glow */
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--copper),var(--gold));z-index:40}
+#glow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,#e8c69022,transparent 60%);mix-blend-mode:screen;transition:opacity .4s}
+@media (hover:none){#glow{display:none}}
+@media (prefers-reduced-motion:reduce){.aurora i,.badge svg,.ribbon div,.hero h1 i{animation:none}.hero h1 .ch{animation:none;transform:none;opacity:1}}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,#160812);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-block:140px 72px;display:grid;gap:26px;width:100%}
+.hero h1{font-size:clamp(3.4rem,11vw,9rem);line-height:.92;letter-spacing:-.02em}
+.hero h1 i{color:var(--gold)}
+.hero .lead{color:color-mix(in srgb,var(--blush) 78%,transparent);font-size:1.15rem}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;gap:28px;flex-wrap:wrap;font-size:.9rem;color:color-mix(in srgb,var(--blush) 70%,transparent);padding-top:10px;border-top:1px solid color-mix(in srgb,var(--blush) 18%,transparent);max-width:640px}
+.proof b{display:block;font:500 1.9rem var(--f-d);color:var(--blush)}
+.scrollhint{position:absolute;right:max(5vw,18px);bottom:40px;z-index:2;writing-mode:vertical-rl;font-size:.8rem;opacity:.6}
+@media (max-width:600px){.scrollhint{display:none}}
+
+section{padding-block:clamp(72px,10vw,128px)}
+.head{display:grid;gap:14px;margin-bottom:44px}
+
+/* services: 3D tilt cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;perspective:1100px}
+.card{position:relative;padding:30px 26px 28px;border-radius:22px;background:linear-gradient(160deg,#2e1522,var(--card));border:1px solid var(--line);display:grid;gap:12px;align-content:start;transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .3s;box-shadow:0 1px 0 #ffffff12 inset,0 24px 50px -30px #000;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),#e8c69033,transparent 45%);pointer-events:none}
+.card:hover{box-shadow:0 30px 60px -24px #000,0 0 0 1px #c9845f66}
+.card .ico{width:54px;height:54px;transform:translateZ(40px)}
+.card h3{transform:translateZ(30px)}
+.card p{color:var(--mute);font-size:.96rem;transform:translateZ(18px)}
+.card .meta{font-size:.85rem;color:var(--copper);font-weight:700;transform:translateZ(18px)}
+
+/* head spa band */
+.spa{background:var(--plum);color:var(--blush);position:relative;overflow:hidden}
+.spa .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:820px){.spa .grid{grid-template-columns:1fr}}
+.spa .lead{color:color-mix(in srgb,var(--blush) 75%,transparent)}
+.ripple{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center;display:grid;place-items:center}
+.ripple span{position:absolute;inset:0;border-radius:50%;border:1px solid var(--gold);opacity:0;animation:rip 6s linear infinite}
+.ripple span:nth-child(2){animation-delay:1.5s}.ripple span:nth-child(3){animation-delay:3s}.ripple span:nth-child(4){animation-delay:4.5s}
+@keyframes rip{0%{transform:scale(.15);opacity:.9}100%{transform:scale(1);opacity:0}}
+.orb{width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff8ef,var(--gold) 28%,var(--copper) 60%,#6b2d3a 100%);box-shadow:0 30px 80px -10px #c9845f88,inset -14px -20px 40px #24101b66;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.ripple span,.orb{animation:none}.ripple span{opacity:.3}}
+.steps{display:grid;gap:18px;margin-top:30px;counter-reset:s}
+.steps li{list-style:none;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);font:500 1.6rem var(--f-d);color:var(--gold);line-height:1;width:1.4em}
+.steps ol{padding:0;margin:0}
+.steps b{display:block;color:var(--blush)}
+.steps small{font-size:.95rem;color:color-mix(in srgb,var(--blush) 70%,transparent)}
+
+/* colour chips */
+.chips{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;perspective:900px}
+.chip{flex:0 0 190px;scroll-snap-align:start;display:grid;gap:12px}
+.swatch{height:240px;border-radius:120px 120px 22px 22px;transform:rotateY(-14deg) rotateX(6deg);transition:transform .5s;box-shadow:inset 8px 0 22px #ffffff30,inset -18px 0 30px #00000035,0 26px 40px -20px #000;position:relative;overflow:hidden}
+.swatch::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 5px,#ffffff14 5px 6px)}
+.chip:hover .swatch{transform:rotateY(0) rotateX(0) translateY(-6px)}
+.chip b{font-family:var(--f-d);font-weight:500;font-size:1.2rem}
+.chip small{color:var(--mute)}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+@media (max-width:820px){.visit{grid-template-columns:1fr}}
+.panel{background:linear-gradient(160deg,#2e1522,var(--card));border:1px solid var(--line);border-radius:24px;padding:30px;display:grid;gap:18px}
+table{width:100%;border-collapse:collapse}
+td{padding:11px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.today td{color:var(--copper);font-weight:700}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.row span:first-child{color:var(--mute)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.status.open i{background:#3aa66a;box-shadow:0 0 0 5px #3aa66a33}
+
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:.92rem}
+input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#out{font-size:.9rem;color:var(--mute);display:grid;gap:8px}
+.visit .btn.fill{justify-self:start}
+
+footer{background:var(--plum);color:color-mix(in srgb,var(--blush) 70%,transparent);font-size:.88rem}
+footer .wrap{padding-block:34px 100px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;background:#1f9d55;color:#fff;border-radius:99px;padding:0 20px;min-height:52px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:8px;box-shadow:0 12px 30px -8px #0008}
+.fab svg{width:22px;height:22px;fill:#fff}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+.demo{font-size:.8rem;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<div id="prog" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<nav class="nav" id="nav" aria-label="Menü">
+  <div class="wrap">
+    <a class="logo" href="#top">Saloon <b>Locca</b></a>
+    <div class="links">
+      <a href="#hizmet"><span class="tr">Hizmetler</span><span class="en">Services</span></a>
+      <a href="#spa">Head Spa</a>
+      <a href="#renk"><span class="tr">Renk</span><span class="en">Colour</span></a>
+      <a href="#ziyaret"><span class="tr">Randevu</span><span class="en">Visit</span></a>
+    </div>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-set="tr" aria-pressed="true">TR</button>
+        <button type="button" data-set="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn fill" href="#ziyaret"><span class="tr">Randevu al</span><span class="en">Book</span></a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+<header class="hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="gridlines" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="badge" aria-hidden="true">
+    <svg viewBox="0 0 150 150"><defs><path id="cp" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text><textPath href="#cp">HAIR · COLOUR · HEAD SPA · BORNOVA · </textPath></text></svg>
+    <b>L</b>
+  </div>
+  <div class="wrap">
+    <span class="kicker">Bornova · İzmir</span>
+    <h1>Saloon<br><i>Locca</i></h1>
+    <p class="lead tr">Kesim, renk ve head spa. Yurt dışından gelen müşterilerin bile "saçımı başkasına emanet edemem" dediği salon.</p>
+    <p class="lead en">Cuts, colour and head spa in Bornova — the salon clients fly back to İzmir for.</p>
+    <div class="ctas">
+      <a class="btn fill" href="#ziyaret"><span class="tr">Randevu al</span><span class="en">Book an appointment</span></a>
+      <a class="btn" href="#hizmet"><span class="tr">Hizmetleri gör</span><span class="en">See services</span></a>
+    </div>
+    <div class="proof">
+      <div><b data-count="4.8" data-dec="1">4.8</b><span class="tr">Google puanı</span><span class="en">Google rating</span></div>
+      <div><b data-count="400" data-suf="+">400+</b><span class="tr">Google yorumu</span><span class="en">Google reviews</span></div>
+      <div><b>TR · EN</b><span class="tr">konuşuyoruz</span><span class="en">we speak</span></div>
+    </div>
+  </div>
+  <span class="scrollhint">scroll ↓</span>
+</header>
+<div class="ribbon" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="hizmet">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker"><span class="tr">Hizmetler</span><span class="en">Services</span></span>
+      <h2><span class="tr">Saçınız için her şey, tek koltukta</span><span class="en">Everything for your hair, in one chair</span></h2>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="spa" class="spa">
+  <div class="wrap grid">
+    <div class="ripple reveal" aria-hidden="true"><span></span><span></span><span></span><span></span><div class="orb"></div></div>
+    <div class="reveal">
+      <span class="kicker">Head Spa</span>
+      <h2 style="margin-top:12px"><span class="tr">Saç derisinden başlayan bir dinlenme</span><span class="en">Rest that starts at the scalp</span></h2>
+      <p class="lead" style="margin-top:18px"><span class="tr">Ilık su, organik ürünler ve sakin bir masaj. Müşterilerimizin en çok "tekrar geleceğim" dediği hizmet.</span><span class="en">Warm water, organic products and a slow massage. The treatment our guests come back for.</span></p>
+      <div class="steps"><ol>
+        <li><span><b><span class="tr">Saç derisi analizi</span><span class="en">Scalp check</span></b><small><span class="tr">Derinize uygun ürün seçilir.</span><span class="en">We pick products for your scalp.</span></small></span></li>
+        <li><span><b><span class="tr">Arındırma ve buhar</span><span class="en">Cleanse &amp; steam</span></b><small><span class="tr">Gözenekler açılır, saç derisi nefes alır.</span><span class="en">Pores open, the scalp breathes.</span></small></span></li>
+        <li><span><b><span class="tr">Masaj ve bakım</span><span class="en">Massage &amp; care</span></b><small><span class="tr">Organik maske, ılık su ritüeli.</span><span class="en">Organic mask, warm water ritual.</span></small></span></li>
+        <li><span><b><span class="tr">Fön ve şekil</span><span class="en">Blow-dry &amp; style</span></b><small><span class="tr">Hafif, parlak ve hacimli çıkarsınız.</span><span class="en">You leave light, shiny and full.</span></small></span></li>
+      </ol></div>
+    </div>
+  </div>
+</section>
+
+<section id="renk">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker"><span class="tr">Renk</span><span class="en">Colour</span></span>
+      <h2><span class="tr">Uzun süre kalan, doğal görünen renk</span><span class="en">Colour that lasts and looks like yours</span></h2>
+      <p class="lead"><span class="tr">En çok istenen tonlar. Hangisinin size yakışacağını koltukta birlikte karar veririz.</span><span class="en">Our most requested tones. We decide together in the chair.</span></p>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<section id="ziyaret" style="background:radial-gradient(60% 60% at 15% 20%,#4a1830,transparent 70%),#140810">
+  <div class="wrap visit">
+    <div class="panel reveal">
+      <h2 style="font-size:clamp(1.8rem,4vw,2.6rem)"><span class="tr">Randevu talebi</span><span class="en">Request a visit</span></h2>
+      <form id="f">
+        <label for="ad"><span class="tr">Adınız</span><span class="en">Your name</span><input id="ad" required autocomplete="name"></label>
+        <label for="hz"><span class="tr">Hizmet</span><span class="en">Service</span><select id="hz"></select></label>
+        <div class="two">
+          <label for="gun"><span class="tr">Gün</span><span class="en">Day</span><input id="gun" type="date" required></label>
+          <label for="saat"><span class="tr">Saat</span><span class="en">Time</span><select id="saat"></select></label>
+        </div>
+        <button class="btn fill" type="submit"><span class="tr">WhatsApp ile gönder</span><span class="en">Send via WhatsApp</span></button>
+        <div id="out"><span class="tr">Mesajınız WhatsApp'ta hazır açılır.</span><span class="en">Your message opens ready in WhatsApp.</span></div>
+      </form>
+    </div>
+    <div class="panel reveal">
+      <span class="status" id="st"><i></i><span id="stt"></span></span>
+      <table id="hours"></table>
+      <div class="row"><span><span class="tr">Adres</span><span class="en">Address</span></span><span>Mustafa Kemal Cd. No:65 K1 D1, Bornova</span></div>
+      <div class="row"><span><span class="tr">Telefon</span><span class="en">Phone</span></span><span>0232 342 03 13</span></div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Saloon+Locca+Bornova" target="_blank" rel="noopener"><span class="tr">Yol tarifi al</span><span class="en">Get directions</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Saloon Locca · Bornova / İzmir</span><span class="demo"><span class="tr">Örnek tasarım · Web tasarım: Webora</span><span class="en">Sample design · Web design: Webora</span></span></div></footer>
+
+<a class="fab" id="fab" href="https://wa.me/905071993424" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
+  <span class="tr">Yazın</span><span class="en">Chat</span>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const WA="905071993424";
+const reduceM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const T={
+  tr:{svc:[["Kesim & Fön","Yüz hattınıza göre kesim, yıkama ve şekillendirme.","45–60 dk","cut"],["Renk & Balyaj","Uzun süre kalan, doğal geçişli renk ve balyaj.","2–3 saat","color"],["Head Spa","Saç derisi analizi, organik bakım ve masaj ritüeli.","60 dk","spa"],["Keratin & Bakım","Elektriklenmeyi alan, parlaklık veren yoğun bakım.","90 dk","care"],["Gelin & Özel Gün","Deneme dahil gelin saçı ve özel gün topuzları.","Randevuyla","bride"],["Erkek Kesim","Makas ve makineyle modern erkek kesimi.","30 dk","men"]],
+      chips:[["Bal sarısı","Sıcak, aydınlık","linear-gradient(160deg,#f3d29a,#c99350 60%,#8a5a2b)"],["Bakır","Canlı, ışıltılı","linear-gradient(160deg,#f0a36b,#b8552c 60%,#6e2a15)"],["Küllü kahve","Soğuk, mat","linear-gradient(160deg,#a89482,#6b5848 60%,#3a2e26)"],["Çikolata","Derin, parlak","linear-gradient(160deg,#8a5a43,#4b2a1d 60%,#24130d)"],["Gül altın","Pembe, yumuşak","linear-gradient(160deg,#f4c4b6,#d48e86 60%,#8f4f55)"],["Platin","Buz gibi açık","linear-gradient(160deg,#ffffff,#d9d3cf 60%,#9d958f)"]],
+      days:["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"],closed:"Kapalı",open:"Şu an açık",shut:"Şu an kapalı",name:"Adınız soyadınız",
+      closedDay:"Pazartesi ve salı kapalıyız, lütfen başka gün seçin.",btn:"WhatsApp'ı aç",your:"Mesajınız: ",
+      msg:(n,d,t,s)=>"Merhaba, ben "+n+". "+d+" günü saat "+t+" için "+s+" randevusu almak istiyorum."},
+  en:{svc:[["Cut & Blow-dry","A cut shaped to your face, wash and style.","45–60 min","cut"],["Colour & Balayage","Long-lasting colour with soft, natural blends.","2–3 hrs","color"],["Head Spa","Scalp check, organic care and massage ritual.","60 min","spa"],["Keratin & Care","Deep treatment for frizz-free shine.","90 min","care"],["Bridal & Events","Bridal hair with trial, updos for special days.","By appointment","bride"],["Men's Cut","Modern men's cut with scissors and clipper.","30 min","men"]],
+      chips:[["Honey blonde","Warm, bright","linear-gradient(160deg,#f3d29a,#c99350 60%,#8a5a2b)"],["Copper","Vivid, glowing","linear-gradient(160deg,#f0a36b,#b8552c 60%,#6e2a15)"],["Ash brown","Cool, matte","linear-gradient(160deg,#a89482,#6b5848 60%,#3a2e26)"],["Chocolate","Deep, glossy","linear-gradient(160deg,#8a5a43,#4b2a1d 60%,#24130d)"],["Rose gold","Pink, soft","linear-gradient(160deg,#f4c4b6,#d48e86 60%,#8f4f55)"],["Platinum","Icy light","linear-gradient(160deg,#ffffff,#d9d3cf 60%,#9d958f)"]],
+      days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],closed:"Closed",open:"Open now",shut:"Closed now",name:"Full name",
+      closedDay:"We're closed Monday and Tuesday — please pick another day.",btn:"Open WhatsApp",your:"Your message: ",
+      msg:(n,d,t,s)=>"Hello, I'm "+n+". I'd like to book "+s+" on "+d+" at "+t+"."}
+};
+const ICO={
+  cut:'<path d="M14 40a6 6 0 1 0 0-.1M14 16a6 6 0 1 0 0-.1M19 19l27 22M19 37l27-22" />',
+  color:'<path d="M27 6c8 12 14 19 14 27a14 14 0 0 1-28 0c0-8 6-15 14-27z"/><path d="M20 34a7 7 0 0 0 7 7"/>',
+  spa:'<path d="M8 34c6-4 12-4 19 0s13 4 19 0M8 42c6-4 12-4 19 0s13 4 19 0"/><path d="M27 8c5 6 5 12 0 18-5-6-5-12 0-18z"/>',
+  care:'<path d="M20 8h14v8H20zM18 16h18l3 30H15z"/><path d="M22 28h10"/>',
+  bride:'<path d="M27 10l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path d="M14 46h26"/>',
+  men:'<circle cx="27" cy="20" r="10"/><path d="M11 48c2-10 9-14 16-14s14 4 16 14"/>'
+};
+// open hours: 0=Sun..6=Sat; [open,close] or null
+const H=[[10,20],null,null,[8.5,20],[8.5,20],[8.5,20],[8.5,20]];
+const fmt=h=>String(Math.floor(h)).padStart(2,"0")+":"+(h%1?"30":"00");
+const now=new Date(),d=now.getDay(),hh=now.getHours()+now.getMinutes()/60;
+const isOpen=!!H[d]&&hh>=H[d][0]&&hh<H[d][1];
+let lang="tr";
+try{const q=new URLSearchParams(location.search).get("lang");lang=(q==="en"||q==="tr")?q:(localStorage.getItem("locca-lang")||"tr")}catch(e){}
+
+const cards=document.getElementById("cards"),chips=document.getElementById("chips"),hz=document.getElementById("hz"),hours=document.getElementById("hours"),saat=document.getElementById("saat");
+for(let h=9;h<=19;h++)saat.add(new Option(fmt(h)));saat.value="14:00";
+
+function render(){
+  const L=T[lang];
+  document.documentElement.lang=lang;document.documentElement.dataset.lang=lang;
+  try{localStorage.setItem("locca-lang",lang)}catch(e){}
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.set===lang));
+  cards.innerHTML=L.svc.map(s=>`<article class="card reveal in"><svg class="ico" viewBox="0 0 54 54" fill="none" stroke="#c9845f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[s[3]]}</svg><h3>${s[0]}</h3><p>${s[1]}</p><span class="meta">${s[2]}</span></article>`).join("");
+  chips.innerHTML=L.chips.map(c=>`<div class="chip"><div class="swatch" style="background:${c[2]}"></div><b>${c[0]}</b><small>${c[1]}</small></div>`).join("");
+  const si=hz.selectedIndex<0?0:hz.selectedIndex;hz.innerHTML="";L.svc.forEach(s=>hz.add(new Option(s[0])));hz.selectedIndex=si;
+  hours.innerHTML=[3,4,5,6,0,1,2].map(i=>`<tr class="${i===d?"today":""}"><td>${L.days[i]}</td><td>${H[i]?fmt(H[i][0])+"–"+fmt(H[i][1]):L.closed}</td></tr>`).join("");
+  document.getElementById("stt").textContent=isOpen?L.open:L.shut;
+  document.getElementById("ad").placeholder=L.name;
+  tilt();
+}
+document.getElementById("st").classList.toggle("open",isOpen);
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.set;render()}));
+
+function tilt(){
+  if(matchMedia("(hover:none)").matches)return;
+  document.querySelectorAll(".card").forEach(c=>{
+    c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*12}deg) translateZ(6px)`;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")});
+    c.addEventListener("pointerleave",()=>{c.style.transform=""});
+  });
+}
+render();
+
+const g=document.getElementById("gun"),iso=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let t=new Date(now.getTime()+864e5);while(!H[t.getDay()])t=new Date(t.getTime()+864e5);g.value=iso(t);g.min=iso(now);
+document.getElementById("f").addEventListener("submit",e=>{
+  e.preventDefault();const L=T[lang],out=document.getElementById("out");
+  if(!H[new Date(g.value+"T12:00").getDay()]){out.textContent=L.closedDay;return}
+  const m=L.msg(document.getElementById("ad").value,g.value.split("-").reverse().join("."),saat.value,hz.value);
+  out.innerHTML="";const a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);a.target="_blank";a.rel="noopener";a.className="btn fill";a.textContent=L.btn;
+  const p=document.createElement("div");p.textContent=L.your+m;out.append(a,p);
+});
+
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* letter reveal on title */
+const h1=document.querySelector(".hero h1");let n=0;
+h1.querySelectorAll("*").length;
+[...h1.childNodes].forEach(node=>{
+  const wrapChars=(txt,parent)=>{[...txt].forEach(c=>{const s=document.createElement("span");s.className="ch";s.textContent=c;s.style.animationDelay=(.15+n++*.06)+"s";parent.appendChild(s)})};
+  if(node.nodeType===3){const f=document.createDocumentFragment();wrapChars(node.textContent,f);node.replaceWith(f)}
+  else if(node.tagName==="I"){const t=node.textContent;node.textContent="";wrapChars(t,node)}
+});
+/* marquee */
+const words=["Kesim","Balyaj","Head Spa","Renk","Keratin","Gelin Saçı","Organik Bakım","Colour","Blow-dry"];
+document.getElementById("mq").innerHTML=words.concat(words).map(w=>`<span>${w}</span>`).join("");
+/* counters */
+document.querySelectorAll("[data-count]").forEach(el=>{
+  const end=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||"";
+  if(reduceM)return;const t0=performance.now()+900;
+  (function step(ts){const p=Math.min(Math.max((ts-t0)/1600,0),1),e=1-Math.pow(1-p,3);el.textContent=(end*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)})(t0);
+});
+/* progress bar, cursor glow, magnetic buttons */
+const prog=document.getElementById("prog"),glow=document.getElementById("glow");
+addEventListener("scroll",()=>{prog.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+addEventListener("pointermove",e=>{glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true});
+if(!matchMedia("(hover:none)").matches)document.querySelectorAll(".btn").forEach(b=>{
+  b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+  b.addEventListener("pointerleave",()=>{b.style.transform=""});
+});
+
+/* 3D hair strands */
+const cv=document.getElementById("gl");
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(window.THREE){try{
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,.1,100);C.position.set(0,0,9);
+  S.add(new THREE.HemisphereLight(0xffe7d6,0x2a0f1c,.9));
+  const k=new THREE.DirectionalLight(0xffd7a8,1.6);k.position.set(4,5,6);S.add(k);
+  const r=new THREE.PointLight(0xff8fa3,2.2,30);r.position.set(-5,-2,4);S.add(r);
+  const rim=new THREE.PointLight(0xfff1d6,1.8,30);rim.position.set(5,-3,-3);S.add(rim);
+  const U={t:{value:0}};
+  const grp=new THREE.Group();S.add(grp);
+  const cols=[0xc9845f,0xe3a99a,0xe8c690,0xb8683f,0xf0c9b4,0x9c4f3a];
+  const N=innerWidth<600?22:38;
+  for(let i=0;i<N;i++){
+    const ph=i*.37,off=(i-N/2)*.075,pts=[];
+    for(let j=0;j<=14;j++){const x=-7+j;pts.push(new THREE.Vector3(x,Math.sin(j*.55+ph)*.9+off+Math.sin(j*.21)*1.2-.4,Math.cos(j*.4+ph)*1.1-1+off*.6))}
+    const geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),220,.018+Math.random()*.03,8,false);
+    const mat=new THREE.MeshStandardMaterial({color:cols[i%cols.length],metalness:.75,roughness:.28});
+    const p=ph;
+    mat.onBeforeCompile=sh=>{sh.uniforms.uT=U.t;sh.vertexShader="uniform float uT;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n transformed.y+=sin(position.x*.7+uT*.9+"+p.toFixed(2)+")*.28;\n transformed.z+=cos(position.x*.5+uT*.6+"+p.toFixed(2)+")*.22;")};
+    grp.add(new THREE.Mesh(geo,mat));
+  }
+  grp.rotation.set(.25,-.35,-.18);
+  /* glinting gold dust */
+  const PN=innerWidth<600?260:600,pos=new Float32Array(PN*3);
+  for(let i=0;i<PN;i++){pos[i*3]=(Math.random()-.5)*18;pos[i*3+1]=(Math.random()-.5)*10;pos[i*3+2]=(Math.random()-.5)*8}
+  const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  const dot=document.createElement("canvas");dot.width=dot.height=64;const dx=dot.getContext("2d"),rg=dx.createRadialGradient(32,32,0,32,32,32);
+  rg.addColorStop(0,"rgba(255,240,210,1)");rg.addColorStop(.25,"rgba(232,198,144,.8)");rg.addColorStop(1,"rgba(232,198,144,0)");dx.fillStyle=rg;dx.fillRect(0,0,64,64);
+  const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.12,map:new THREE.CanvasTexture(dot),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  S.add(dust);
+  let mx=0,my=0;
+  addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.position.z=w<600?12:9;C.updateProjectionMatrix()}
+  new ResizeObserver(size).observe(cv);size();
+  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+  const clk=new THREE.Clock();
+  (function loop(){requestAnimationFrame(loop);if(!vis)return;
+    const el=clk.getElapsedTime();U.t.value=reduce?0:el;
+    if(!reduce){dust.rotation.y=el*.03;dust.position.y=Math.sin(el*.4)*.2;dust.material.opacity=.7+Math.sin(el*2)*.3}
+    grp.rotation.y+=((-.35+mx*.5)-grp.rotation.y)*.04;grp.rotation.x+=((.25+my*.3)-grp.rotation.x)*.04;
+    R.render(S,C)})();
+}catch(e){cv.style.display="none"}}
+}
+</script>
+</body>
+</html>
