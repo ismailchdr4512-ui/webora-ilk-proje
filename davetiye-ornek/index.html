@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elif & Burak · Düğün Davetiyesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b2f2a;--soft:#8a7768;--gold:#b08d57;--bg:#fbf7f2;--card:#fffdf9;--line:#eadfce}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;font-weight:300;color:var(--ink);background:var(--bg);line-height:1.6}
+.serif{font-family:'Cormorant Garamond',serif}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px;position:relative;overflow:hidden;
+background:radial-gradient(ellipse at 50% 0%,#f3e6d6 0%,transparent 60%),radial-gradient(ellipse at 0% 100%,#efe2e6 0%,transparent 55%),var(--bg)}
+.petal{position:absolute;width:14px;height:20px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#f2c9cf,#e8a9b2);opacity:.55;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(110svh) rotate(540deg)}}
+.kicker{letter-spacing:.35em;text-transform:uppercase;font-size:.72rem;color:var(--soft)}
+.names{font-size:clamp(3.2rem,13vw,6.5rem);line-height:1;margin:18px 0 6px;font-weight:400}
+.names span{color:var(--gold);font-style:italic;font-size:.6em;display:block;margin:6px 0}
+.date{font-size:1.15rem;letter-spacing:.12em;margin-top:14px}
+.photo{width:min(78vw,320px);aspect-ratio:3/4;border-radius:200px 200px 16px 16px;margin:32px auto 0;border:1px solid var(--line);
+background:linear-gradient(160deg,#e9d8c4,#d9b9a6 45%,#c9a2a0);display:flex;align-items:flex-end;justify-content:center;padding:18px;color:#fff;font-size:.8rem;letter-spacing:.1em;box-shadow:0 30px 60px -30px rgba(59,47,42,.45)}
+.scroll{margin-top:28px;font-size:.75rem;color:var(--soft);letter-spacing:.2em;text-decoration:none}
+section{max-width:620px;margin:0 auto;padding:64px 24px;text-align:center}
+h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:2.3rem;margin-bottom:10px}
+.orn{color:var(--gold);letter-spacing:.6em;margin-bottom:18px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 4px}
+.count b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;line-height:1}
+.count small{font-size:.7rem;letter-spacing:.15em;color:var(--soft);text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 22px;margin-top:18px;text-align:left}
+.row{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.row i{font-style:normal;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.3rem;min-width:60px}
+.btn{display:inline-block;margin-top:18px;padding:14px 26px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:.9rem;letter-spacing:.06em;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+form{display:grid;gap:12px;margin-top:18px;text-align:left}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:.95rem;color:var(--ink)}
+.choices{display:flex;gap:10px}
+.choices label{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:#fff}
+.choices input{display:none}
+.choices input:checked+span{color:var(--gold);font-weight:500}
+footer{text-align:center;padding:40px 24px 60px;color:var(--soft);font-size:.78rem}
+.badge{position:fixed;left:12px;bottom:12px;background:rgba(59,47,42,.88);color:#fff;font-size:.7rem;padding:7px 12px;border-radius:999px;letter-spacing:.04em;z-index:5}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <p class="kicker">Hayatımızın en güzel gününe davetlisiniz</p>
+  <h1 class="names serif">Elif<span>&amp;</span>Burak</h1>
+  <p class="date serif">15 · 05 · 2027 &nbsp;·&nbsp; Cumartesi</p>
+  <div class="photo">ÇİFTİN FOTOĞRAFI</div>
+  <a class="scroll" href="#geri-sayim">AŞAĞI KAYDIRIN ↓</a>
+</header>
+
+<section id="geri-sayim">
+  <p class="orn">✦ ✦ ✦</p>
+  <h2>Büyük güne kalan</h2>
+  <div class="count">
+    <div><b id="d">0</b><small>Gün</small></div>
+    <div><b id="h">0</b><small>Saat</small></div>
+    <div><b id="m">0</b><small>Dakika</small></div>
+    <div><b id="s">0</b><small>Saniye</small></div>
+  </div>
+</section>
+
+<section>
+  <p class="orn">✦ ✦ ✦</p>
+  <h2>Program</h2>
+  <div class="card">
+    <div class="row"><i>18:30</i><div><b>Karşılama</b><br>Bahçede ikram ve fotoğraf</div></div>
+    <div class="row"><i>19:30</i><div><b>Nikâh Töreni</b><br>Nikâh masası, açık havada</div></div>
+    <div class="row"><i>20:30</i><div><b>Yemek &amp; Eğlence</b><br>İlk dans ve pasta kesimi</div></div>
+  </div>
+</section>
+
+<section>
+  <p class="orn">✦ ✦ ✦</p>
+  <h2>Mekân</h2>
+  <div class="card" style="text-align:center">
+    <p class="serif" style="font-size:1.6rem">Gül Bahçesi Davet Salonu</p>
+    <p style="color:var(--soft)">Merkez, Isparta (örnek adres)</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Isparta" target="_blank" rel="noopener">Yol tarifi al</a>
+    <a class="btn ghost" id="cal" href="#">Takvime ekle</a>
+  </div>
+</section>
+
+<section id="lcv">
+  <p class="orn">✦ ✦ ✦</p>
+  <h2>Katılım (LCV)</h2>
+  <p style="color:var(--soft)">Lütfen 1 Mayıs'a kadar bildirin</p>
+  <form id="f">
+    <input id="ad" placeholder="Adınız Soyadınız" required>
+    <div class="choices">
+      <label><input type="radio" name="k" value="Katılıyorum" checked><span>Katılıyorum</span></label>
+      <label><input type="radio" name="k" value="Katılamıyorum"><span>Katılamıyorum</span></label>
+    </div>
+    <select id="kisi"><option>1 kişi</option><option>2 kişi</option><option>3 kişi</option><option>4 kişi</option></select>
+    <textarea id="not" rows="3" placeholder="Çifte bir not bırakın (isteğe bağlı)"></textarea>
+    <button class="btn" type="submit">WhatsApp ile gönder</button>
+  </form>
+</section>
+
+<footer>
+  <p class="serif" style="font-size:1.3rem;color:var(--ink)">Sizi aramızda görmekten mutluluk duyarız</p>
+  <p style="margin-top:8px">Bu bir örnek davetiyedir · Hazırlayan: Webora · webora.net.tr</p>
+</footer>
+<div class="badge">Örnek · Webora dijital davetiye</div>
+
+<script>
+const T=new Date('2027-05-15T18:30:00+03:00').getTime();
+function tick(){let x=Math.max(0,T-Date.now());const d=Math.floor(x/864e5);x-=d*864e5;const h=Math.floor(x/36e5);x-=h*36e5;const m=Math.floor(x/6e4);const s=Math.floor((x-m*6e4)/1e3);
+['d','h','m','s'].forEach((k,i)=>document.getElementById(k).textContent=[d,h,m,s][i]);}
+tick();setInterval(tick,1000);
+for(let i=0;i<14;i++){const p=document.createElement('div');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDuration=(9+Math.random()*10)+'s';p.style.animationDelay=(-Math.random()*15)+'s';document.querySelector('.hero').appendChild(p);}
+document.getElementById('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Elif & Burak Düğünü')+'&dates=20270515T153000Z/20270515T210000Z&location='+encodeURIComponent('Isparta');
+document.getElementById('cal').target='_blank';
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+const k=document.querySelector('input[name=k]:checked').value;
+const t='Elif & Burak düğünü LCV%0A'+encodeURIComponent('Ad: '+document.getElementById('ad').value+'\nDurum: '+k+'\nKişi: '+document.getElementById('kisi').value+'\nNot: '+document.getElementById('not').value);
+window.open('https://wa.me/?text='+t,'_blank');});
+</script>
+</body>
+</html>
