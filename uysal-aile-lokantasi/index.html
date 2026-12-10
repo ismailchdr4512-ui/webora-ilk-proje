@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uysal Aile Lokantası · Dijital Menü</title><meta name="theme-color" content="#1d1712">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--a:#b5651d;--bg:#1d1712}*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#f6f2ec;color:#1d1a17;max-width:560px;margin:auto;min-height:100vh}
+.demo{background:#000;color:#ccc;font-size:11.5px;text-align:center;padding:6px 10px}.demo b{color:var(--a)}
+.hero{position:relative;height:300px;background:linear-gradient(to top,var(--bg) 4%,rgba(0,0,0,.25) 70%),url(https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&h=650&q=70) center/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.hero small{letter-spacing:3px;font-size:11px;font-weight:600;color:var(--a);filter:brightness(1.4)}
+.hero h1{font-family:"Playfair Display",serif;font-size:32px;line-height:1.1;margin:6px 0 8px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#e6dcd3}.meta span{background:rgba(255,255,255,.13);padding:5px 10px;border-radius:20px;backdrop-filter:blur(4px)}
+.tabs{position:sticky;top:0;z-index:5;background:#f6f2ec;display:flex;gap:8px;overflow-x:auto;padding:14px 16px;border-bottom:1px solid #e7ddd2;scrollbar-width:none}
+.tab{border:0;background:#fff;border-radius:30px;padding:9px 16px;font:600 14px Inter;white-space:nowrap;color:#5a5048;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer}
+.tab.on{background:var(--bg);color:#fff}
+.cat{padding:22px 16px 6px}.cat h2{font-family:"Playfair Display",serif;font-size:24px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.cat h2:after{content:"";flex:1;height:1px;background:#e2d6ca}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.item b{font-weight:600;font-size:15.5px}.p{font-weight:700;color:var(--a);white-space:nowrap}
+.note{margin:6px 16px 0;font-size:12.5px;color:#8a7d72;background:#fff8ef;border:1px dashed #e4cdb0;border-radius:12px;padding:10px 12px}
+.info{margin:24px 16px;background:var(--bg);color:#eee;border-radius:20px;padding:22px;font-size:14px;line-height:1.7}
+.info b{color:#fff}.info a{color:#fff;text-decoration:none;display:block;margin-top:2px}
+.bar{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px;background:linear-gradient(transparent,#f6f2ec 30%)}
+.bar a{text-align:center;padding:14px;border-radius:14px;font-weight:600;text-decoration:none;font-size:15px}
+.call{background:var(--bg);color:#fff}.wa{background:#25d366;color:#fff}
+footer{text-align:center;font-size:12px;color:#9a8e84;padding:6px 0 20px}footer a{color:var(--a);font-weight:600;text-decoration:none}
+</style></head><body>
+<div class="demo"><b>Örnek tasarım</b> · Uysal Aile Lokantası için Webora'nın hazırladığı önizleme</div>
+<header class="hero"><small>Fırın Yemekleri · Sulu Yemek</small><h1>Uysal Aile Lokantası</h1><div class="meta"><span>★ 4,5 · 1.280 Google yorumu</span><span>📍 Isparta</span></div></header>
+<nav class="tabs"><button class="tab on" data-c="0">Günün Yemekleri</button><button class="tab" data-c="1">Ana Yemekler</button><button class="tab" data-c="2">Tatlılar</button><button class="tab" data-c="3">İçecekler</button></nav>
+<p class="note">Fiyatlar ve fotoğraflar işletmenin kendi menüsüyle doldurulacak. Fiyatı panelden tek tıkla güncelleyebilirsiniz.</p>
+<section class="cat" id="c0"><h2>Günün Yemekleri</h2><div class="item"><div><b>Fırın Yemekleri</b></div><span class="p">₺ —</span></div><div class="item"><div><b>Sulu Yemekler</b></div><span class="p">₺ —</span></div><div class="item"><div><b>Pilav</b></div><span class="p">₺ —</span></div></section><section class="cat" id="c1"><h2>Ana Yemekler</h2><div class="item"><div><b>Saç Kavurma</b></div><span class="p">₺ —</span></div><div class="item"><div><b>Şiş Köfte</b></div><span class="p">₺ —</span></div><div class="item"><div><b>Lahmacun</b></div><span class="p">₺ —</span></div></section><section class="cat" id="c2"><h2>Tatlılar</h2><div class="item"><div><b>Kaymaklı Kadayıf</b></div><span class="p">₺ —</span></div></section><section class="cat" id="c3"><h2>İçecekler</h2><div class="item"><div><b>Çay</b></div><span class="p">₺ —</span></div><div class="item"><div><b>Ayran</b></div><span class="p">₺ —</span></div></section>
+<div class="info"><b>Çalışma saatleri</b><br>Pzt–Cmt 09:00 – 21:00<br><br><b>Adres</b><br>Pirimehmet Mah. 1757. Sk., Merkez/Isparta<br><br><b>Telefon</b><a href="tel:+902462186036">0246 218 60 36</a></div>
+<footer>Dijital menü: <a href="https://webora.net.tr">Webora</a> · Örnek fotoğraf: Unsplash</footer>
+<div class="bar"><a class="call" href="tel:+902462186036">📞 Ara</a><a class="wa" href="https://webora.net.tr/teklif-al/">Bu menüyü istiyorum</a></div>
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');const s=document.getElementById('c'+t.dataset.c);scrollTo({top:s.offsetTop-70,behavior:'smooth'})});
+</script></body></html>

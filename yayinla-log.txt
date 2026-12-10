@@ -1,0 +1,6 @@
+warning: skipped previously applied commit e65c119
+hint: use --reapply-cherry-picks to include skipped commits
+hint: Disable this message with "git config set advice.skippedCherryPicks false"
+Rebasing (1/2)Rebasing (2/2)Successfully rebased and updated refs/heads/main.
+To https://github.com/ismailchdr4512-ui/webora-ilk-proje.git
+   dbebfd7..cd3c779  main -> main
