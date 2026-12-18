@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konhas Lojistik | Güvenilir Nakliye ve Lojistik</title>
+<meta name="description" content="Konhas Lojistik – şehirlerarası nakliye, parsiyel taşıma, depolama. Hızlı teklif alın.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1220;--bg2:#111a2e;--or:#ff7a1a;--or2:#ffb347;--tx:#e9eef8;--mu:#93a1bd}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.demo{background:var(--or);color:#111;text-align:center;font-size:13px;font-weight:600;padding:6px 10px}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 6vw;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
+.logo{font-weight:900;font-size:24px;letter-spacing:.5px}.logo span{color:var(--or)}
+nav ul{display:flex;gap:28px;list-style:none;font-weight:600;color:var(--mu)}nav ul a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--or),var(--or2));color:#111;font-weight:800;padding:14px 26px;border-radius:999px;box-shadow:0 10px 30px #ff7a1a55;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px #ff7a1a77}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff40;box-shadow:none}
+header{position:relative;min-height:88vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;padding:60px 6vw 40px;overflow:hidden}
+header:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 75% 35%,#ff7a1a33,transparent 45%),radial-gradient(circle at 15% 80%,#2b6cff33,transparent 45%);animation:glow 9s ease-in-out infinite alternate;z-index:0}
+@keyframes glow{to{transform:translate(4%,-3%) scale(1.08)}}
+header>*{position:relative;z-index:1}
+.tag{display:inline-block;color:var(--or2);border:1px solid #ff7a1a66;border-radius:999px;padding:6px 16px;font-weight:600;font-size:14px;margin-bottom:22px}
+h1{font-size:clamp(40px,6vw,82px);line-height:.98;font-weight:900;letter-spacing:-1.5px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--or),var(--or2));-webkit-background-clip:text;color:transparent}
+.lead{color:var(--mu);font-size:20px;margin:24px 0 34px;max-width:560px;line-height:1.5}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.road{position:relative;height:420px}
+.road svg{width:100%;height:100%}
+.route{stroke-dasharray:8 10;animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-36}}
+.truck{offset-path:path("M40 330 C 160 250, 220 330, 330 220 S 520 120, 600 70");animation:drive 7s ease-in-out infinite;offset-rotate:auto}
+@keyframes drive{0%{offset-distance:0%}100%{offset-distance:100%}}
+.pin{animation:pulse 2s infinite}@keyframes pulse{50%{r:16;opacity:.4}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 6vw;margin-top:-20px}
+.stat{background:var(--bg2);border:1px solid #ffffff12;border-radius:20px;padding:26px;text-align:center}
+.stat b{display:block;font-size:40px;font-weight:900;color:var(--or)}.stat span{color:var(--mu)}
+section{padding:100px 6vw}
+.kicker{color:var(--or);font-weight:800;letter-spacing:3px;font-size:13px}
+h2{font-size:clamp(32px,4vw,52px);font-weight:900;margin:10px 0 40px;letter-spacing:-1px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:linear-gradient(160deg,#16213a,#0f182b);border:1px solid #ffffff12;border-radius:24px;padding:34px;transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px);border-color:#ff7a1a88}
+.card:after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:#ff7a1a14}
+.ic{width:58px;height:58px;border-radius:16px;background:#ff7a1a1f;display:grid;place-items:center;font-size:28px;margin-bottom:20px}
+.card h3{font-size:22px;margin-bottom:10px}.card p{color:var(--mu);line-height:1.6}
+.fleet{background:var(--bg2)}
+.fl{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.veh{border-radius:24px;padding:30px;background:#0b1220;border:1px solid #ffffff12;text-align:center}
+.veh svg{height:90px;margin-bottom:14px}.veh h3{font-size:20px}.veh p{color:var(--mu);margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{padding:28px;border-left:3px solid var(--or);background:#ffffff06;border-radius:0 18px 18px 0}
+.step:before{counter-increment:s;content:"0" counter(s);font-size:42px;font-weight:900;color:#ff7a1a55;display:block}
+.step h4{font-size:19px;margin:6px 0}.step p{color:var(--mu)}
+.quote{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center;background:linear-gradient(135deg,#ff7a1a,#ff9a3c);color:#111;border-radius:32px;margin:0 6vw;padding:60px}
+.quote h2{margin:0 0 14px}.quote p{font-size:18px}
+form{background:#0b1220;color:#fff;border-radius:24px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,select,textarea{width:100%;background:#16213a;border:1px solid #ffffff1f;border-radius:12px;padding:14px;color:#fff;font:inherit}
+textarea,.full{grid-column:1/-1}form .btn{justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:800}
+footer{padding:50px 6vw;color:var(--mu);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;border-top:1px solid #ffffff12;margin-top:100px}
+.wa{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px #25d36677;z-index:60;animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.reveal{opacity:0;transform:translateY(40px);transition:.8s}.reveal.on{opacity:1;transform:none}
+@media(max-width:900px){header,.quote{grid-template-columns:1fr}.road{height:280px}.grid,.fl,.steps,.stats{grid-template-columns:1fr 1fr}nav ul{display:none}.quote{padding:34px}form{grid-template-columns:1fr}}
+@media(max-width:560px){.grid,.fl,.steps{grid-template-columns:1fr}}
+</style></head><body>
+<div class="demo">Bu sayfa Webora tarafından Konhas Lojistik için hazırlanmış örnek bir tasarımdır · Rakamlar ve metinler örnektir</div>
+<nav><a class="logo" href="#">KONHAS<span>.</span>LOJİSTİK</a>
+<ul><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#filo">Filomuz</a></li><li><a href="#surec">Nasıl Çalışırız</a></li><li><a href="#teklif">Teklif Al</a></li></ul>
+<a class="btn" href="#teklif">Hemen Teklif Al →</a></nav>
+<header>
+<div><span class="tag">● Türkiye geneli nakliye</span>
+<h1>Yükünüz <em>yolda</em>,<br>aklınız rahat.</h1>
+<p class="lead">Şehirlerarası nakliye, parsiyel taşıma ve depolama. Yükünüzü zamanında, güvenle ve takip edilebilir şekilde teslim ediyoruz.</p>
+<div class="cta"><a class="btn" href="#teklif">Ücretsiz Fiyat Teklifi</a><a class="btn ghost" href="https://wa.me/905496412250">WhatsApp'tan Yazın</a></div></div>
+<div class="road"><svg viewBox="0 0 640 400">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2b6cff"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs>
+<path d="M40 330 C 160 250, 220 330, 330 220 S 520 120, 600 70" fill="none" stroke="#ffffff14" stroke-width="22" stroke-linecap="round"/>
+<path class="route" d="M40 330 C 160 250, 220 330, 330 220 S 520 120, 600 70" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+<circle class="pin" cx="40" cy="330" r="10" fill="#2b6cff"/><circle class="pin" cx="600" cy="70" r="10" fill="#ff7a1a"/>
+<text x="20" y="372" fill="#93a1bd" font-size="16" font-family="Outfit">Yükleme</text><text x="545" y="45" fill="#93a1bd" font-size="16" font-family="Outfit">Teslimat</text>
+<g class="truck"><g transform="translate(-34,-20)"><rect x="0" y="4" width="46" height="28" rx="4" fill="#ff7a1a"/><path d="M46 12h12l10 10v10H46z" fill="#ffb347"/><rect x="50" y="15" width="9" height="7" rx="1" fill="#0b1220"/><circle cx="12" cy="34" r="6" fill="#e9eef8"/><circle cx="56" cy="34" r="6" fill="#e9eef8"/></g></g>
+</svg></div></header>
+<div class="stats reveal"><div class="stat"><b data-n="15">0</b><span>Yıllık tecrübe*</span></div><div class="stat"><b data-n="81">0</b><span>İle teslimat*</span></div><div class="stat"><b data-n="40">0</b><span>Araçlık filo*</span></div><div class="stat"><b data-n="24">0</b><span>Saat iletişim*</span></div></div>
+<section id="hizmetler" class="reveal"><div class="kicker">HİZMETLERİMİZ</div><h2>Her yük için doğru çözüm</h2>
+<div class="grid">
+<div class="card"><div class="ic">🚛</div><h3>Şehirlerarası Nakliye</h3><p>Tam araç (komple) yükleriniz için Türkiye'nin her yerine hızlı ve güvenli taşıma.</p></div>
+<div class="card"><div class="ic">📦</div><h3>Parsiyel Taşıma</h3><p>Az yükünüz mü var? Diğer yüklerle birleştirip uygun fiyata ulaştırıyoruz.</p></div>
+<div class="card"><div class="ic">🏭</div><h3>Depolama</h3><p>Güvenli depolarda kısa ve uzun süreli stoklama, giriş–çıkış takibi.</p></div>
+<div class="card"><div class="ic">❄️</div><h3>Frigorifik Taşıma</h3><p>Soğuk zincir gerektiren gıda ve ürünler için ısı kontrollü araçlar.</p></div>
+<div class="card"><div class="ic">📍</div><h3>Canlı Takip</h3><p>Yükünüzün nerede olduğunu her an öğrenin, sürpriz yaşamayın.</p></div>
+<div class="card"><div class="ic">🛡️</div><h3>Sigortalı Taşıma</h3><p>Yükünüz yola çıktığı andan teslim edilene kadar güvence altında.</p></div>
+</div></section>
+<section id="filo" class="fleet reveal"><div class="kicker">FİLOMUZ</div><h2>Her ölçüde araç</h2><div class="fl">
+<div class="veh"><svg viewBox="0 0 160 80"><rect x="4" y="14" width="96" height="46" rx="6" fill="#ff7a1a"/><path d="M100 28h26l22 20v12h-48z" fill="#ffb347"/><circle cx="30" cy="64" r="10" fill="#e9eef8"/><circle cx="124" cy="64" r="10" fill="#e9eef8"/></svg><h3>Tır</h3><p>Komple yükler · 13,6 m dorse</p></div>
+<div class="veh"><svg viewBox="0 0 160 80"><rect x="14" y="20" width="80" height="40" rx="6" fill="#2b6cff"/><path d="M94 32h22l18 16v12H94z" fill="#7aa2ff"/><circle cx="38" cy="64" r="10" fill="#e9eef8"/><circle cx="114" cy="64" r="10" fill="#e9eef8"/></svg><h3>Kamyon</h3><p>Orta tonaj · bölgesel dağıtım</p></div>
+<div class="veh"><svg viewBox="0 0 160 80"><rect x="28" y="26" width="64" height="34" rx="6" fill="#ffb347"/><path d="M92 34h18l16 14v12H92z" fill="#ffd28a"/><circle cx="48" cy="64" r="9" fill="#e9eef8"/><circle cx="108" cy="64" r="9" fill="#e9eef8"/></svg><h3>Kamyonet</h3><p>Hızlı şehir içi teslimat</p></div>
+</div></section>
+<section id="surec" class="reveal"><div class="kicker">NASIL ÇALIŞIRIZ</div><h2>4 adımda teslimat</h2><div class="steps">
+<div class="step"><h4>Teklif isteyin</h4><p>Formu doldurun ya da WhatsApp'tan yazın.</p></div>
+<div class="step"><h4>Fiyatı netleştirelim</h4><p>Kısa sürede size özel fiyat dönüyoruz.</p></div>
+<div class="step"><h4>Yükleme</h4><p>Belirlenen gün ve saatte aracımız kapınızda.</p></div>
+<div class="step"><h4>Teslimat</h4><p>Takipli yolculuk, zamanında teslim.</p></div></div></section>
+<div id="teklif" class="quote reveal"><div><div class="kicker" style="color:#111">HIZLI TEKLİF</div><h2>Yükünüzü yazın,<br>fiyatı biz verelim.</h2><p>Formu doldurduğunuzda bilgiler doğrudan WhatsApp'a aktarılır.</p></div>
+<form onsubmit="event.preventDefault();var f=this;var t='Merhaba, teklif almak istiyorum.%0ANereden: '+encodeURIComponent(f.n.value)+'%0ANereye: '+encodeURIComponent(f.y.value)+'%0AYük: '+encodeURIComponent(f.t.value)+'%0ATarih: '+encodeURIComponent(f.d.value)+'%0ANot: '+encodeURIComponent(f.m.value);window.open('https://wa.me/905496412250?text='+t)">
+<input name="n" placeholder="Nereden (il/ilçe)" required><input name="y" placeholder="Nereye (il/ilçe)" required>
+<select name="t"><option>Komple (tam araç)</option><option>Parsiyel</option><option>Frigorifik</option><option>Depolama</option></select><input name="d" type="date">
+<textarea name="m" rows="3" placeholder="Yük bilgisi (cins, ağırlık, adet)"></textarea>
+<button class="btn full" type="submit">Teklifi WhatsApp'tan Gönder →</button></form></div>
+<footer><div><div class="logo">KONHAS<span>.</span>LOJİSTİK</div><p style="margin-top:10px">Güvenilir nakliye ve lojistik çözümleri</p></div>
+<div>WhatsApp: 0549 641 22 50<br>* İşaretli rakamlar örnektir</div><div>Tasarım: Webora</div></footer>
+<a class="wa" href="https://wa.me/905496412250" aria-label="WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('[data-n]').forEach(b=>{let n=+b.dataset.n,i=0;const t=setInterval(()=>{i+=Math.ceil(n/30);if(i>=n){i=n;clearInterval(t)}b.textContent=i+'+'},40)})}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
