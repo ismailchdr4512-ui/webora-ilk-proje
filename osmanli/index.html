@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#702c28">
+  <meta name="description" content="Tarihi Osmanlı Çiğköftecisi Isparta dijital menüsü. Çiğ köfte, tost, waffle ve içecek çeşitlerimiz.">
+  <meta name="format-detection" content="telephone=no">
+  <title>Menü | Tarihi Osmanlı Çiğköftecisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+/* Telefon öncelikli düzen: kare ürün görselleri kırpılmaz. */
+:root{--cream:#f6f0e6;--paper:#fffdf8;--ink:#33241e;--muted:#736358;--red:#702c28;--line:#e5d9c9;--nav-height:68px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 100% 0,#eee0cc,transparent 35rem),var(--cream);font:14px/1.6 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}img{display:block;max-width:100%}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #ac733a;outline-offset:4px}.wrap{width:min(1080px,calc(100% - 28px));margin-inline:auto}
+.skip{position:fixed;top:8px;left:8px;z-index:100;background:var(--paper);padding:12px;transform:translateY(-160%)}.skip:focus{transform:translateY(0)}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:19px 0 24px;background:radial-gradient(ellipse at 90% 15%,#a04c3b,transparent 70%),linear-gradient(135deg,#51231f,#77332a);color:#fff4e4;border-bottom:4px solid #be9561}
+.hero::before,.hero::after{content:'';position:absolute;z-index:-1;width:210px;height:210px;border:1px solid #f7dbb622;border-radius:50%;right:-110px;top:75px;box-shadow:0 0 0 16px #f7dbb608,0 0 0 32px #f7dbb606}.hero::after{left:-150px;top:-90px}
+.hero-photo{width:min(310px,calc(100% - 44px));height:auto;aspect-ratio:16/9;object-fit:contain;margin:0 auto;border:4px solid #f3dfbe;border-radius:18px;box-shadow:0 5px 0 #a98458,0 17px 25px #28161255;transform:perspective(900px) rotateX(3deg)}
+.hero-copy{padding-top:19px;text-align:center}.hero-copy .eyebrow{margin:0 0 7px;color:#e7c8a1}h1,h2,.farewell{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+h1{font-size:clamp(27px,7vw,37px);line-height:1.16;letter-spacing:-.025em;margin:0}h1 span{display:block}.tagline{font-size:12px;margin:10px 0 0;color:#ecd3b9}
+.service{margin:0;text-align:center;background:#eee2d0;padding:13px 18px;font-size:12px;line-height:1.6;color:#52362a}
+.category-nav{position:sticky;top:0;z-index:20;background:#f9f4ebf7;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 4px 15px #42261709}
+.nav-inner{display:flex;justify-content:flex-start;gap:7px;overflow-x:auto;padding:11px 2px 13px;scrollbar-width:none}.nav-inner::-webkit-scrollbar{display:none}
+.nav-inner a{flex-shrink:0;display:flex;align-items:center;min-height:44px;padding:9px 15px;border-radius:12px;text-decoration:none;white-space:nowrap;font-size:12px;font-weight:600;border:1px solid #e3d7c6;box-shadow:0 2px 0 #ddceba;background:#fffdf6;transition:background .18s,transform .18s}
+.nav-inner a[aria-current=location]{color:#fff5e6;background:linear-gradient(135deg,#874037,#602420);border-color:#702c28;box-shadow:0 3px 0 #491d1b,0 5px 10px #702c2820}
+.menu-tools{padding-top:24px}.menu-intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.menu-intro>span:last-child{font-size:11px;color:var(--muted)}
+.search-label{display:block;font-size:12px;margin-bottom:7px;color:var(--muted)}.search-box{display:flex;border:1px solid #dbcbb8;border-radius:14px;background:var(--paper);box-shadow:inset 0 2px 5px #5c35100a,0 3px 0 #e5d8c5;overflow:hidden}.search-box input{min-width:0;width:100%;border:0;background:none;font-size:16px;padding:13px 15px;color:var(--ink)}.search-box button{border:0;background:none;padding:8px 12px;color:var(--red);font-size:12px;min-height:44px}#search-status{margin:9px 0 0;font-size:12px;color:var(--muted)}
+main{padding-bottom:36px}.menu-section{padding-top:25px;margin-bottom:7px}.section-head{display:flex;gap:12px;align-items:center;margin-bottom:17px}.section-number{flex-shrink:0;display:grid;place-items:center;width:35px;height:35px;font:15px Georgia,serif;color:#89653f;border:1px solid #d9c4a6;border-radius:50%;background:linear-gradient(135deg,#fff8eb,#ead9be);box-shadow:0 3px 0 #d9c5a7}.section-head h2{font-size:27px;line-height:1.15;letter-spacing:-.025em;margin:0 0 5px}.section-head p{font-size:11px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}.card{--rx:0deg;--ry:0deg;display:grid;grid-template-columns:108px minmax(0,1fr);align-items:center;gap:13px;min-width:0;padding:12px;background:linear-gradient(145deg,#fffefa,#fdf8f0);border:1px solid #e4d6c3;border-radius:18px;box-shadow:0 4px 0 #e4d4be,0 9px 18px #593e2110,inset 0 1px 0 #fff;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .18s,box-shadow .18s}
+.photo{position:relative;display:block;width:100%;padding:0;aspect-ratio:1;border:3px solid #fff8ed;border-radius:14px;overflow:hidden;background:#eee1cd;box-shadow:0 3px 0 #d3bda0,0 6px 10px #51381d1c;transform:translateZ(4px)}
+.photo img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;object-position:center;min-height:0}
+.zoom-mark{position:absolute;bottom:4px;right:4px;width:22px;height:22px;border-radius:50%;background:#fff9edf0;color:var(--red);font-size:17px;line-height:20px;box-shadow:0 2px 5px #0002}
+.card-body{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:0}.card h3{font-size:15px;line-height:1.35;margin:0 0 7px;font-weight:700;overflow-wrap:anywhere;letter-spacing:-.015em}.description{font-size:11px;color:var(--muted);line-height:1.45;margin:0 0 10px}.price{display:inline-block;margin:0;padding:4px 10px;border:1px solid #e2ccb0;border-radius:9px;background:linear-gradient(135deg,#fff8e9,#f1e2c9);color:var(--red);box-shadow:0 2px 0 #d8bea0;font-size:18px;line-height:1.4;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.price small{font-size:12px;font-weight:600}
+footer{background:linear-gradient(145deg,#382a21,#251e19);color:#efdfc9;padding:32px 0 0;border-top:4px solid #b28b5e}.footer-main{display:grid;gap:20px}.farewell{font-size:32px;margin:0 0 6px}.footer-title{font-size:13px;margin:0}.contact{font-size:13px}.contact p{margin:0 0 12px}.contact b{display:block;color:#c9ad89;font-size:10px;letter-spacing:.14em;text-transform:uppercase}address{font-style:normal;max-width:360px}.notes{font-size:11px;color:#cdbba6;margin:25px 0}.credit{border-top:1px solid #514137;text-align:center;font-size:11px;color:#cdbba6;margin:0;padding:17px 0}.credit a{display:inline-block;padding:8px 2px;text-decoration:none}
+dialog{width:min(540px,calc(100% - 24px));max-height:90dvh;padding:15px;border:1px solid #e0c7a7;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 25px 80px #0005}dialog::backdrop{background:#201710bf;backdrop-filter:blur(5px)}.dialog-top{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}.dialog-top h2{font-size:22px;line-height:1.2;margin:0}.dialog-top button{min-height:44px;border:1px solid #d7c4a9;background:#f4e9d8;color:var(--red);padding:8px 13px;border-radius:10px}#large-photo{width:100%;max-height:65dvh;object-fit:contain;border-radius:12px}dialog>p{font-size:11px;color:var(--muted);text-align:center;margin-bottom:0}
+@media(max-width:359px){.card{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:10px}.card h3{font-size:14px}.hero-photo{width:260px}.section-head h2{font-size:25px}}
+@media(min-width:500px){.card{grid-template-columns:132px minmax(0,1fr)}.card h3{font-size:17px}.description{font-size:12px}}
+@media(min-width:800px){.wrap{width:min(1080px,calc(100% - 48px))}.hero{display:flex;justify-content:center;align-items:center;gap:36px;padding:28px 32px}.hero-photo{width:310px;margin:0}.hero-copy.wrap{width:auto;margin:0;padding:0;text-align:left}h1{font-size:39px}.tagline{font-size:13px}.grid{grid-template-columns:minmax(0,1fr);gap:20px}.card{grid-template-columns:116px minmax(0,1fr)}.card h3{font-size:16px}.section-head h2{font-size:32px}.menu-section{padding-top:32px}.footer-main{grid-template-columns:1fr 1fr}}
+@media(hover:hover){.card:hover{box-shadow:0 5px 0 #dec9ac,0 14px 25px #593e2120}.photo:hover .zoom-mark{background:var(--red);color:#fff}.nav-inner a:hover{transform:translateY(-1px)}}
+@media(hover:none){.photo:active{transform:scale(.97)}.nav-inner a:active{transform:translateY(2px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.card,.hero-photo,.photo{transform:none!important}}
+
+/* Kenardan kenara kapak ve tüm ekranlarda tek ürün sırası. */
+.hero{display:flex;align-items:flex-end;min-height:300px;height:clamp(300px,48vw,420px);padding:0;gap:0;background:#35221b}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;object-position:center 44%;border:0;border-radius:0;margin:0;box-shadow:none;transform:none;z-index:-2}
+.hero::before{inset:0;width:auto;height:auto;border:0;border-radius:0;box-shadow:none;background:linear-gradient(180deg,#20120d05 10%,#20120d28 40%,#20120de8 100%);z-index:-1}
+.hero::after{display:none}
+.hero-copy.wrap{width:min(860px,calc(100% - 36px));margin:0 auto;padding:60px 0 26px;text-align:left;text-shadow:0 2px 12px #0007}
+.hero-copy .eyebrow{color:#ffe0b0}.tagline{color:#fff0db}h1{font-size:clamp(30px,6vw,46px)}
+.wrap{max-width:860px}.grid{grid-template-columns:minmax(0,1fr)}
+.card{transform:none}.card h3{line-height:1.4}.description{font-size:12px}.photo{min-height:44px;transition:transform .18s}
+.search-box:focus-within{outline:2px solid #8e5340;outline-offset:3px}.search-box input:focus{outline:none}
+.menu-section{scroll-margin-top:86px}.notes{line-height:1.8}
+@media(min-width:600px){.card{grid-template-columns:150px minmax(0,1fr);padding:16px;gap:24px}.card h3{font-size:21px}.description{font-size:14px}.price{font-size:22px}.grid{gap:20px}}
+@media(max-width:359px){.hero{min-height:275px;height:275px}.hero-copy.wrap{width:calc(100% - 28px)}.card{grid-template-columns:88px minmax(0,1fr)}.price{font-size:17px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-2px)}.photo:hover{transform:scale(1.015)}}
+  .photo img[src*="extract-upload-"]{aspect-ratio:3/4;object-fit:cover}
+</style>
+</head>
+<body>
+  <a class="skip" href="#menu">Menüye geç</a>
+  <header class="hero">
+    <img class="hero-photo" src="hero.webp" width="1600" height="900" fetchpriority="high" alt="Çiğ köfte, kaşarlı tost ve çilekli waffle ile hazırlanan sofra">
+    <div class="hero-copy wrap">
+      <p class="eyebrow">Isparta · Ayazmana</p>
+      <h1>Tarihi Osmanlı <span>Çiğköftecisi</span></h1>
+      <p class="tagline">Baharatın lezzeti, sofranın sıcaklığı.</p>
+    </div>
+  </header>
+  <p class="service">Siparişinizi garsonumuza iletin, ödeme kasada alınır.</p>
+  <nav class="category-nav" aria-label="Menü kategorileri"><div class="nav-inner wrap" id="categories"></div></nav>
+  <div class="menu-tools wrap"><div class="menu-intro"><span class="eyebrow">LEZZET MENÜSÜ</span><span>59 seçenek</span></div><label class="search-label" for="menu-search">Ne aramıştınız?</label><div class="search-box"><input id="menu-search" type="search" placeholder="Dürüm, waffle, ayran…" autocomplete="off"><button id="clear-search" type="button" aria-label="Aramayı temizle" hidden>Temizle</button></div><p id="search-status" role="status" aria-live="polite"></p></div>
+  <main class="wrap" id="menu" aria-label="Yiyecek ve içecek menüsü">
+    <noscript>Menüyü görüntülemek için tarayıcınızda JavaScript’i etkinleştirin.</noscript>
+  </main>
+  <dialog id="photo-dialog" aria-labelledby="photo-title"><div class="dialog-top"><h2 id="photo-title"></h2><button id="close-photo" type="button" aria-label="Fotoğrafı kapat">Kapat</button></div><img id="large-photo" alt=""><p>Görseller temsilidir. Ürün görselleri yapay zekâ ile hazırlanmıştır.</p></dialog>
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <div><p class="farewell">Afiyet olsun.</p><p class="footer-title">Tarihi Osmanlı Çiğköftecisi</p></div>
+        <div class="contact">
+          <p><b>Telefon</b><span id="phone">0551 890 3300</span></p>
+          <address><b>Adres</b>Ayazmana Mah. 4403. Sk. No:1, 32030 Merkez / Isparta</address>
+        </div>
+      </div>
+      <p class="notes">Fiyatlarımıza KDV dahildir.<br>Görseller temsilidir. Ürün görselleri yapay zekâ ile hazırlanmıştır.</p>
+      <p class="credit">Dijital menü: <a href="https://webora.net.tr" target="_blank" rel="noopener noreferrer">Webora</a></p>
+    </div>
+  </footer>
+  <script>
+    // TÜM ÜRÜNLER: fiyat, açıklama ve fotoğrafları yalnızca bu listeden düzenleyin.
+    const MENU = [
+  {
+    "id": "cig-kofte",
+    "name": "Çiğ Köfte Dürümler",
+    "note": "İsotun karakteri, yeşilliğin ferahlığı.",
+    "items": [
+      {
+        "name": "Normal Dürüm",
+        "description": "Çiğ köfte dürüm",
+        "price": 90,
+        "image": "products/normal-durum.webp",
+        "alt": "Normal Dürüm — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/normal-durum-large.webp"
+      },
+      {
+        "name": "Doritoslu Dürüm",
+        "description": "Doritoslu çiğ köfte dürüm",
+        "price": 100,
+        "image": "products/doritoslu-durum.webp",
+        "alt": "Doritoslu Dürüm — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/doritoslu-durum-large.webp"
+      },
+      {
+        "name": "Mega Dürüm",
+        "description": "Mega boy çiğ köfte dürüm",
+        "price": 110,
+        "image": "products/mega-durum.webp",
+        "alt": "Mega Dürüm — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/mega-durum-large.webp"
+      },
+      {
+        "name": "Mega Doritoslu Dürüm",
+        "description": "Mega boy Doritoslu çiğ köfte dürüm",
+        "price": 120,
+        "image": "products/mega-doritoslu-durum.webp",
+        "alt": "Mega Doritoslu Dürüm — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/mega-doritoslu-durum-large.webp"
+      },
+      {
+        "name": "Ultra Mega Dürüm",
+        "description": "Ultra mega boy çiğ köfte dürüm",
+        "price": 140,
+        "image": "products/ultra-mega-durum.webp",
+        "alt": "Ultra Mega Dürüm — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/ultra-mega-durum-large.webp"
+      },
+      {
+        "name": "Ultra Mega Doritoslu Dürüm",
+        "description": "Ultra mega boy Doritoslu çiğ köfte dürüm",
+        "price": 150,
+        "image": "products/ultra-mega-doritoslu-durum.webp",
+        "alt": "Ultra Mega Doritoslu Dürüm — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/ultra-mega-doritoslu-durum-large.webp"
+      }
+    ],
+    "navName": "Dürümler"
+  },
+  {
+    "id": "porsiyonlar",
+    "name": "Porsiyonlar",
+    "note": "Çiğ köfte, dilediğiniz gramajda.",
+    "items": [
+      {
+        "name": "1 kg Çiğ Köfte",
+        "description": "1 kilogram",
+        "price": 500,
+        "image": "products/1-kg-cig-kofte.webp",
+        "alt": "1 kg Çiğ Köfte — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/1-kg-cig-kofte-large.webp"
+      },
+      {
+        "name": "750 gr Çiğ Köfte",
+        "description": "750 gram",
+        "price": 375,
+        "image": "products/750-gr-cig-kofte.webp",
+        "alt": "750 gr Çiğ Köfte — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/750-gr-cig-kofte-large.webp"
+      },
+      {
+        "name": "500 gr Çiğ Köfte",
+        "description": "500 gram",
+        "price": 250,
+        "image": "products/500-gr-cig-kofte.webp",
+        "alt": "500 gr Çiğ Köfte — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/500-gr-cig-kofte-large.webp"
+      },
+      {
+        "name": "600 gr Çiğ Köfte",
+        "description": "600 gram",
+        "price": 300,
+        "image": "products/600-gr-cig-kofte.webp",
+        "alt": "600 gr Çiğ Köfte — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/600-gr-cig-kofte-large.webp"
+      },
+      {
+        "name": "350 gr Çiğ Köfte",
+        "description": "350 gram",
+        "price": 175,
+        "image": "products/350-gr-cig-kofte.webp",
+        "alt": "350 gr Çiğ Köfte — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/350-gr-cig-kofte-large.webp"
+      },
+      {
+        "name": "1 kg Garnitürsüz Çiğ Köfte",
+        "price": 250,
+        "description": "1 kilogram · Garnitürsüz",
+        "image": "products/1-kg-garnitursuz-cig-kofte.webp",
+        "largeImage": "products/1-kg-garnitursuz-cig-kofte-large.webp",
+        "alt": "1 kg Garnitürsüz Çiğ Köfte — yapay zekâ ile hazırlanmış temsili ürün görseli"
+      }
+    ]
+  },
+  {
+    "id": "tostlar",
+    "name": "Tostlar",
+    "note": "Çıtır ekmek, sıcacık bir mola.",
+    "items": [
+      {
+        "name": "Sucuklu Tost",
+        "description": "Sucuklu",
+        "price": 100,
+        "image": "products/sucuklu-tost.webp",
+        "alt": "Sucuklu Tost — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/sucuklu-tost-large.webp"
+      },
+      {
+        "name": "Kaşarlı Tost",
+        "description": "Kaşar peynirli",
+        "price": 100,
+        "image": "products/kasarli-tost.webp",
+        "alt": "Kaşarlı Tost — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/kasarli-tost-large.webp"
+      },
+      {
+        "name": "Sucuklu Kaşarlı Tost",
+        "description": "Sucuk ve kaşar peyniri",
+        "price": 100,
+        "image": "products/sucuklu-kasarli-tost.webp",
+        "alt": "Sucuklu Kaşarlı Tost — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/sucuklu-kasarli-tost-large.webp"
+      }
+    ]
+  },
+  {
+    "id": "waffle",
+    "name": "Waffle",
+    "note": "Sofranın en tatlı yanı.",
+    "items": [
+      {
+        "name": "Bardak Waffle",
+        "description": "Bardakta sunum",
+        "price": 150,
+        "image": "products/bardak-waffle.webp",
+        "alt": "Bardak Waffle — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/bardak-waffle-large.webp"
+      },
+      {
+        "name": "Orta Boy Kova Waffle",
+        "description": "Orta boy kova",
+        "price": 200,
+        "image": "products/orta-boy-kova-waffle.webp",
+        "alt": "Orta Boy Kova Waffle — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/orta-boy-kova-waffle-large.webp"
+      },
+      {
+        "name": "Büyük Boy Kova Waffle",
+        "description": "Büyük boy kova",
+        "price": 300,
+        "image": "products/buyuk-boy-kova-waffle.webp",
+        "alt": "Büyük Boy Kova Waffle — yapay zekâ ile hazırlanmış temsili ürün görseli",
+        "largeImage": "products/buyuk-boy-kova-waffle-large.webp"
+      }
+    ]
+  },
+  {
+    "id": "icecekler",
+    "name": "İçecekler",
+    "note": "Lezzetin yanında iyi gider.",
+    "items": [
+      {
+        "name": "Küçük Ayran",
+        "description": "",
+        "price": 25,
+        "image": "products/kucuk-ayran-brand-v2.webp",
+        "alt": "Küçük Ayran — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli",
+        "largeImage": "products/kucuk-ayran-brand-v2-large.webp"
+      },
+      {
+        "name": "Tombul Ayran",
+        "description": "",
+        "price": 30,
+        "image": "products/tombul-ayran-brand-v2.webp",
+        "alt": "Tombul Ayran — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli",
+        "largeImage": "products/tombul-ayran-brand-v2-large.webp"
+      },
+      {
+        "name": "Şişe Acılı Ayran",
+        "description": "Acılı",
+        "price": 35,
+        "image": "products/sise-acili-ayran-brand-v2.webp",
+        "alt": "Şişe Acılı Ayran — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli",
+        "largeImage": "products/sise-acili-ayran-brand-v2-large.webp"
+      },
+      {
+        "name": "1 Litre Ayran",
+        "description": "1 litre",
+        "price": 70,
+        "image": "products/1-litre-ayran-brand-v2.webp",
+        "alt": "1 Litre Ayran — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli",
+        "largeImage": "products/1-litre-ayran-brand-v2-large.webp"
+      },
+      {
+        "name": "Teneke Kola",
+        "description": "",
+        "price": 65,
+        "image": "products/teneke-kola-brand-v2.webp",
+        "largeImage": "products/teneke-kola-brand-v2-large.webp",
+        "alt": "Teneke Kola — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "Teneke Lipton Çeşitleri",
+        "description": "",
+        "price": 60,
+        "image": "products/teneke-lipton-cesitleri-brand-v2.webp",
+        "largeImage": "products/teneke-lipton-cesitleri-brand-v2-large.webp",
+        "alt": "Teneke Lipton Çeşitleri — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "Teneke Fuse Tea Çeşitleri",
+        "description": "",
+        "price": 65,
+        "image": "products/teneke-fuse-tea-cesitleri-brand-v2.webp",
+        "largeImage": "products/teneke-fuse-tea-cesitleri-brand-v2-large.webp",
+        "alt": "Teneke Fuse Tea Çeşitleri — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "Soğuk Kahve Çeşitleri",
+        "description": "",
+        "price": 70,
+        "image": "products/soguk-kahve-cesitleri-brand-v2.webp",
+        "largeImage": "products/soguk-kahve-cesitleri-brand-v2-large.webp",
+        "alt": "Soğuk Kahve Çeşitleri — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "1 Litre Pepsi",
+        "description": "1 litre",
+        "price": 70,
+        "image": "products/1-litre-pepsi-brand-v2.webp",
+        "largeImage": "products/1-litre-pepsi-brand-v2-large.webp",
+        "alt": "1 Litre Pepsi — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "1,5 Litre Pepsi",
+        "description": "1,5 litre",
+        "price": 75,
+        "image": "products/1-5-litre-pepsi-brand-v2.webp",
+        "largeImage": "products/1-5-litre-pepsi-brand-v2-large.webp",
+        "alt": "1,5 Litre Pepsi — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "2,5 Litre Pepsi",
+        "description": "2,5 litre",
+        "price": 95,
+        "image": "products/2-5-litre-pepsi-brand-v2.webp",
+        "largeImage": "products/2-5-litre-pepsi-brand-v2-large.webp",
+        "alt": "2,5 Litre Pepsi — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "1 Litre Yedigün",
+        "price": 70,
+        "description": "",
+        "image": "products/1-litre-yedigun-brand-v2.webp",
+        "largeImage": "products/1-litre-yedigun-brand-v2-large.webp",
+        "alt": "1 Litre Yedigün — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "1,5 Litre Yedigün",
+        "price": 75,
+        "description": "",
+        "image": "products/1-5-litre-yedigun-brand-v2.webp",
+        "largeImage": "products/1-5-litre-yedigun-brand-v2-large.webp",
+        "alt": "1,5 Litre Yedigün — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "2,5 Litre Yedigün",
+        "price": 90,
+        "description": "",
+        "image": "products/2-5-litre-yedigun-brand-v2.webp",
+        "largeImage": "products/2-5-litre-yedigun-brand-v2-large.webp",
+        "alt": "2,5 Litre Yedigün — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "1 Litre Zafer Gazoz",
+        "price": 80,
+        "description": "",
+        "image": "products/1-litre-zafer-gazoz-brand-v2.webp",
+        "largeImage": "products/1-litre-zafer-gazoz-brand-v2-large.webp",
+        "alt": "1 Litre Zafer Gazoz — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "2 Litre Zafer Gazoz",
+        "price": 90,
+        "description": "",
+        "image": "products/2-litre-zafer-gazoz-brand-v2.webp",
+        "largeImage": "products/2-litre-zafer-gazoz-brand-v2-large.webp",
+        "alt": "2 Litre Zafer Gazoz — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "1 Litre Fuse Tea Çeşitleri",
+        "price": 75,
+        "description": "",
+        "image": "products/1-litre-fuse-tea-cesitleri-brand-v2.webp",
+        "largeImage": "products/1-litre-fuse-tea-cesitleri-brand-v2-large.webp",
+        "alt": "1 Litre Fuse Tea Çeşitleri — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      }
+    ]
+  },
+  {
+    "id": "soda-su",
+    "name": "Soda, Su ve Süt",
+    "navName": "Soda & Su",
+    "note": "Küçük bir ferahlık molası.",
+    "items": [
+      {
+        "name": "Sade Soda",
+        "price": 20,
+        "description": "",
+        "image": "products/sade-soda-brand-v2.webp",
+        "largeImage": "products/sade-soda-brand-v2-large.webp",
+        "alt": "Sade Soda — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "Meyveli Soda",
+        "price": 25,
+        "description": "",
+        "image": "products/meyveli-soda-brand-v2.webp",
+        "largeImage": "products/meyveli-soda-brand-v2-large.webp",
+        "alt": "Meyveli Soda — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "Niğde Gazoz Cam Şişe",
+        "price": 30,
+        "description": "",
+        "image": "products/nigde-gazoz-cam-sise-brand-v2.webp",
+        "largeImage": "products/nigde-gazoz-cam-sise-brand-v2-large.webp",
+        "alt": "Niğde Gazoz Cam Şişe — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "Zafer Gazoz Cam Şişe",
+        "price": 30,
+        "description": "",
+        "image": "products/zafer-gazoz-cam-sise-brand-v2.webp",
+        "largeImage": "products/zafer-gazoz-cam-sise-brand-v2-large.webp",
+        "alt": "Zafer Gazoz Cam Şişe — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "Beypazarı Karadut / Frenk Aromalı",
+        "price": 25,
+        "description": "",
+        "image": "products/beypazari-karadut-frenk-aromali-brand-v2.webp",
+        "largeImage": "products/beypazari-karadut-frenk-aromali-brand-v2-large.webp",
+        "alt": "Beypazarı Karadut / Frenk Aromalı — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "Küçük Meyve Suyu Nektarı",
+        "price": 20,
+        "description": "",
+        "image": "products/kucuk-meyve-suyu-nektari-brand-v2.webp",
+        "largeImage": "products/kucuk-meyve-suyu-nektari-brand-v2-large.webp",
+        "alt": "Küçük Meyve Suyu Nektarı — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "0,5 Litre Su",
+        "price": 15,
+        "description": "",
+        "image": "products/0-5-litre-su-brand-v2.webp",
+        "largeImage": "products/0-5-litre-su-brand-v2-large.webp",
+        "alt": "0,5 Litre Su — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "1 Litre Su",
+        "price": 20,
+        "description": "",
+        "image": "products/1-litre-su-brand-v2.webp",
+        "largeImage": "products/1-litre-su-brand-v2-large.webp",
+        "alt": "1 Litre Su — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "1,5 Litre Su",
+        "price": 25,
+        "description": "",
+        "image": "products/1-5-litre-su-brand-v2.webp",
+        "largeImage": "products/1-5-litre-su-brand-v2-large.webp",
+        "alt": "1,5 Litre Su — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "5 Litre Su",
+        "price": 45,
+        "description": "",
+        "image": "products/5-litre-su-brand-v2.webp",
+        "largeImage": "products/5-litre-su-brand-v2-large.webp",
+        "alt": "5 Litre Su — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli"
+      },
+      {
+        "name": "1 Litre Süt",
+        "price": 55,
+        "description": "",
+        "image": "products/1-litre-sut.webp",
+        "largeImage": "products/1-litre-sut-large.webp",
+        "alt": "1 Litre Süt — yapay zekâ ile hazırlanmış temsili ürün görseli"
+      }
+    ]
+  },
+  {
+    "id": "salgam",
+    "name": "Şalgam ve Nar Ekşisi",
+    "navName": "Şalgam",
+    "note": "Sofraya eşlik eden tatlar.",
+    "items": [
+      {
+        "name": "1 Litre Acılı Şalgam",
+        "price": 70,
+        "description": "",
+        "image": "products/1-litre-acili-salgam-brand-v2.webp",
+        "alt": "1 Litre Acılı Şalgam — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli",
+        "largeImage": "products/1-litre-acili-salgam-brand-v2-large.webp"
+      },
+      {
+        "name": "1 Litre Acısız Şalgam",
+        "price": 70,
+        "description": "",
+        "image": "products/1-litre-acisiz-salgam-brand-v2.webp",
+        "alt": "1 Litre Acısız Şalgam — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli",
+        "largeImage": "products/1-litre-acisiz-salgam-brand-v2-large.webp"
+      },
+      {
+        "name": "300 ml Acılı Şalgam",
+        "price": 35,
+        "description": "",
+        "image": "products/300-ml-acili-salgam-brand-v2.webp",
+        "alt": "300 ml Acılı Şalgam — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli",
+        "largeImage": "products/300-ml-acili-salgam-brand-v2-large.webp"
+      },
+      {
+        "name": "300 ml Acısız Şalgam",
+        "price": 35,
+        "description": "",
+        "image": "products/300-ml-acisiz-salgam-brand-v2.webp",
+        "alt": "300 ml Acısız Şalgam — ambalajlı ürünün yapay zekâ ile hazırlanmış temsili görseli",
+        "largeImage": "products/300-ml-acisiz-salgam-brand-v2-large.webp"
+      },
+      {
+        "name": "1 Litre Nar Ekşisi",
+        "price": 160,
+        "description": "",
+        "image": "products/1-litre-nar-eksisi.webp",
+        "largeImage": "products/1-litre-nar-eksisi-large.webp",
+        "alt": "1 Litre Nar Ekşisi — yapay zekâ ile hazırlanmış temsili ürün görseli"
+      }
+    ]
+  },
+  {
+    "id": "dogal-ozler",
+    "name": "Doğal Özler",
+    "note": "Öz ve pekmez çeşitlerimiz.",
+    "items": [
+      {
+        "name": "Keçiboynuzu Özü",
+        "price": 350,
+        "description": "",
+        "image": "products/extract-upload-09-1000243950.jpg",
+        "largeImage": "products/extract-upload-09-1000243950.jpg",
+        "alt": "Keçiboynuzu Özü — Eylülzade ürün görseli"
+      },
+      {
+        "name": "Karadut Pekmezi",
+        "price": 325,
+        "description": "",
+        "image": "products/extract-upload-08-1000243949.jpg",
+        "largeImage": "products/extract-upload-08-1000243949.jpg",
+        "alt": "Karadut Pekmezi — Eylülzade ürün görseli"
+      },
+      {
+        "name": "Kızılcık Özü",
+        "price": 390,
+        "description": "",
+        "image": "products/extract-upload-04-1000243953.jpg",
+        "largeImage": "products/extract-upload-04-1000243953.jpg",
+        "alt": "Kızılcık Özü — Eylülzade ürün görseli"
+      },
+      {
+        "name": "Karadut Özü 1400 gr",
+        "price": 400,
+        "description": "",
+        "image": "products/extract-upload-06-1000243951.jpg",
+        "largeImage": "products/extract-upload-06-1000243951.jpg",
+        "alt": "Karadut Özü 1400 gr — Eylülzade ürün görseli"
+      },
+      {
+        "name": "Servi Kozalak Özü",
+        "price": 350,
+        "description": "",
+        "image": "products/extract-upload-07-1000243941.png",
+        "largeImage": "products/extract-upload-07-1000243941.png",
+        "alt": "Servi Kozalak Özü — Eylülzade ürün görseli"
+      },
+      {
+        "name": "Lavanta Özü",
+        "price": 325,
+        "description": "",
+        "image": "products/extract-upload-03-1000243954.jpg",
+        "largeImage": "products/extract-upload-03-1000243954.jpg",
+        "alt": "Lavanta Özü — Eylülzade ürün görseli"
+      },
+      {
+        "name": "Taneli Karadut Özü",
+        "price": 425,
+        "description": "",
+        "image": "products/extract-upload-02-1000243955.jpg",
+        "largeImage": "products/extract-upload-02-1000243955.jpg",
+        "alt": "Taneli Karadut Özü — Eylülzade ürün görseli"
+      },
+      {
+        "name": "Karadut Özü 700 gr",
+        "price": 360,
+        "description": "",
+        "image": "products/extract-upload-06-1000243951.jpg",
+        "largeImage": "products/extract-upload-06-1000243951.jpg",
+        "alt": "Karadut Özü 700 gr — Eylülzade ürün görseli"
+      }
+    ]
+  }
+];
+    const PHONE = "0551 890 3300"; // İşletmenin telefon numarasını buraya yazın.
+    document.getElementById("phone").textContent = PHONE;
+
+    // Metinleri güvenle yerleştir; tüm fiyatlar Türk lirasıdır.
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    const number = value => new Intl.NumberFormat("tr-TR").format(value);
+    const nav = document.getElementById("categories");
+    const main = document.getElementById("menu");
+    nav.innerHTML = MENU.map((category,index) => `<a href="#${category.id}" ${index === 0 ? 'aria-current="location"' : ''}>${escapeHTML(category.navName || category.name)}</a>`).join("");
+    main.insertAdjacentHTML("beforeend", MENU.map((category,index) => `
+      <section class="menu-section" id="${category.id}" aria-labelledby="title-${category.id}">
+        <div class="section-head"><span class="section-number" aria-hidden="true">${String(index+1).padStart(2,"0")}</span>
+          <div><h2 id="title-${category.id}">${escapeHTML(category.name)}</h2><p>${escapeHTML(category.note)}</p></div>
+        </div>
+        <div class="grid">${category.items.map(item => `
+          <article class="card ${item.sizes ? 'package' : ''}" data-name="${escapeHTML(item.name)}">
+            <button class="photo" type="button" data-image="${escapeHTML(item.largeImage || item.image)}" data-title="${escapeHTML(item.name)}" aria-label="${escapeHTML(item.name)} görselini büyüt"><img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.alt)}" width="400" height="400" loading="lazy" decoding="async"><span class="zoom-mark" aria-hidden="true">+</span></button>
+            <div class="card-body"><h3>${escapeHTML(item.name)}</h3>
+              ${item.description ? `<p class="description">${escapeHTML(item.description)}</p>` : ''}
+              ${item.sizes ? `<div class="sizes">${item.sizes.map(size => `<div class="size"><span>${escapeHTML(size.label)}</span><strong>${number(size.price)} ₺</strong></div>`).join('')}</div>` : `<p class="price">${number(item.price)} <small>₺</small></p>`}
+            </div>
+          </article>`).join("")}</div>
+      </section>`).join(""));
+
+    // Kaydırılan bölümü izler; aktif sekmeyi yalnızca yatay yönde görünür tutar.
+    const sections = [...document.querySelectorAll(".menu-section")];
+    const links = [...nav.querySelectorAll("a")];
+    const bar = document.querySelector(".category-nav");
+    let current = -1, ticking = false;
+    function updateCategory(){
+      const threshold = bar.offsetHeight + 30;
+      let active = sections.findIndex(section => !section.hidden);
+      if(active < 0){links.forEach(link=>link.removeAttribute("aria-current"));current=-1;ticking=false;return;}
+      sections.forEach((section,index) => {if(!section.hidden && section.getBoundingClientRect().top <= threshold) active = index;});
+      if(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = Math.max(0, sections.findLastIndex(section => !section.hidden));
+      if(active !== current){
+        links.forEach((link,index) => {if(index === active) link.setAttribute("aria-current","location"); else link.removeAttribute("aria-current");});
+        const linkRect = links[active].getBoundingClientRect(), navRect = nav.getBoundingClientRect();
+        if(linkRect.left < navRect.left || linkRect.right > navRect.right) nav.scrollLeft += linkRect.left - navRect.left - (navRect.width - linkRect.width)/2;
+        current = active;
+      }
+      ticking = false;
+    }
+    function scheduleUpdate(){if(!ticking){ticking = true;requestAnimationFrame(updateCategory);}}
+    window.addEventListener("scroll",scheduleUpdate,{passive:true});
+    window.addEventListener("resize",scheduleUpdate);
+    window.addEventListener("load",scheduleUpdate);
+    updateCategory();
+    // Türkçe harflere uygun arama; gizlenen bölümler gezinmeden de çıkarılır.
+    const search = document.getElementById('menu-search');
+    const clearSearch = document.getElementById('clear-search');
+    const normalize = text => text.toLocaleLowerCase('tr-TR').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    function filterMenu(){
+      const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);let count=0;
+      sections.forEach((section,index)=>{
+        let visible=0;
+        section.querySelectorAll('.card').forEach(card=>{card.hidden=!terms.every(term=>normalize(card.dataset.name).includes(term));if(!card.hidden){visible++;count++;}});
+        section.hidden=visible===0;links[index].hidden=section.hidden;
+      });
+      clearSearch.hidden=!search.value;
+      document.getElementById('search-status').textContent=terms.length ? (count ? `${count} ürün bulundu.` : 'Ürün bulunamadı. Farklı bir kelime deneyin.') : '';
+      current=-1;scheduleUpdate();
+    }
+    search.addEventListener('input',filterMenu);
+    clearSearch.addEventListener('click',()=>{search.value='';filterMenu();search.focus();});
+    const dialog=document.getElementById('photo-dialog');
+    document.querySelectorAll('button.photo').forEach(button=>button.addEventListener('click',()=>{
+      const img=document.getElementById('large-photo');img.src=button.dataset.image;img.alt=button.querySelector('img').alt;
+      document.getElementById('photo-title').textContent=button.dataset.title;dialog.showModal();
+    }));
+    document.getElementById('close-photo').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
+  </script>
+</body>
+</html>
