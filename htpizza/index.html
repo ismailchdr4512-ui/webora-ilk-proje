@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ad1d16">
+  <meta name="description" content="HT Pizza menüsü ve güncel fiyatları.">
+  <title>HT Pizza Menü | Webora</title>
+  <style>
+    :root{--red:#bd2119;--deep:#72150f;--gold:#f4c84d;--ink:#251a16;--muted:#756963;--paper:#fff8ef;--line:#eaded1;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:74px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.48}
+    .hero{position:relative;min-height:270px;overflow:hidden;background:#30100d;color:#fff;isolation:isolate}
+    .hero-photo,.hero-shade{position:absolute;inset:0;z-index:-1}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(1.08)}
+    .hero-shade{background:linear-gradient(90deg,rgba(66,11,8,.92) 0%,rgba(78,13,7,.76) 42%,rgba(41,12,8,.18) 100%),linear-gradient(0deg,rgba(24,9,7,.38),transparent 50%)}
+    .hero-inner{max-width:1100px;min-height:270px;margin:auto;padding:24px 22px 26px;display:flex;align-items:flex-end;gap:18px}
+    .brand-mark{width:90px;height:78px;object-fit:cover;border:3px solid #fff;border-radius:16px;box-shadow:0 8px 25px #1b090780}
+    .brand-copy{max-width:650px}
+    .eyebrow{display:inline-block;margin:0 0 6px;padding:4px 10px;border-radius:999px;background:var(--gold);color:#4b1c12;font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+    h1{margin:0;font-size:clamp(34px,7vw,58px);line-height:.98;letter-spacing:-.045em;font-weight:950;text-shadow:0 2px 14px #15060555}
+    .hero-copy{margin:10px 0 0;color:#fff5e9;font-size:17px;font-weight:650}
+    .pay-badge{position:absolute;right:18px;top:18px;background:#fff;color:var(--deep);padding:8px 13px;border-radius:999px;font-weight:850;font-size:13px;box-shadow:0 5px 18px #230a0840}
+    .contact-wrap{max-width:1100px;margin:0 auto;padding:18px 16px}
+    .contact-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:22px;padding:22px 24px;border:1px solid #e5c978;border-radius:20px;background:linear-gradient(120deg,#fffdf8,#fff1d2);box-shadow:0 8px 24px #72150f0d}
+    .contact-address{display:flex;align-items:center;gap:14px;min-width:0}
+    .contact-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:#f8e6b8;color:var(--deep)}
+    .contact-icon svg,.order-phone svg{width:23px;height:23px;flex:none}
+    .contact-label{display:block;margin-bottom:4px;color:var(--deep);font-size:12px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+    .contact-address address{font-style:normal;font-size:15px;font-weight:650;line-height:1.55}
+    .order-phone{display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;padding:12px 22px;border-radius:14px;background:var(--red);color:#fff;text-decoration:none;box-shadow:0 5px 14px #bd211922;transition:background .15s}
+    .order-phone:hover{background:var(--deep)}
+    .order-phone:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
+    .order-phone small{display:block;font-size:11px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#ffebce}
+    .order-phone strong{display:block;font-size:21px;line-height:1.5;white-space:nowrap;letter-spacing:.01em}
+    @media(max-width:649px){.contact-wrap{padding:14px 16px}.contact-card{grid-template-columns:1fr;gap:16px;padding:18px}.contact-address{gap:11px}.contact-address address{font-size:14px}.order-phone{width:100%;padding:12px 14px}}
+    .nav-wrap{position:sticky;top:0;z-index:5;background:#fffdf9ee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .nav{max-width:1100px;margin:auto;display:flex;gap:8px;overflow:auto;padding:11px 16px;scrollbar-width:none}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{white-space:nowrap;text-decoration:none;color:var(--deep);font-size:14px;font-weight:800;background:#fff2d4;border:1px solid #f1d78f;border-radius:999px;padding:7px 13px;transition:background .15s,transform .15s}
+    .nav a:hover{background:#f5d76f;transform:translateY(-1px)}
+    main{max-width:1100px;margin:auto;padding:23px 16px 48px}
+    .section{margin:24px 0 0}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 13px;padding-bottom:10px;border-bottom:2px solid var(--gold)}
+    .section-heading h2{margin:0;font-size:clamp(22px,4vw,29px);line-height:1.1;letter-spacing:-.025em}
+    .section-heading span{font-size:13px;color:var(--muted);font-weight:650}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    .item{display:grid;grid-template-columns:116px minmax(0,1fr);gap:13px;min-height:136px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 16px #5d201008;transition:transform .17s ease,box-shadow .17s ease}
+    .item:hover{transform:translateY(-2px);box-shadow:0 10px 24px #5d201018}
+    .product-photo{width:116px;height:100%;min-height:116px;max-height:152px;object-fit:cover;border-radius:12px;background:#f3e3d3}
+    .details{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:2px 3px 2px 0}
+    .item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+    .item h3{margin:0;color:var(--deep);font-size:17px;line-height:1.18;font-weight:900}
+    .price{flex:none;background:var(--gold);color:#36150e;border-radius:9px;padding:4px 8px;font-size:14px;font-weight:950;white-space:nowrap}
+    .desc{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.36}
+    .calories{margin:8px 0 0;color:#674437;font-size:13px;line-height:1.35;font-weight:750}
+    .calorie-disclaimer{margin:0 2px 12px;color:var(--muted);font-size:13px;line-height:1.4}
+    .burger-menu-option{display:inline-flex;align-self:flex-start;margin-top:9px;padding:6px 9px;border:1px solid #e9c85d;border-radius:9px;background:#fff5d9;color:#4b1c12;font-size:13px;font-weight:850;line-height:1.3}
+    .kitchen-section{margin:30px 0 0;padding:18px;border:1px solid #eddfca;border-radius:20px;background:linear-gradient(135deg,#fffaf0,#fff2d7)}
+    .kitchen-section .section-heading{margin-bottom:14px}
+    .kitchen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .kitchen-photo-frame{aspect-ratio:4/3;overflow:hidden;border:3px solid #fff;border-radius:15px;background:#ead8c1;box-shadow:0 7px 18px #5d201018}
+    .kitchen-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 26%;filter:brightness(1.025) saturate(1.08) contrast(1.025);transition:transform .25s ease}
+    .kitchen-photo-frame:hover .kitchen-photo{transform:scale(1.035)}
+    .social-poster{display:flex;justify-content:flex-end;margin:18px 0 0}
+    .social-poster a{display:block;width:min(100%,280px);overflow:hidden;border:1px solid #ead9c2;border-radius:18px;background:#46120d;box-shadow:0 10px 24px #3d170e20;transition:transform .2s ease,box-shadow .2s ease}
+    .social-poster a:hover{transform:translateY(-2px);box-shadow:0 14px 30px #3d170e30}
+    .social-poster img{display:block;width:100%;height:auto}
+    .sizes{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+    .size{background:#fff5e0;border:1px solid #f0dfb8;border-radius:7px;padding:4px 7px;font-size:12px;color:#523326;white-space:nowrap}
+    .size b{color:var(--deep);font-weight:900}
+    .pay-note{display:flex;align-items:center;gap:10px;margin-top:26px;padding:14px 16px;background:#fff0c8;border:1px solid #edce71;border-radius:14px;color:#5a3518;font-weight:800}
+    .pay-note strong{color:var(--deep)}
+    footer{background:linear-gradient(145deg,#2a1511,#4a1b12);color:#c9bbb2;padding:16px}
+    .footer-credit{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px 10px;text-align:center;font-size:13px;color:#c9bbb2}
+    .footer-credit strong{color:#e9e1dc}
+    .footer-credit a{color:#c9bbb2;font-weight:500;text-decoration:none;transition:color .15s}
+    .footer-credit a:hover,.footer-credit a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
+    .footer-actions a:focus-visible,.footer-credit a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    @media(min-width:650px){.hero,.hero-inner{min-height:320px}.hero-inner{padding:28px 28px 34px}.brand-mark{width:104px;height:90px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{padding-left:24px;padding-right:24px}main{padding:28px 24px 54px}.item{grid-template-columns:126px minmax(0,1fr);min-height:148px}.product-photo{width:126px;min-height:126px}.item h3{font-size:18px}.desc{font-size:13.5px}}
+    @media(min-width:980px){.hero,.hero-inner{min-height:355px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.item{grid-template-columns:120px minmax(0,1fr)}.product-photo{width:120px}}
+    @media(max-width:649px){.kitchen-section{padding:14px}.kitchen-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kitchen-photo-frame{aspect-ratio:1/1}.kitchen-photo-frame:last-child{grid-column:span 2;aspect-ratio:4/3}.social-poster{justify-content:center}.social-poster a{width:min(78vw,320px)}}
+    @media(max-width:390px){.hero-inner{padding-left:16px;padding-right:16px}.brand-mark{width:72px;height:66px}.hero-copy{font-size:15px}.item{grid-template-columns:98px minmax(0,1fr);gap:10px;padding:8px}.product-photo{width:98px;min-height:108px}.item h3{font-size:15px}.price{font-size:12px;padding:4px 6px}.desc{font-size:12px}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-photo"><img src="images/cino.jpg" alt="Fırından yeni çıkmış HT Pizza"></div>
+    <div class="hero-shade"></div>
+    <span class="pay-badge">Webora tasarımı</span>
+    <div class="hero-inner">
+      <img class="brand-mark" src="ht-pizza-logo.jpg" alt="HT Pizza logosu">
+      <div class="brand-copy">
+        <p class="eyebrow">Menü ve fiyatlar</p>
+        <h1>HT PIZZA</h1>
+        <p class="hero-copy">Canın ne çektiyse menüde bul.</p>
+      </div>
+    </div>
+  </header>
+  <section class="contact-wrap" aria-label="HT Pizza adres ve sipariş telefonu">
+    <div class="contact-card">
+      <div class="contact-address">
+        <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <div><span class="contact-label">Bizi ziyaret edin</span><address>Ayazmana Mahallesi, 124. Cadde No: 67/2<br>Merkez / Isparta</address></div>
+      </div>
+      <a class="order-phone" href="tel:+905374143408" aria-label="Sipariş için HT Pizza'yı ara: +90 537 414 34 08">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 4 1 1 5-3 2a16 16 0 0 0 6 6l2-3 5 1 1 4c0 1.1-.9 2-2 2C9.6 21 3 14.4 3 5c0-1.1.9-2 2-2Z"/></svg>
+        <span><small>Sipariş hattı · Hemen ara</small><strong>+90 537 414 34 08</strong></span>
+      </a>
+    </div>
+  </section>
+  <div class="nav-wrap"><nav class="nav" aria-label="Menü kategorileri">
+    <a href="#pizzalar">Pizzalar</a><a href="#burgerler">Burgerler</a><a href="#menuler">Menüler</a><a href="#ekstralar">Ekstralar</a>
+  </nav></div>
+  <main>
+    <section class="section" id="pizzalar" aria-labelledby="pizzalar-title">
+      <div class="section-heading"><h2 id="pizzalar-title">Pizzalar</h2><span>Küçük · Orta · Büyük</span></div>
+      <p class="calorie-disclaimer">Kalori değerleri yaklaşık porsiyon varsayımlarıyla hesaplanmıştır; gerçek değerler ürün gramajı ve hazırlanışına göre değişebilir.</p>
+      <div class="grid">
+        <article class="item"><img class="product-photo" src="images/cino.jpg" alt="Cino Pizza"><div class="details"><div class="item-head"><h3>Cino Pizza</h3></div><p class="desc">Pizza sosu, mozzarella peyniri, sucuk, mantar</p><div class="sizes"><span class="size">Küçük <b>130 TL</b></span><span class="size">Orta <b>200 TL</b></span><span class="size">Büyük <b>260 TL</b></span></div><p class="calories">Yaklaşık kalori: 850 / 1.250 / 1.650 kcal (küçük / orta / büyük)</p></div></article>
+        <article class="item"><img class="product-photo" src="images/mezeluna.jpg" alt="Mezeluna Pizza"><div class="details"><div class="item-head"><h3>Mezeluna Pizza</h3></div><p class="desc">Pizza sosu, mozzarella peyniri, salam, sosis, jambon, mantar</p><div class="sizes"><span class="size">Küçük <b>130 TL</b></span><span class="size">Orta <b>200 TL</b></span><span class="size">Büyük <b>260 TL</b></span></div><p class="calories">Yaklaşık kalori: 900 / 1.300 / 1.700 kcal (küçük / orta / büyük)</p></div></article>
+        <article class="item"><img class="product-photo" src="images/margarita.jpg" alt="Margarita Pizza"><div class="details"><div class="item-head"><h3>Margarita Pizza</h3></div><p class="desc">Pizza sosu, mozzarella peyniri, kekik, domates, beyaz peynir</p><div class="sizes"><span class="size">Küçük <b>130 TL</b></span><span class="size">Orta <b>200 TL</b></span><span class="size">Büyük <b>260 TL</b></span></div><p class="calories">Yaklaşık kalori: 800 / 1.200 / 1.600 kcal (küçük / orta / büyük)</p></div></article>
+        <article class="item"><img class="product-photo" src="images/meksika.jpg" alt="Meksika Pizza"><div class="details"><div class="item-head"><h3>Meksika Pizza</h3></div><p class="desc">Pizza sosu, mozzarella peyniri, sucuk, sosis, jalapeno biber, mantar, köz biber</p><div class="sizes"><span class="size">Küçük <b>130 TL</b></span><span class="size">Orta <b>200 TL</b></span><span class="size">Büyük <b>260 TL</b></span></div><p class="calories">Yaklaşık kalori: 900 / 1.300 / 1.700 kcal (küçük / orta / büyük)</p></div></article>
+        <article class="item"><img class="product-photo" src="images/karisik-ekstra.jpg" alt="Karışık Ekstra Pizza"><div class="details"><div class="item-head"><h3>Karışık Ekstra</h3></div><p class="desc">Pizza sosu, mozzarella peyniri, sucuk, sosis, salam, mantar, siyah zeytin, domates, yeşil biber, mısır</p><div class="sizes"><span class="size">Küçük <b>130 TL</b></span><span class="size">Orta <b>200 TL</b></span><span class="size">Büyük <b>260 TL</b></span></div><p class="calories">Yaklaşık kalori: 950 / 1.350 / 1.750 kcal (küçük / orta / büyük)</p></div></article>
+        <article class="item"><img class="product-photo" src="images/akdeniz.jpg" alt="Akdeniz Pizza"><div class="details"><div class="item-head"><h3>Akdeniz Pizza</h3></div><p class="desc">Pizza sosu, mozzarella, kekik, domates, yeşil biber, köz biber, dilim zeytin, beyaz peynir, mantar</p><div class="sizes"><span class="size">Küçük <b>130 TL</b></span><span class="size">Orta <b>200 TL</b></span><span class="size">Büyük <b>260 TL</b></span></div><p class="calories">Yaklaşık kalori: 850 / 1.250 / 1.650 kcal (küçük / orta / büyük)</p></div></article>
+        <article class="item"><img class="product-photo" src="images/ton-balikli.jpg" alt="Ton Balıklı Pizza"><div class="details"><div class="item-head"><h3>Ton Balıklı Pizza</h3></div><p class="desc">Pizza sosu, mozzarella, ton balığı, mısır, yeşil biber, dilim zeytin, mantar</p><div class="sizes"><span class="size">Küçük <b>130 TL</b></span><span class="size">Orta <b>200 TL</b></span><span class="size">Büyük <b>260 TL</b></span></div><p class="calories">Yaklaşık kalori: 850 / 1.250 / 1.650 kcal (küçük / orta / büyük)</p></div></article>
+        <article class="item"><img class="product-photo" src="images/vejeteryan.jpg" alt="Vejeteryan Pizza"><div class="details"><div class="item-head"><h3>Vejeteryan Pizza</h3></div><p class="desc">Pizza sosu, mozzarella, domates, mısır, yeşil biber, dilim zeytin, mantar</p><div class="sizes"><span class="size">Küçük <b>130 TL</b></span><span class="size">Orta <b>200 TL</b></span><span class="size">Büyük <b>260 TL</b></span></div><p class="calories">Yaklaşık kalori: 800 / 1.200 / 1.600 kcal (küçük / orta / büyük)</p></div></article>
+        <article class="item"><img class="product-photo" src="images/etcil.jpg" alt="Etçil Pizza"><div class="details"><div class="item-head"><h3>Etçil Pizza</h3></div><p class="desc">Pizza sosu, mozzarella, dana kavurma, taze soğan, yeşil biber, ekstra mozzarella</p><div class="sizes"><span class="size">Küçük <b>175 TL</b></span><span class="size">Orta <b>250 TL</b></span><span class="size">Büyük <b>300 TL</b></span></div><p class="calories">Yaklaşık kalori: 950 / 1.400 / 1.850 kcal (küçük / orta / büyük)</p></div></article>
+        <article class="item"><img class="product-photo" src="images/pastirmali.jpg" alt="Pastırmalı Pizza"><div class="details"><div class="item-head"><h3>Pastırmalı Pizza</h3></div><p class="desc">Pizza sosu, mozzarella peyniri, pastırma, köz biber, mantar</p><div class="sizes"><span class="size">Küçük <b>175 TL</b></span><span class="size">Orta <b>250 TL</b></span><span class="size">Büyük <b>300 TL</b></span></div><p class="calories">Yaklaşık kalori: 950 / 1.400 / 1.850 kcal (küçük / orta / büyük)</p></div></article>
+      </div>
+    </section>
+    <section class="section" id="burgerler" aria-labelledby="burgerler-title">
+      <div class="section-heading"><h2 id="burgerler-title">Burgerler</h2><span>Fiyatlar ürün başına</span></div>
+      <div class="grid three">
+        <article class="item"><img class="product-photo" src="images/hamburger.jpg" alt="Hamburger"><div class="details"><div class="item-head"><h3>Hamburger</h3><span class="price">220 TL</span></div><p class="desc">Hamburger ekmeği, 90 g köfte, marul, domates, turşu, patates</p><span class="burger-menu-option">Patates + 250 cc kola: +100 TL</span><p class="calories">Yaklaşık 800 kcal · Menü seçeneğiyle yaklaşık 1.200 kcal</p></div></article>
+        <article class="item"><img class="product-photo" src="images/double-hamburger.jpg" alt="Double Hamburger"><div class="details"><div class="item-head"><h3>Double Hamburger</h3><span class="price">350 TL</span></div><p class="desc">Hamburger ekmeği, 2 köfte, 2 marul, domates, turşu, patates</p><span class="burger-menu-option">Patates + 250 cc kola: +100 TL</span><p class="calories">Yaklaşık 1.050 kcal · Menü seçeneğiyle yaklaşık 1.450 kcal</p></div></article>
+        <article class="item"><img class="product-photo" src="images/cheese-hamburger.jpg" alt="Cheese Hamburger"><div class="details"><div class="item-head"><h3>Cheese Hamburger</h3><span class="price">270 TL</span></div><p class="desc">Hamburger ekmeği, köfte, cheddar peyniri, marul, domates, turşu, patates</p><span class="burger-menu-option">Patates + 250 cc kola: +100 TL</span><p class="calories">Yaklaşık 900 kcal · Menü seçeneğiyle yaklaşık 1.300 kcal</p></div></article>
+      </div>
+    </section>
+    <section class="section" id="menuler" aria-labelledby="menuler-title">
+      <div class="section-heading"><h2 id="menuler-title">Menüler</h2><span>Birlikte daha doyurucu</span></div>
+      <div class="grid">
+        <article class="item"><img class="product-photo" src="images/kucuk-menu-250cc.jpg" alt="Küçük boy pizza ve 250 cc kola"><div class="details"><div class="item-head"><h3>Küçük Menü</h3><span class="price">180 TL</span></div><p class="desc">Küçük boy pizza ve 250 cc kola</p><p class="calories">Yaklaşık 900 kcal</p></div></article>
+        <article class="item"><img class="product-photo" src="images/tekim-menu.jpg" alt="Tekim Menü"><div class="details"><div class="item-head"><h3>Tekim Menü</h3><span class="price">300 TL</span></div><p class="desc">Orta boy pizza, 250 cc kola, patates</p><p class="calories">Yaklaşık 1.600 kcal</p></div></article>
+        <article class="item"><img class="product-photo" src="images/super-ikili.jpg" alt="Süper İkili Menü"><div class="details"><div class="item-head"><h3>Süper İkili</h3><span class="price">450 TL</span></div><p class="desc">2 orta boy pizza, 1 litre içecek</p><p class="calories">Yaklaşık 2.900 kcal</p></div></article>
+        <article class="item"><img class="product-photo" src="images/doyuran-menu.jpg" alt="Doyuran Menü"><div class="details"><div class="item-head"><h3>Doyuran Menü</h3><span class="price">320 TL</span></div><p class="desc">Büyük boy pizza, 1 litre içecek</p><p class="calories">Yaklaşık 2.050 kcal</p></div></article>
+        <article class="item"><img class="product-photo" src="images/aile-menu.jpg" alt="Aile Menü"><div class="details"><div class="item-head"><h3>Aile Menü</h3><span class="price">675 TL</span></div><p class="desc">2 büyük boy pizza, 2 litre içecek, patates</p><p class="calories">Yaklaşık 4.450 kcal</p></div></article>
+      </div>
+    </section>
+    <section class="section" id="ekstralar" aria-labelledby="ekstralar-title">
+      <div class="section-heading"><h2 id="ekstralar-title">Ekstralar</h2><span>Yanına iyi gider</span></div>
+      <div class="grid three">
+        <article class="item"><img class="product-photo" src="images/parmak-patates.jpg" alt="Parmak Patates"><div class="details"><div class="item-head"><h3>Parmak Patates</h3><span class="price">50 TL</span></div><p class="desc">110 g</p><p class="calories">Yaklaşık 340 kcal (110 g)</p></div></article>
+        <article class="item"><img class="product-photo" src="images/sogan-halkasi.jpg" alt="5'li Soğan Halkası"><div class="details"><div class="item-head"><h3>5’li Soğan Halkası</h3><span class="price">50 TL</span></div><p class="calories">Yaklaşık 220 kcal (5 adet)</p></div></article>
+        <article class="item"><img class="product-photo" src="images/nugget.jpg" alt="4'lü Nugget"><div class="details"><div class="item-head"><h3>4’lü Nugget</h3><span class="price">50 TL</span></div><p class="calories">Yaklaşık 250 kcal (4 adet)</p></div></article>
+      </div>
+    </section>
+    <section class="section kitchen-section" aria-labelledby="kitchen-title">
+      <div class="section-heading"><h2 id="kitchen-title">Mutfağımızdan</h2><span>Fırından kareler</span></div>
+      <div class="kitchen-grid">
+        <div class="kitchen-photo-frame"><img class="kitchen-photo" src="images/kitchen-oven-1.jpg" alt="HT Pizza mutfağında pizzalar fırından çıkarken" width="1152" height="1536" loading="lazy" decoding="async"></div>
+        <div class="kitchen-photo-frame"><img class="kitchen-photo" src="images/kitchen-oven-2.jpg" alt="Usta fırından pizzayı çıkarırken" width="1152" height="1536" loading="lazy" decoding="async"></div>
+        <div class="kitchen-photo-frame"><img class="kitchen-photo" src="images/kitchen-oven-3.jpg" alt="Fırından yeni çıkan HT Pizza" width="1152" height="1536" loading="lazy" decoding="async"></div>
+      </div>
+    </section>
+    <div class="social-poster"><a href="#pizzalar" aria-label="HT Pizza menüsüne git"><img src="images/ht-pizza-instagram-post.png" alt="HT Pizza burger ve patates görseli, menüyü keşfet" width="1122" height="1402" loading="lazy" decoding="async"></a></div>
+    <div class="pay-note"><strong>Ödeme kasada alınır.</strong><span>Siparişinizi garsonumuza iletebilirsiniz.</span></div>
+  </main>
+  <footer>
+    <div class="footer-credit"><span><strong>HT Pizza</strong> dijital menüsü</span><span aria-hidden="true">·</span><a href="https://webora.net.tr/" target="_blank" rel="noopener noreferrer" aria-label="Webora web sitesini aç">Webora.net.tr</a></div>
+  </footer>
+</body>
+</html>
