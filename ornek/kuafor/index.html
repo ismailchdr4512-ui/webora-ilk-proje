@@ -36,9 +36,9 @@ nav .r{justify-self:end;display:flex;gap:22px;align-items:center;font-size:12px;
 .sl img,.sl video{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 8s linear}
 .sl.on img,.sl.on video{transform:scale(1)}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,10,.72),rgba(20,14,10,.15) 70%),linear-gradient(0deg,rgba(20,14,10,.5),transparent 40%)}
-.hc{position:absolute;z-index:2;left:4vw;bottom:13vh;color:#fff;max-width:760px}
+.hc{position:absolute;z-index:3;left:4vw;bottom:13vh;color:#fff;max-width:760px}
 .hc .k{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--sand)}
-.hc h1{font-family:"Cormorant Garamond";font-weight:400;font-size:clamp(54px,7.4vw,128px);line-height:.92;text-transform:uppercase;letter-spacing:.02em;margin:22px 0 24px}
+.hc{text-shadow:0 4px 30px rgba(0,0,0,.6)}.hc{text-shadow:0 4px 30px rgba(0,0,0,.6)}.hc h1{font-family:"Cormorant Garamond";font-weight:400;font-size:clamp(54px,7.4vw,128px);line-height:.92;text-transform:uppercase;letter-spacing:.02em;margin:22px 0 24px}
 .hc h1 i{font-style:italic;text-transform:none;color:var(--sand)}
 .hc p{font-size:17px;line-height:1.7;color:rgba(255,255,255,.82);max-width:470px;margin-bottom:34px}
 .hc .b{display:flex;gap:14px;flex-wrap:wrap}
@@ -141,6 +141,7 @@ footer .bt{display:flex;justify-content:space-between;padding-top:4vh;font-size:
 <nav><div class="l"><a href="#hizmetler">Hizmetler</a><a href="#studyo">Stüdyo</a></div><a class="logo" href="#">LÂL</a><div class="r"><a href="#randevu" class="btn">Randevu al</a></div></nav>
 
 <header class="hero">
+ <canvas id="gl3d" style="position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,.55) 32%,#000 58%);mask-image:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,.55) 32%,#000 58%)"></canvas>
  <div class="sl on"><video autoplay muted loop playsinline poster="https://images.pexels.com/photos/4981476/pexels-photo-4981476.jpeg?auto=compress&cs=tinysrgb&w=1600"><source src="https://videos.pexels.com/video-files/29586204/12734517_1920_1080_60fps.mp4" type="video/mp4"></video></div>
  <div class="sl"><img src="https://images.pexels.com/photos/20418771/pexels-photo-20418771.jpeg?auto=compress&cs=tinysrgb&w=1920" alt=""></div>
  <div class="sl"><img src="https://images.pexels.com/photos/29139295/pexels-photo-29139295.jpeg?auto=compress&cs=tinysrgb&w=1920" alt=""></div>
@@ -222,6 +223,35 @@ document.querySelectorAll('.fu').forEach((e,n)=>{e.style.transitionDelay=(n%3)*.
 const ps=[...document.querySelectorAll('.par')];
 addEventListener('scroll',()=>{ps.forEach(p=>{const r=p.parentElement.getBoundingClientRect();p.style.transform=`scale(1.18) translateY(${(r.top+r.height/2-innerHeight/2)*-.07}px)`})},{passive:true});
 dispatchEvent(new Event('scroll'));
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const cv=document.getElementById('gl3d');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+const S=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(32,1,.1,100);C.position.set(0,0,12);
+const key=new THREE.DirectionalLight(0xfff1d6,2.2);key.position.set(4,5,6);S.add(key);
+const rim=new THREE.DirectionalLight(0xffc98a,1.6);rim.position.set(-6,-2,-4);S.add(rim);
+const U={uTime:{value:0}};
+function mat(col,rough){const m=new THREE.MeshStandardMaterial({color:col,metalness:.85,roughness:rough});
+ m.onBeforeCompile=sh=>{sh.uniforms.uTime=U.uTime;sh.vertexShader='uniform float uTime;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+ float w=position.x;transformed.y+=sin(w*.55+uTime*.9)*.35+sin(w*1.3-uTime*.6)*.08;transformed.z+=cos(w*.45+uTime*.7)*.45;`)};return m}
+const G=new THREE.Group();S.add(G);
+const locks=[{y:.6,amp:1.5,ph:0,col:0xd9b07a,n:70,tw:1.0},{y:-.2,amp:1.1,ph:1.7,col:0xc79358,n:60,tw:1.3},{y:-.9,amp:1.3,ph:3.1,col:0xe8c99a,n:50,tw:.8}];
+locks.forEach(L=>{const m=mat(L.col,.28);for(let i=0;i<L.n;i++){const pts=[],o=(i/L.n-.5);for(let k=0;k<=48;k++){const t=k/48,x=-9+18*t;const a=t*Math.PI*2*L.tw+L.ph;
+ pts.push(new THREE.Vector3(x,L.y+Math.sin(t*Math.PI*1.4+L.ph)*L.amp+Math.cos(a)*o*.9,Math.sin(a)*o*.9+Math.sin(t*6+i)*.03))}
+ const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),160,.011+Math.random()*.008,5,false);G.add(new THREE.Mesh(g,m))}});
+const bm=new THREE.MeshStandardMaterial({color:0xe2bf86,metalness:1,roughness:.18});
+[[2.8,1.7,-1,.5],[-3.4,-1.6,.5,.28],[4.2,-1.4,1,.2],[-1.2,2.1,-2,.18]].forEach(b=>{const s=new THREE.Mesh(new THREE.SphereGeometry(b[3],48,48),bm);s.position.set(b[0],b[1],b[2]);s.userData.y=b[1];G.add(s)});
+function rs(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();G.position.x=w<900?0:3.2;G.scale.setScalar(w<900?.7:.9)}
+addEventListener('resize',rs);rs();
+let mx=0,my=0;addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const ck=new THREE.Clock();(function lp(){const t=ck.getElapsedTime();U.uTime.value=t;const sy=scrollY/innerHeight;
+ G.rotation.y+=((mx*.5+sy*.9)-G.rotation.y)*.05;G.rotation.x+=((my*.25-.12)-G.rotation.x)*.05;G.rotation.z=Math.sin(t*.2)*.05;
+ G.children.forEach(c=>{if(c.userData.y!==undefined)c.position.y=c.userData.y+Math.sin(t+c.userData.y*3)*.18});
+ R.render(S,C);requestAnimationFrame(lp)})();
 </script>
 </body>
 </html>

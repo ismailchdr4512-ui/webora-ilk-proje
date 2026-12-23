@@ -72,6 +72,19 @@ h2{font-size:clamp(44px,5.4vw,92px);font-weight:600;letter-spacing:-.05em;line-h
 h2 span{color:var(--mute)}
 .sec-h p{max-width:360px;color:var(--mute);line-height:1.6}
 
+.v3{height:340vh;position:relative}
+.v3pin{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(80% 70% at 60% 60%,#1d2226,#0e0f10 70%)}
+#gl3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.v3t{position:absolute;left:3vw;top:14vh;max-width:440px;z-index:2;pointer-events:none}
+.k3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+.v3t p{color:var(--mute);line-height:1.6;margin-top:18px}
+.v3s{position:absolute;left:3vw;bottom:10vh;display:grid;gap:8px;z-index:2}
+.v3s div{font-size:15px;color:rgba(255,255,255,.35);display:flex;gap:14px;align-items:center;transition:color .4s,transform .5s}
+.v3s div b{font-size:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .4s,color .4s}
+.v3s div.on{color:#fff;transform:translateX(8px)}
+.v3s div.on b{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.v3c{position:absolute;right:3vw;bottom:10vh;z-index:2;background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.v3c b{display:block;font-size:26px;letter-spacing:-.02em}.v3c span{font-size:13px;color:var(--mute)}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 3vw}
 .stats div{padding:6vh 2vw;border-right:1px solid var(--line)}
@@ -153,6 +166,14 @@ footer .row2{display:flex;justify-content:space-between;margin-top:3vh;font-size
 </section>
 <div id="peek"><img alt=""></div>
 
+<section class="v3" id="v3">
+ <div class="v3pin">
+  <canvas id="gl3d"></canvas>
+  <div class="v3t"><div class="k3">3D proje turu</div><h2>Evi <span>her açıdan</span> gör.</h2><p>Aşağı kaydırdıkça bina döner, katlar açılır. Sürükleyerek kendiniz de çevirebilirsiniz.</p></div>
+  <div class="v3s" id="v3s"><div class="on"><b>01</b>Dış cephe · 280 m²</div><div><b>02</b>Teras ve havuz</div><div><b>03</b>Açık plan salon</div><div><b>04</b>4+1 · Bahçe 600 m²</div></div>
+  <div class="v3c"><b>14.500.000 ₺</b><span>Göl Kenarı Villa · Eğirdir</span></div>
+ </div>
+</section>
 <div class="stats">
  <div class="fu"><b data-c="240">0</b><span>satılan konut</span></div>
  <div class="fu"><b data-c="12">0</b><span>yıllık tecrübe</span></div>
@@ -193,6 +214,44 @@ document.querySelectorAll('.row').forEach(r=>{r.addEventListener('mouseenter',()
 addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
 (function lp(){x+=(tx-x)*.12;y+=(ty-y)*.12;pk.style.left=x+'px';pk.style.top=y+'px';requestAnimationFrame(lp)})();
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const cv=document.getElementById('gl3d'),sec=document.getElementById('v3');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(30,1,.1,200);
+const sun=new THREE.DirectionalLight(0xffe2b8,3);sun.position.set(12,16,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14});sun.shadow.bias=-.0004;S.add(sun);
+S.add(new THREE.HemisphereLight(0xcfe3ff,0x2a2520,.6));
+const W=new THREE.MeshStandardMaterial({color:0xf2efe9,roughness:.55}),D=new THREE.MeshStandardMaterial({color:0x2b2b2b,roughness:.4,metalness:.3}),Wd=new THREE.MeshStandardMaterial({color:0x8a6a4a,roughness:.6}),
+Gl=new THREE.MeshPhysicalMaterial({color:0x9fc4d8,roughness:.05,metalness:.1,transparent:true,opacity:.45,clearcoat:1}),Wt=new THREE.MeshPhysicalMaterial({color:0x3fb8d6,roughness:.05,clearcoat:1,transparent:true,opacity:.85}),Gr=new THREE.MeshStandardMaterial({color:0x3b4636,roughness:.95}),St=new THREE.MeshStandardMaterial({color:0xd8d2c6,roughness:.8});
+const H=new THREE.Group();S.add(H);
+const box=(w,h,d,m,x,y,z,g=H)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+box(22,.4,16,Gr,0,-.2,0);box(14,.2,10,St,0,.1,0);
+const F0=new THREE.Group(),F1=new THREE.Group(),RF=new THREE.Group();H.add(F0,F1,RF);
+box(9,.3,6,W,-.5,.35,-.5,F0);box(.3,2.6,6,W,-4.85,1.8,-.5,F0);box(9,2.6,.3,W,-.5,1.8,-3.35,F0);box(2.6,2.6,.3,W,2.65,1.8,2.35,F0);
+box(.08,2.4,5.4,Gl,3.85,1.75,-.5,F0);box(6.2,2.4,.08,Gl,-1.6,1.75,2.4,F0);
+box(1.8,.9,.9,Wd,-2.4,.95,-1.6,F0);box(2.6,.5,1,D,.5,.75,-2.4,F0);
+box(11,.35,7,W,.4,3.3,-.2,F1);box(7.2,2.4,.3,W,-.6,4.65,-3.4,F1);box(.3,2.4,5.5,W,-4.1,4.65,-.95,F1);box(.08,2.2,5.4,Gl,3,4.6,-.9,F1);box(7,2.2,.08,Gl,-.6,4.6,1.8,F1);
+box(4,.15,.6,Wd,4.1,3.55,3.2,F1);for(let i=0;i<5;i++)box(.06,1,.06,D,2.4+i*.85,4,3.4,F1);box(4,.05,.05,D,4.1,4.5,3.4,F1);
+box(12,.4,8,W,.3,6,-.4,RF);box(.2,.6,8,Wd,-5.7,6.4,-.4,RF);
+const pool=box(6,.25,3,Wt,3.5,.12,5.2);box(6.6,.25,.3,St,3.5,.2,6.85);box(6.6,.25,.3,St,3.5,.2,3.55);box(.3,.25,3.6,St,6.65,.2,5.2);box(.3,.25,3.6,St,.35,.2,5.2);
+for(let i=0;i<3;i++){box(1.6,.15,.7,Wd,-2.5+i*1.9,.3,4.8);}
+const tr=(x,z,s)=>{const t=new THREE.Group();const tk=new THREE.Mesh(new THREE.CylinderGeometry(.08*s,.12*s,1.6*s,8),Wd);tk.position.y=.8*s;tk.castShadow=true;t.add(tk);const cr=new THREE.Mesh(new THREE.SphereGeometry(.9*s,32,24),new THREE.MeshStandardMaterial({color:0xe8e4dc,roughness:.7}));cr.position.y=2*s;cr.castShadow=true;t.add(cr);t.position.set(x,0,z);H.add(t)};
+tr(-8,-5,1.3);tr(-8.5,3,1);tr(8.5,-5,1.1);tr(-6,6,.8);tr(9,1,.9);
+H.position.y=-2.4;
+function rs(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}new ResizeObserver(rs).observe(cv);rs();
+const steps=[...document.querySelectorAll('#v3s div')];let drag=false,lx=0,uy=0,mx=0;
+cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX});addEventListener('pointerup',()=>drag=false);addEventListener('pointermove',e=>{if(drag){uy+=(e.clientX-lx)*.006;lx=e.clientX}mx=e.clientX/innerWidth-.5});
+const ck=new THREE.Clock();let cp=0;
+(function lp(){const t=ck.getElapsedTime();const r=sec.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(sec.offsetHeight-innerHeight),0),1);cp+=(p-cp)*.08;
+ const st=Math.min(Math.floor(cp*4),3);steps.forEach((s,i)=>s.classList.toggle('on',i===st));
+ const ang=-.7+cp*Math.PI*1.3+uy+mx*.15,rad=34-cp*6,hgt=15-cp*4;C.position.set(Math.sin(ang)*rad,hgt,Math.cos(ang)*rad);C.lookAt(0,1.2-cp*.6,0);
+ const op=Math.max(0,Math.min(1,(cp-.45)*4));RF.position.y=op*5;RF.rotation.z=op*.05;F1.position.y=op*2.4;F1.position.x=op*.6;
+ pool.material.color.setHSL(.53,.6,.5+Math.sin(t*2)*.03);
+ R.render(S,C);requestAnimationFrame(lp)})();
 </script>
 </body>
 </html>
