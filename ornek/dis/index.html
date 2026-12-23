@@ -3,184 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nokta Diş — Ağız ve Diş Sağlığı · Isparta</title>
+<title>Nokta Diş Kliniği — Isparta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#ecf1ef;--paper:#f8fbfa;--ink:#0f2a2e;--mute:#5d7175;--ember:#1f8a80;--olive:#3d6a66;--line:rgba(15,42,46,.12)}
+:root{--bg:#f4f7fa;--card:#fff;--ink:#0d1b2a;--mute:#6b7a8a;--blue:#2f6bff;--sky:#dfeaff;--line:rgba(13,27,42,.08)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Inter,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.s{font-family:"Instrument Serif",serif;font-weight:400}
-nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:20px 4vw;background:color-mix(in srgb,var(--cream) 85%,transparent);backdrop-filter:blur(10px)}
-.logo{font-family:"Instrument Serif";font-size:34px;letter-spacing:-.02em}
-.logo i{color:var(--ember)}
-nav .l{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px}
-nav .l a{padding:9px 18px;border-radius:99px;font-size:14px;font-weight:500;transition:background .3s}
-nav .l a:hover,nav .l a.on{background:var(--ink);color:var(--paper)}
-.pill{background:var(--ember);color:#fff;padding:12px 22px;border-radius:99px;font-weight:600;font-size:14px;display:inline-flex;gap:10px;align-items:center;transition:transform .3s}
-.pill:hover{transform:translateY(-2px)}
-.pill.dark{background:var(--ink)}
-.pill.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+nav{position:sticky;top:12px;z-index:40;margin:12px 3vw 0;display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 22px;border-radius:99px;background:rgba(255,255,255,.75);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(13,27,42,.04)}
+.logo{font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fb2ff,var(--blue));display:inline-block}
+nav .l{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--mute)}
+nav .l a:hover{color:var(--ink)}
+nav .r{display:flex;gap:10px;align-items:center}
+.ph{font-size:14px;font-weight:600;padding:0 10px}
+.bt{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;padding:13px 22px;border-radius:99px;font-weight:600;font-size:14px;transition:transform .3s,box-shadow .3s;box-shadow:0 10px 24px rgba(47,107,255,.3)}
+.bt:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(47,107,255,.38)}
+.bt .d{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:12px}
+.bt{white-space:nowrap}.bt.o{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:3vw;padding:3vh 4vw 6vh;align-items:center;min-height:calc(100vh - 80px)}
-.tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
-.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 5px rgba(31,138,128,.15)}
-h1{font-family:"Instrument Serif";font-size:clamp(64px,8.6vw,148px);line-height:.88;letter-spacing:-.035em;margin:22px 0 26px}
-h1 i{color:var(--ember)}
-.line{display:block;overflow:hidden}.line>span{display:inline-block;animation:up 1.2s cubic-bezier(.16,1,.3,1) both}.line:nth-child(2)>span{animation-delay:.1s}.line:nth-child(3)>span{animation-delay:.2s}
-@keyframes up{from{transform:translateY(105%)}}
-.hero p{font-size:18px;line-height:1.6;color:var(--mute);max-width:430px}
-.hb{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.chips{display:flex;gap:26px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
-.chips b{display:block;font-family:"Instrument Serif";font-size:36px;font-weight:400}
-.chips span{font-size:13px;color:var(--mute)}
-.art{position:relative;height:min(78vh,720px)}
-.arch{position:absolute;inset:0 6% 0 0;border-radius:400px 400px 36px 36px;overflow:hidden;background:#0f2a2e;box-shadow:0 40px 80px rgba(10,40,45,.25)}
-.arch video{width:100%;height:100%;object-fit:cover;transform:scale(1.05)}
-.arch:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,25,28,.35))}
-.badge{position:absolute;left:-46px;top:12%;width:132px;height:132px;border-radius:50%;background:var(--ink);display:grid;place-items:center;z-index:3}
-.badge svg{position:absolute;inset:8px;animation:spin 16s linear infinite}
-.badge text{fill:var(--cream);font-size:10.5px;letter-spacing:2.8px;font-weight:600}
-.badge b{font-size:28px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.fc{position:absolute;z-index:3;background:var(--paper);border-radius:22px;padding:16px 18px;box-shadow:0 20px 50px rgba(10,40,45,.18);animation:float 6s ease-in-out infinite}
-@keyframes float{50%{translate:0 -10px}}
-.fc.open{right:0;top:9%;display:flex;gap:12px;align-items:center}
-.fc.open i{width:10px;height:10px;border-radius:50%;background:#3aa65a;box-shadow:0 0 0 5px rgba(58,166,90,.18)}
-.fc.open b{display:block;font-size:15px}.fc.open span{font-size:13px;color:var(--mute)}
-.fc.dish{left:-30px;bottom:9%;display:flex;gap:14px;align-items:center;padding:10px 20px 10px 10px;animation-delay:-3s}
-.fc.dish img{width:74px;height:74px;border-radius:16px;object-fit:cover}
-.fc.dish b{font-family:"Instrument Serif";font-size:26px;font-weight:400;display:block}
-.fc.dish span{font-size:13px;color:var(--mute)}
-.fc.dish em{font-style:normal;color:var(--ember);font-weight:700;font-size:15px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:3vw;padding:8vh 3vw 10vh;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;color:var(--mute)}
+.pill b{color:var(--blue)}
+h1{font-weight:300;font-size:clamp(52px,6.4vw,108px);line-height:.98;letter-spacing:-.045em;margin:24px 0}
+h1 b{font-weight:600;background:linear-gradient(90deg,var(--blue),#6aa0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18px;line-height:1.65;color:var(--mute);max-width:470px;margin-bottom:34px}
+.hero .b{display:flex;gap:10px;flex-wrap:wrap}
+.trust{display:flex;align-items:center;gap:14px;margin-top:44px}
+.av{display:flex}
+.av span{width:38px;height:38px;border-radius:50%;border:3px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.av span:first-child{margin-left:0}
+.trust small{display:block;color:var(--mute);font-size:13px}
+.trust b{font-size:15px}
+.vis{position:relative;height:min(74vh,680px)}
+.vis .vid{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:var(--sky)}
+.vis video{width:100%;height:100%;object-fit:cover}
+.glass{position:absolute;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:18px 20px;box-shadow:0 20px 50px rgba(13,27,42,.12);animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -10px}}
+.glass.rt{left:-30px;bottom:12%;display:flex;gap:16px;align-items:center}
+.glass.rt .n{font-size:44px;font-weight:600;letter-spacing:-.04em}
+.glass.rt small{color:var(--mute);font-size:13px}
+.glass.ap{right:22px;top:22px;animation-delay:-3s;min-width:230px}
+.glass.ap small{font-size:12px;color:var(--mute)}
+.glass.ap b{display:block;font-size:16px;margin:4px 0 10px}
+.bars{display:flex;gap:4px;align-items:end;height:38px}
+.bars i{flex:1;border-radius:4px;background:var(--blue);opacity:.25;animation:br 2.4s ease-in-out infinite}
+.bars i:nth-child(odd){opacity:.6}
+@keyframes br{50%{transform:scaleY(.55)}}
+.bars i{transform-origin:bottom;height:60%}.bars i:nth-child(2n){height:90%}.bars i:nth-child(3n){height:40%}.bars i:nth-child(5n){height:100%}.bars i:nth-child(4){animation-delay:-.6s}.bars i:nth-child(7){animation-delay:-1.2s}
 
-/* marquee */
-.mq{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;padding:22px 0}
-.mq div{display:inline-flex;gap:40px;font-family:"Instrument Serif";font-size:42px;animation:mq 34s linear infinite}
-.mq span:after{content:"✦";color:var(--ember);margin-left:40px;font-size:.6em}
-@keyframes mq{to{transform:translateX(-50%)}}
+/* testimonials */
+.say{padding:6vh 3vw 14vh}
+.say h2{text-align:center}
+h2{font-weight:300;font-size:clamp(40px,4.6vw,78px);letter-spacing:-.045em;line-height:1}
+h2 b{font-weight:600}
+.tg{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:18px;margin-top:7vh}
+.t{background:#fff;border-radius:26px;padding:28px;border:1px solid var(--line)}
+.t.hl{background:linear-gradient(160deg,#cfe0ff,#eef4ff);border:0}
+.t.hl .n{font-size:72px;font-weight:600;letter-spacing:-.05em;line-height:1}
+.t .st{color:#f5b400;letter-spacing:2px;font-size:14px;margin-bottom:14px}
+.t p{line-height:1.7;color:#3d4b5a}
+.t .who{display:flex;gap:12px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.t .who span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.t .who small{display:block;color:var(--mute);font-size:12px}
 
-/* menu */
-.sec{padding:16vh 4vw}
-.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:7vh}
-h2{font-family:"Instrument Serif";font-size:clamp(48px,6vw,104px);line-height:.92;letter-spacing:-.03em;font-weight:400}
-h2 i{color:var(--ember)}
-.sh p{max-width:360px;color:var(--mute);line-height:1.6}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.dishc{background:var(--paper);border-radius:32px;padding:14px 14px 24px;border:1px solid var(--line);transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}
-.dishc:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(10,40,45,.14)}
-.dishc .im{height:300px;border-radius:22px 22px 140px 22px;overflow:hidden}
-.dishc:nth-child(2) .im{border-radius:140px 140px 22px 22px}
-.dishc:nth-child(3) .im{border-radius:22px 140px 22px 22px}
-.dishc img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1)}
-.dishc:hover img{transform:scale(1.07)}
-.dishc .t{display:flex;justify-content:space-between;align-items:baseline;padding:20px 10px 6px}
-.dishc h3{font-family:"Instrument Serif";font-size:34px;font-weight:400}
-.dishc .pr{font-weight:700;color:var(--ember)}
-.dishc p{padding:0 10px;color:var(--mute);font-size:15px;line-height:1.5}
+/* reveal statement */
+.st2{padding:12vh 3vw 16vh;max-width:1250px}
+.st2 .k{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:26px;letter-spacing:.06em}
+.rv{font-size:clamp(32px,3.8vw,62px);line-height:1.15;letter-spacing:-.035em;font-weight:500}
+.rv span{color:#c9d2dc;transition:color .4s}
+.rv span.on{color:var(--ink)}
 
-/* story split */
-.story{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:0 4vw 16vh}
-.story .ph{height:76vh;border-radius:36px 36px 300px 36px;overflow:hidden;position:relative}
-.story .ph img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover}
-.story blockquote{font-family:"Instrument Serif";font-size:clamp(34px,3.4vw,56px);line-height:1.1;letter-spacing:-.01em}
-.story blockquote i{color:var(--ember)}
-.story .who{margin-top:24px;color:var(--mute);font-size:15px}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-.feat div{border-top:1px solid var(--line);padding-top:16px}
-.feat b{display:block;font-size:15px;margin-bottom:6px}
-.feat span{font-size:14px;color:var(--mute);line-height:1.5}
+/* solutions */
+.sol{padding:0 3vw 16vh}
+.sol .hd{text-align:center;margin-bottom:7vh}
+.sg{display:grid;grid-template-columns:1.05fr .95fr;gap:3vw;align-items:center}
+.sg .img{position:relative;height:600px;border-radius:32px;overflow:hidden;background:var(--sky)}
+.sg .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.sg .img img.on{opacity:1;transform:none}
+.sg .img .glass{left:20px;bottom:20px;animation:none}
+.opt{display:grid;gap:4px}
+.o{padding:22px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.o .h{display:flex;align-items:center;gap:16px;font-size:24px;font-weight:500;letter-spacing:-.02em;color:#9aa6b2;transition:color .3s}
+.sw{width:46px;height:26px;border-radius:99px;background:#dfe5ec;position:relative;flex:0 0 auto;transition:background .3s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.o.on .sw{background:var(--blue)}
+.o.on .sw:after{transform:translateX(20px)}
+.o.on .h{color:var(--ink)}
+.o p{max-height:0;overflow:hidden;opacity:0;color:var(--mute);line-height:1.7;padding-left:62px;transition:max-height .6s,opacity .5s,margin .5s}
+.o.on p{max-height:140px;opacity:1;margin-top:12px}
 
-/* bento */
-.bento{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto auto;gap:18px;padding:0 4vw 16vh}
-.b{background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:30px;position:relative;overflow:hidden}
-.b h4{font-family:"Instrument Serif";font-size:36px;font-weight:400;margin-bottom:16px}
-.b.res{grid-row:span 2;background:var(--ink);color:var(--cream)}
-.b.res h4{font-size:52px;line-height:1}
-.b.res h4 i{color:var(--ember)}
-.b.res p{color:rgba(243,236,226,.65);margin:14px 0 26px;line-height:1.6}
-.f{display:grid;gap:12px}
-.f label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,236,226,.55)}
-.f input,.f select{width:100%;background:rgba(243,236,226,.07);border:1px solid rgba(243,236,226,.16);border-radius:14px;padding:14px 16px;color:var(--cream);font:inherit;outline:none}
+/* team */
+.team{padding:0 3vw 16vh}
+.team .hd{display:flex;justify-content:space-between;align-items:end;margin-bottom:6vh;gap:20px}
+.tm{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dr{background:linear-gradient(170deg,#e4edff,#fff 70%);border-radius:28px;padding:26px;border:1px solid var(--line);min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.dr:hover{transform:translateY(-8px)}
+.dr .ic{width:64px;height:64px;border-radius:20px;background:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 10px 24px rgba(47,107,255,.12)}
+.dr h4{font-size:20px;font-weight:600;margin-top:24px}
+.dr small{color:var(--mute);font-size:14px;line-height:1.6;display:block;margin-top:6px}
+.dr .tg2{display:inline-block;margin-top:16px;font-size:12px;font-weight:600;color:var(--blue);background:#fff;padding:6px 12px;border-radius:99px}
+
+/* appointment */
+.appt{margin:0 3vw 10vh;border-radius:40px;background:linear-gradient(135deg,#1f4fd6,#2f6bff 55%,#7aa6ff);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:9vh 5vw;position:relative;overflow:hidden}
+.appt:before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:rgba(255,255,255,.08);right:-200px;top:-260px}
+.appt h2{color:#fff}
+.appt p{color:rgba(255,255,255,.8);line-height:1.7;margin-top:20px;max-width:420px}
+.appt .hr{margin-top:34px;display:grid;gap:10px;font-size:15px}
+.appt .hr div{display:flex;justify-content:space-between;max-width:360px;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:10px}
+.f{background:#fff;color:var(--ink);border-radius:28px;padding:30px;display:grid;gap:12px;position:relative}
 .f .r{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.f button{margin-top:10px;background:var(--ember);color:#fff;border:0;border-radius:99px;padding:16px;font:inherit;font-weight:700;cursor:pointer}
-.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
-.hours div span:last-child{font-weight:600}
-.map{padding:0}
-.map svg{width:100%;height:100%;min-height:240px;display:block}
-.map .cap{position:absolute;left:20px;bottom:20px;background:var(--paper);border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
-.map .cap b{display:block}.map .cap span{font-size:13px;color:var(--mute)}
-.b.img{padding:0;min-height:240px}
-.b.img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.b.img .ov{position:absolute;left:22px;bottom:20px;color:#fff;font-family:"Instrument Serif";font-size:34px;line-height:1;text-shadow:0 4px 20px rgba(0,0,0,.4)}
-
-footer{background:var(--ink);color:var(--cream);padding:12vh 4vw 4vh}
-footer .big{font-family:"Instrument Serif";font-size:20vw;line-height:.8;letter-spacing:-.05em;text-align:center}
-footer .big i{color:var(--ember)}
-footer .row{display:flex;justify-content:space-between;margin-top:6vh;font-size:13px;color:rgba(243,236,226,.55);flex-wrap:wrap;gap:14px}
+.f label{font-size:12px;font-weight:600;color:var(--mute);display:block;margin-bottom:6px}
+.f input,.f select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font:inherit;outline:none}
+.f input:focus,.f select:focus{border-color:var(--blue)}
+.f button{margin-top:6px;padding:16px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+footer{padding:4vh 3vw 5vh;display:flex;justify-content:space-between;color:var(--mute);font-size:13px;flex-wrap:wrap;gap:12px}
 .fu{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.16,1,.3,1)}
 .fu.in{opacity:1;transform:none}
-@media(max-width:900px){nav .l{display:none}.hero,.story{grid-template-columns:1fr}.art{height:62vh;margin-top:20px}.badge{left:0}.fc.dish{left:0}.menu,.feat{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.b.res{grid-row:auto}}
+@media(max-width:900px){nav .l,.ph{display:none}.hero,.sg,.appt{grid-template-columns:1fr}.vis{height:56vh}.glass.rt{left:10px}.tg,.tm{grid-template-columns:1fr}.sg .img{height:380px}}
 </style>
 </head>
 <body>
-<nav><a class="logo" href="#">nokta<i>.</i>diş</a><div class="l"><a class="on" href="#">Ana sayfa</a><a href="#menu">Tedaviler</a><a href="#hikaye">Klinik</a><a href="#rezervasyon">Randevu</a></div><a class="pill" href="#rezervasyon">Randevu al →</a></nav>
+<nav><a class="logo" href="#"><i></i>nokta diş</a><div class="l"><a href="#tedaviler">Tedaviler</a><a href="#ekip">Ekibimiz</a><a href="#yorumlar">Yorumlar</a><a href="#randevu">İletişim</a></div><div class="r"><span class="ph">0246 000 00 00</span><a class="bt" href="#randevu">Randevu al <span class="d">→</span></a></div></nav>
 
 <header class="hero">
  <div>
-  <div class="tag">Ağız ve diş sağlığı · Isparta</div>
-  <h1><span class="line"><span>Korkmadan</span></span><span class="line"><span><i>gülümseyin.</i></span></span><span class="line"><span>Rahat olun.</span></span></h1>
-  <p>Ağrısız tedavi, şeffaf fiyat ve acele etmeyen bir ekip. İlk muayenede ne yapılacağını ve maliyetini önceden, açıkça konuşuruz.</p>
-  <div class="hb"><a class="pill dark" href="#menu">Tedavileri gör →</a><a class="pill ghost" href="#rezervasyon">Randevu</a></div>
-  <div class="chips"><div><b>Dijital</b><span>röntgen</span></div><div><b>Steril</b><span>tek kullanımlık set</span></div><div><b>Randevulu</b><span>bekleme yok</span></div></div>
+  <span class="pill"><b>●</b> Isparta · Ağız ve diş sağlığı</span>
+  <h1>Gülüşünüz için <b>modern</b> diş hekimliği.</h1>
+  <p>Ağrısız tedavi, dijital planlama ve şeffaf fiyat. İlk muayenede ne yapılacağını ve maliyetini önceden, açıkça konuşuruz.</p>
+  <div class="b"><a class="bt" href="#randevu">Muayene randevusu <span class="d">→</span></a><a class="bt o" href="#tedaviler">Tedavileri gör</a></div>
+  <div class="trust"><div class="av"><span style="background:#2f6bff">AY</span><span style="background:#13b28a">MK</span><span style="background:#f08a24">SE</span><span style="background:#8b5cf6">+</span></div><div><b>1.200+ mutlu hasta</b><small>Google'da 4,9 puan</small></div></div>
  </div>
- <div class="art">
-  <div class="arch"><video autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/photos/4269265/pexels-photo-4269265.jpeg?auto=compress&cs=tinysrgb&w=1200"><source src="https://videos.pexels.com/video-files/6763242/6763242-hd_1920_1080_25fps.mp4" type="video/mp4"></video></div>
-  <div class="badge"><svg viewBox="0 0 116 116"><defs><path id="c" d="M58,58 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#c">İMPLANT · ORTODONTİ · ESTETİK · </textPath></text></svg><b>✦</b></div>
-  <div class="fc open"><i></i><div><b>Acil hasta kabulü</b><span>Aynı gün muayene</span></div></div>
-  <div class="fc dish"><img src="https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg?auto=compress&cs=tinysrgb&w=300" alt=""><div><span>En çok sorulan</span><b>İmplant</b><em>Ücretsiz plan</em></div></div>
+ <div class="vis fu">
+  <div class="vid"><video autoplay muted loop playsinline poster="https://images.pexels.com/photos/4269265/pexels-photo-4269265.jpeg?auto=compress&cs=tinysrgb&w=1400"><source src="https://videos.pexels.com/video-files/6763242/6763242-hd_1920_1080_25fps.mp4" type="video/mp4"></video></div>
+  <div class="glass ap"><small>Bugünkü uygunluk</small><b>3 boş randevu saati</b><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="glass rt"><div class="n">4,9</div><div><div style="color:#f5b400;letter-spacing:2px">★★★★★</div><small>Hasta memnuniyeti</small></div></div>
  </div>
 </header>
 
-<div class="mq"><div><span>İmplant</span><span>Diş beyazlatma</span><span>Şeffaf plak</span><span>Kanal tedavisi</span><span>Zirkonyum</span><span>Çocuk diş</span><span>İmplant</span><span>Diş beyazlatma</span><span>Şeffaf plak</span><span>Kanal tedavisi</span><span>Zirkonyum</span><span>Çocuk diş</span></div></div>
+<section class="say" id="yorumlar">
+ <h2 class="fu">Hastalarımız <b>ne diyor?</b></h2>
+ <div class="tg">
+  <div class="t hl fu"><div class="n">4,9</div><p style="margin-top:12px">Google'da 300'den fazla değerlendirme ortalaması.</p><div class="av" style="margin-top:22px"><span style="background:#2f6bff">AY</span><span style="background:#13b28a">MK</span><span style="background:#f08a24">SE</span></div></div>
+  <div class="t fu"><div class="st">★★★★★</div><p>"Diş hekiminden çok korkardım. Her adımı anlattılar, hiç acı hissetmedim. Artık kontrollerimi aksatmıyorum."</p><div class="who"><span style="background:#13b28a">MK</span><div><b>M. K.</b><small>Kanal tedavisi</small></div></div></div>
+  <div class="t fu"><div class="st">★★★★★</div><p>"İmplant sürecinde fiyatı en başta yazılı verdiler, sürpriz çıkmadı. Klinik tertemiz, ekip çok ilgili."</p><div class="who"><span style="background:#f08a24">SE</span><div><b>S. E.</b><small>İmplant</small></div></div></div>
+ </div>
+ <p style="text-align:center;margin-top:20px;font-size:13px;color:var(--mute)">Yorumlar örnektir.</p>
+</section>
 
-<section class="sec" id="menu">
- <div class="sh"><h2 class="fu">Her gülüşe <i>ayrı</i><br>bir plan.</h2><p class="fu">Önce muayene ve röntgen, sonra yazılı tedavi planı. Sürpriz ücret yok. Bilgiler örnektir.</p></div>
- <div class="menu">
-  <div class="dishc fu"><div class="im"><img src="https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg?auto=compress&cs=tinysrgb&w=900" alt="İmplant"></div><div class="t"><h3>İmplant</h3><span class="pr">Plan ücretsiz</span></div><p>Eksik dişe kalıcı çözüm; dijital planlama ile hızlı iyileşme.</p></div><div class="dishc fu"><div class="im"><img src="https://images.pexels.com/photos/33394245/pexels-photo-33394245.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Beyazlatma"></div><div class="t"><h3>Beyazlatma</h3><span class="pr">1 seans</span></div><p>Klinikte tek seansta, hassasiyeti azaltan jel ile.</p></div><div class="dishc fu"><div class="im"><img src="https://images.pexels.com/photos/6502341/pexels-photo-6502341.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Şeffaf plak"></div><div class="t"><h3>Şeffaf plak</h3><span class="pr">12–18 ay</span></div><p>Tel olmadan, görünmez plaklarla diş düzeltme.</p></div>
+<section class="st2">
+ <div class="k">BİZ KİMİZ</div>
+ <p class="rv" id="rv">Hasta odaklı, modern teknolojiyle çalışan ve sizi dinleyen bir ekibiz. Her ziyaretinizin güvenli, sakin ve açık olması için buradayız.</p>
+</section>
+
+<section class="sol" id="tedaviler">
+ <div class="hd"><h2 class="fu">Tedavi <b>çözümlerimiz</b></h2></div>
+ <div class="sg">
+  <div class="img fu"><img class="on" src="https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg?auto=compress&cs=tinysrgb&w=1200" alt=""><img src="https://images.pexels.com/photos/6502341/pexels-photo-6502341.jpeg?auto=compress&cs=tinysrgb&w=1200" alt=""><img src="https://images.pexels.com/photos/33394245/pexels-photo-33394245.jpeg?auto=compress&cs=tinysrgb&w=1200" alt=""><img src="https://images.pexels.com/photos/19814026/pexels-photo-19814026.jpeg?auto=compress&cs=tinysrgb&w=1200" alt=""><img src="https://images.pexels.com/photos/4269265/pexels-photo-4269265.jpeg?auto=compress&cs=tinysrgb&w=1200" alt=""><div class="glass"><small style="color:var(--mute);font-size:12px">Ortalama süre</small><b id="sd" style="display:block;font-size:20px">2 – 3 ay</b></div></div>
+  <div class="opt">
+   <div class="o on" data-d="2 – 3 ay"><div class="h"><span class="sw"></span>İmplant</div><p>Eksik dişe kalıcı çözüm. Dijital tomografi ile planlanır, iyileşme süreci boyunca kontrolleriniz bizde.</p></div>
+   <div class="o" data-d="12 – 18 ay"><div class="h"><span class="sw"></span>Şeffaf plak / ortodonti</div><p>Tel olmadan, neredeyse görünmeyen plaklarla diş düzeltme. Yetişkin ve gençler için.</p></div>
+   <div class="o" data-d="1 seans"><div class="h"><span class="sw"></span>Diş beyazlatma</div><p>Klinikte tek seansta, hassasiyeti azaltan jel ile birkaç ton daha beyaz dişler.</p></div>
+   <div class="o" data-d="1 – 2 seans"><div class="h"><span class="sw"></span>Kanal tedavisi</div><p>Lokal anestezi ile ağrısız; dişinizi çekmeden kurtarmayı hedefleriz.</p></div>
+   <div class="o" data-d="30 dk"><div class="h"><span class="sw"></span>Çocuk diş hekimliği</div><p>Oyunla tanışma, flor uygulaması ve koruyucu dolgu. Çocuklar için korkusuz ilk ziyaret.</p></div>
+  </div>
  </div>
 </section>
 
-<section class="story" id="hikaye">
- <div class="ph fu"><img id="sp" src="https://images.pexels.com/photos/4269265/pexels-photo-4269265.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" style="position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover"></div>
- <div class="fu">
-  <div class="tag">Kliniğimiz</div>
-  <blockquote style="margin-top:22px">"Diş hekimine gitmek <i>korkutucu</i> olmak zorunda değil."</blockquote>
-  <div class="who">— Başhekimimiz</div>
-  <div class="feat"><div><b>Ağrısız</b><span>Lokal anestezi ve sakin tempo.</span></div><div><b>Şeffaf fiyat</b><span>Tedavi planı yazılı verilir.</span></div><div><b>Takip</b><span>Tedavi sonrası kontrol bizde.</span></div></div>
+<section class="team" id="ekip">
+ <div class="hd"><h2 class="fu">Uzman <b>ekibimiz</b></h2><a class="bt o" href="#randevu">Hekim seçerek randevu al</a></div>
+ <div class="tm">
+  <div class="dr fu"><div class="ic">🦷</div><div><h4>Başhekim</h4><small>Genel diş hekimliği · Estetik dolgu</small><span class="tg2">15 yıl deneyim</span></div></div>
+  <div class="dr fu"><div class="ic">🔩</div><div><h4>Ağız cerrahı</h4><small>İmplant · Gömülü diş · Kemik grefti</small><span class="tg2">İmplant uzmanı</span></div></div>
+  <div class="dr fu"><div class="ic">😁</div><div><h4>Ortodontist</h4><small>Şeffaf plak · Braket · Çene düzeltme</small><span class="tg2">Şeffaf plak sertifikalı</span></div></div>
+  <div class="dr fu"><div class="ic">🧸</div><div><h4>Pedodontist</h4><small>Çocuk diş hekimliği · Koruyucu tedavi</small><span class="tg2">0 – 14 yaş</span></div></div>
  </div>
 </section>
 
-<section class="bento" id="rezervasyon">
- <div class="b res fu"><h4>İlk adım<br><i>bir muayene.</i></h4><p>Tedaviyi ve saati seçin, sizi arayıp onaylayalım. Acil durumda aynı gün bakıyoruz.</p>
-  <form class="f" onsubmit="event.preventDefault();this.querySelector('button').textContent='Talebiniz alındı ✓'">
-   <div class="r"><div><label>Tarih</label><input type="date"></div><div><label>Saat</label><select><option>10:00</option><option>11:30</option><option>14:00</option><option>15:30</option><option>17:00</option></select></div></div>
-   <div class="r"><div><label>Hizmet</label><select><option>Muayene</option><option>İmplant</option><option>Beyazlatma</option><option>Şeffaf plak</option><option>Acil</option></select></div><div><label>Telefon</label><input type="tel" placeholder="05xx xxx xx xx"></div></div>
-   <button>Randevu iste →</button>
-  </form></div>
- <div class="b fu"><h4>Çalışma saatleri</h4><div class="hours"><div><span>Pazartesi – Cuma</span><span>09:00 – 19:00</span></div><div><span>Cumartesi</span><span>09:00 – 15:00</span></div><div><span>Pazar</span><span>Kapalı</span></div></div></div>
- <div class="b img fu"><img src="https://images.pexels.com/photos/19814026/pexels-photo-19814026.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><div class="ov">Steril,<br>her hasta.</div></div>
- <div class="b map fu" style="grid-column:span 2"><svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice"><rect width="600" height="260" fill="#dde7e4"/><path d="M0 180 C120 160 180 200 300 170 S480 120 600 150" stroke="#fff" stroke-width="16" fill="none"/><path d="M220 0 L260 260" stroke="#fff" stroke-width="12"/><path d="M420 0 L380 260" stroke="#fff" stroke-width="10"/><path d="M0 70 L600 95" stroke="#fff" stroke-width="8"/><rect x="40" y="105" width="140" height="50" rx="8" fill="#c9d9d5"/><rect x="300" y="190" width="70" height="60" rx="8" fill="#c9d9d5"/><circle cx="470" cy="40" r="26" fill="#bcd8d1"/><g transform="translate(318,120)"><circle r="26" fill="rgba(31,138,128,.2)"/><path d="M0 -22 C12 -22 18 -12 18 -4 C18 8 0 22 0 22 C0 22 -18 8 -18 -4 C-18 -12 -12 -22 0 -22Z" fill="#1f8a80"/><circle cy="-5" r="6" fill="#fff"/></g></svg><div class="cap"><b>Isparta Merkez</b><span>Yol tarifi için dokunun</span></div></div>
+<section class="appt" id="randevu">
+ <div><h2>İlk adım <b>bir muayene.</b></h2><p>Formu doldurun, sizi 1 saat içinde arayıp randevunuzu ayarlayalım. Acil durumda aynı gün bakıyoruz.</p>
+  <div class="hr"><div><span>Pazartesi – Cuma</span><b>09:00 – 19:00</b></div><div><span>Cumartesi</span><b>09:00 – 15:00</b></div><div><span>Pazar</span><b>Kapalı</b></div></div></div>
+ <form class="f" onsubmit="event.preventDefault();this.querySelector('button').textContent='Talebiniz alındı ✓'">
+  <div class="r"><div><label>Ad soyad</label><input placeholder="Adınız"></div><div><label>Telefon</label><input type="tel" placeholder="05xx xxx xx xx"></div></div>
+  <div class="r"><div><label>Tedavi</label><select><option>Muayene</option><option>İmplant</option><option>Ortodonti</option><option>Beyazlatma</option><option>Acil</option></select></div><div><label>Tarih</label><input type="date"></div></div>
+  <button>Randevu talebi gönder →</button>
+ </form>
 </section>
 
-<footer><div class="big">nokta<i>.</i></div><div class="row"><span>© Nokta Diş Kliniği · Isparta</span><span>Örnek tasarım — webora.net.tr · Görseller ve videolar: Pexels</span></div></footer>
+<footer><span>© Nokta Diş Kliniği · Isparta</span><span>Örnek tasarım — webora.net.tr · Görseller ve video: Pexels</span></footer>
 
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.fu').forEach((e,n)=>{e.style.transitionDelay=(n%3)*.1+'s';io.observe(e)});
-addEventListener('scroll',()=>{const sp=document.getElementById('sp'),r=sp.parentElement.getBoundingClientRect();sp.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-.12}px)`},{passive:true});
+const rv=document.getElementById('rv');rv.innerHTML=rv.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=[...rv.children];
+addEventListener('scroll',()=>{const r=rv.getBoundingClientRect(),p=Math.min(Math.max((innerHeight*.85-r.top)/(r.height+innerHeight*.4),0),1);const k=Math.floor(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<k))},{passive:true});
+const os=[...document.querySelectorAll('.o')],is=[...document.querySelectorAll('.sg .img img')],sd=document.getElementById('sd');
+os.forEach((o,i)=>o.onclick=()=>{os.forEach(x=>x.classList.remove('on'));is.forEach(x=>x.classList.remove('on'));o.classList.add('on');is[i].classList.add('on');sd.textContent=o.dataset.d});
 </script>
 </body>
 </html>
