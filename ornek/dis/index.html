@@ -40,13 +40,13 @@ h1 b{font-weight:600;background:linear-gradient(90deg,var(--blue),#6aa0ff);-webk
 .trust b{font-size:15px}
 .vis{position:relative;height:min(74vh,680px)}
 .vis .vid{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:var(--sky)}
-.vis video{width:100%;height:100%;object-fit:cover}.shd{position:absolute;left:30%;right:30%;bottom:12%;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,60,120,.28),transparent);filter:blur(4px);animation:sh 6s ease-in-out infinite}@keyframes sh{50%{transform:scaleX(.85);opacity:.7}}
+.vis video{width:100%;height:100%;object-fit:cover}.vis .hi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 50%;transform:scale(1.02);animation:fz 7s ease-in-out infinite}@keyframes fz{50%{transform:scale(1.06) translateY(-8px)}}.shd{position:absolute;left:30%;right:30%;bottom:12%;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,60,120,.28),transparent);filter:blur(4px);animation:sh 6s ease-in-out infinite}@keyframes sh{50%{transform:scaleX(.85);opacity:.7}}
 .glass{position:absolute;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:18px 20px;box-shadow:0 20px 50px rgba(13,27,42,.12);animation:fl 6s ease-in-out infinite}
 @keyframes fl{50%{translate:0 -10px}}
 .glass.rt{left:-30px;bottom:12%;display:flex;gap:16px;align-items:center}
 .glass.rt .n{font-size:44px;font-weight:600;letter-spacing:-.04em}
 .glass.rt small{color:var(--mute);font-size:13px}
-.glass.ap{right:22px;top:22px;animation-delay:-3s;min-width:230px}
+.glass.ap{left:22px;top:22px;animation-delay:-3s;min-width:230px}
 .glass.ap small{font-size:12px;color:var(--mute)}
 .glass.ap b{display:block;font-size:16px;margin:4px 0 10px}
 .bars{display:flex;gap:4px;align-items:end;height:38px}
@@ -138,7 +138,7 @@ footer{padding:4vh 3vw 5vh;display:flex;justify-content:space-between;color:var(
   <div class="trust"><div class="av"><span style="background:#2f6bff">AY</span><span style="background:#13b28a">MK</span><span style="background:#f08a24">SE</span><span style="background:#8b5cf6">+</span></div><div><b>1.200+ mutlu hasta</b><small>Google'da 4,9 puan</small></div></div>
  </div>
  <div class="vis fu">
-  <div class="vid" style="background:radial-gradient(70% 60% at 55% 40%,#ffffff 0%,#e3edff 45%,#c9dbff 100%)"><canvas id="gl3d" style="position:absolute;inset:0;width:100%;height:100%;cursor:grab"></canvas><div class="shd"></div></div>
+  <div class="vid" style="background:radial-gradient(70% 60% at 55% 40%,#ffffff 0%,#e3edff 45%,#c9dbff 100%)"><img class="hi" src="img/webora-dis-3d.jpg" alt=""></div>
   <div class="glass ap"><small>Bugünkü uygunluk</small><b>3 boş randevu saati</b><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="glass rt"><div class="n">4,9</div><div><div style="color:#f5b400;letter-spacing:2px">★★★★★</div><small>Hasta memnuniyeti</small></div></div>
  </div>
@@ -162,7 +162,7 @@ footer{padding:4vh 3vw 5vh;display:flex;justify-content:space-between;color:var(
 <section class="sol" id="tedaviler">
  <div class="hd"><h2 class="fu">Tedavi <b>çözümlerimiz</b></h2></div>
  <div class="sg">
-  <div class="img fu"><img class="on" src="https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg?auto=compress&cs=tinysrgb&w=1200" alt=""><img src="https://images.pexels.com/photos/6502341/pexels-photo-6502341.jpeg?auto=compress&cs=tinysrgb&w=1200" alt=""><img src="https://images.pexels.com/photos/33394245/pexels-photo-33394245.jpeg?auto=compress&cs=tinysrgb&w=1200" alt=""><img src="https://images.pexels.com/photos/19814026/pexels-photo-19814026.jpeg?auto=compress&cs=tinysrgb&w=1200" alt=""><video class="vimg" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s"><source src="https://videos.pexels.com/video-files/6763242/6763242-hd_1920_1080_25fps.mp4" type="video/mp4"></video><div class="glass"><small style="color:var(--mute);font-size:12px">Ortalama süre</small><b id="sd" style="display:block;font-size:20px">2 – 3 ay</b></div></div>
+  <div class="img fu"><img class="on" src="img/webora-dis-implant.jpg" alt=""><img src="img/webora-dis-plak.jpg" alt=""><img src="img/webora-dis-3d.jpg" alt=""><img src="img/webora-dis-klinik.jpg" alt=""><video class="vimg" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s"><source src="https://videos.pexels.com/video-files/6763242/6763242-hd_1920_1080_25fps.mp4" type="video/mp4"></video><div class="glass"><small style="color:var(--mute);font-size:12px">Ortalama süre</small><b id="sd" style="display:block;font-size:20px">2 – 3 ay</b></div></div>
   <div class="opt">
    <div class="o on" data-d="2 – 3 ay"><div class="h"><span class="sw"></span>İmplant</div><p>Eksik dişe kalıcı çözüm. Dijital tomografi ile planlanır, iyileşme süreci boyunca kontrolleriniz bizde.</p></div>
    <div class="o" data-d="12 – 18 ay"><div class="h"><span class="sw"></span>Şeffaf plak / ortodonti</div><p>Tel olmadan, neredeyse görünmeyen plaklarla diş düzeltme. Yetişkin ve gençler için.</p></div>
@@ -193,7 +193,7 @@ footer{padding:4vh 3vw 5vh;display:flex;justify-content:space-between;color:var(
  </form>
 </section>
 
-<footer><span>© Nokta Diş Kliniği · Isparta</span><span>Örnek tasarım — webora.net.tr · Görseller ve video: Pexels</span></footer>
+<footer><span>© Nokta Diş Kliniği · Isparta</span><span>Örnek tasarım — webora.net.tr · Görseller: yapay zekâ ile üretildi + Pexels</span></footer>
 
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
@@ -202,48 +202,6 @@ const rv=document.getElementById('rv');rv.innerHTML=rv.textContent.split(' ').ma
 addEventListener('scroll',()=>{const r=rv.getBoundingClientRect(),p=Math.min(Math.max((innerHeight*.85-r.top)/(r.height+innerHeight*.4),0),1);const k=Math.floor(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<k))},{passive:true});
 const os=[...document.querySelectorAll('.o')],is=[...document.querySelectorAll('.sg .img img,.sg .img video')],sd=document.getElementById('sd');
 os.forEach((o,i)=>o.onclick=()=>{os.forEach(x=>x.classList.remove('on'));is.forEach(x=>x.classList.remove('on'));o.classList.add('on');is[i].classList.add('on');sd.textContent=o.dataset.d});
-</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
-const cv=document.getElementById('gl3d');
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
-const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
-const C=new THREE.PerspectiveCamera(30,1,.1,100);C.position.set(0,.2,9);
-const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(3,5,4);S.add(dl);
-const bl=new THREE.DirectionalLight(0x8fb4ff,1.2);bl.position.set(-4,-1,-3);S.add(bl);S.add(new THREE.HemisphereLight(0xffffff,0xbcd0ff,1.4));const fl=new THREE.DirectionalLight(0xffffff,1.1);fl.position.set(0,-4,5);S.add(fl);
-const M=new THREE.MeshPhysicalMaterial({color:0xf7f8fa,roughness:.22,clearcoat:1,clearcoatRoughness:.06,sheen:.4,sheenColor:new THREE.Color(0xdde8ff),sheenRoughness:.5});
-const sm=(a,b,x)=>{const t=Math.min(Math.max((x-a)/(b-a),0),1);return t*t*(3-2*t)};
-// crown
-let g=new THREE.SphereGeometry(1,128,96);const p=g.attributes.position,v=new THREE.Vector3();
-for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);let {x,y,z}=v;const th=Math.atan2(z,x),r=Math.hypot(x,z);
- x*=1.08;z*=.96;
- if(y>0){const cusp=Math.pow(Math.cos(2*th+.785)*.5+.5,2.2);y=y*.62+cusp*.26*sm(.15,.75,y)*sm(.0,.9,r+.2);
-  y-=.2*Math.exp(-(r*r)/.07)*sm(.3,.9,v.y);x*=1+.06*y;z*=1+.06*y}
- else{y*=.8;const k=1-.22*sm(0,-.8,y);x*=k;z*=k}
- p.setXYZ(i,x,y,z)}
-g.computeVertexNormals();
-const T=new THREE.Group();T.add(new THREE.Mesh(g,M));
-// roots
-[[-.42,.12],[.42,-.12],[0,0]].forEach(([rx,tilt],i)=>{let r=new THREE.CylinderGeometry(i==2?.3:.38,.09,1.35,48,40,false);const rp=r.attributes.position;
- for(let j=0;j<rp.count;j++){v.fromBufferAttribute(rp,j);const t=(v.y+.675)/1.35;const bend=(1-t)*(1-t)*(rx>0?.25:rx<0?-.25:0);rp.setX(j,v.x+bend);rp.setZ(j,v.z*(i==2?.8:1)+(i==2?-.18:0))}
- r.computeVertexNormals();const m=new THREE.Mesh(r,M);m.position.set(rx*.9,-.98,i==2?-.25:.08);m.rotation.z=tilt;T.add(m);});
-T.scale.setScalar(1.05);T.position.y=.35;S.add(T);
-// glass orbs
-const gm=new THREE.MeshPhysicalMaterial({color:0xcfe0ff,roughness:.08,metalness:.0,clearcoat:1,transparent:true,opacity:.55});
-const bm=new THREE.MeshPhysicalMaterial({color:0x2f6bff,roughness:.25,metalness:.1,clearcoat:1});
-const O=[];[[2.1,1.4,-.5,.2,gm],[-2.2,-.6,.4,.2,bm],[1.8,-1.5,.8,.14,bm],[-1.7,1.6,-1,.26,gm],[2.5,-.2,-1.5,.1,bm]].forEach(o=>{const m=new THREE.Mesh(new THREE.SphereGeometry(o[3],48,48),o[4]);m.position.set(o[0],o[1],o[2]);m.userData.b=o[1];S.add(m);O.push(m)});
-function rs(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
-new ResizeObserver(rs).observe(cv);rs();
-let mx=0,my=0,drag=false,dx=0,ry=0,lx=0;
-addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(drag){ry+=(e.clientX-lx)*.01;lx=e.clientX}});
-cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;cv.style.cursor='grabbing'});addEventListener('pointerup',()=>{drag=false;cv.style.cursor='grab'});
-const ck=new THREE.Clock();(function lp(){const t=ck.getElapsedTime(),sy=scrollY/innerHeight;
- if(!drag)ry+=.004;T.rotation.y=ry+sy*2.2+mx*.4;T.rotation.x=.18+my*.25+Math.sin(t*.6)*.05;T.position.y=.35+Math.sin(t*1.1)*.12;
- O.forEach((o,i)=>{o.position.y=o.userData.b+Math.sin(t*.8+i)*.15});
- R.render(S,C);requestAnimationFrame(lp)})();
 </script>
 </body>
 </html>

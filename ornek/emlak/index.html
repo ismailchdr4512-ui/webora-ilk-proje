@@ -15,10 +15,10 @@ a{color:inherit;text-decoration:none}
 
 /* hero */
 .hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zo 14s ease-out forwards}
+.bgv,.fgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scale(1.08);animation:zo 2.4s cubic-bezier(.16,1,.3,1) forwards}.bgv{z-index:0}.fgv{z-index:3;pointer-events:none}
 @keyframes zo{to{transform:scale(1)}}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 35%,transparent 60%,rgba(0,0,0,.55))}
-nav{position:absolute;z-index:5;top:22px;left:3vw;right:3vw;display:flex;justify-content:space-between;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 35%,transparent 60%,rgba(0,0,0,.55))}
+nav{position:absolute;z-index:6;top:22px;left:3vw;right:3vw;display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em}
 .logo i{width:30px;height:30px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:var(--ink);font-style:normal;font-size:16px}
 .pillnav{display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22)}
@@ -26,14 +26,14 @@ nav{position:absolute;z-index:5;top:22px;left:3vw;right:3vw;display:flex;justify
 .pillnav a:hover,.pillnav a.on{background:#fff;color:var(--ink)}
 .cta{padding:11px 20px;border-radius:99px;font-size:13px;font-weight:600;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);transition:background .3s,color .3s}
 .cta:hover{background:#fff;color:var(--ink)}
-.word{position:absolute;z-index:2;left:0;right:0;top:9vh;text-align:center;font-weight:800;font-size:23vw;line-height:.8;letter-spacing:-.07em;color:rgba(255,255,255,.92);mix-blend-mode:overlay;pointer-events:none;animation:wr 1.6s cubic-bezier(.16,1,.3,1) both}
+.word{position:absolute;z-index:2;left:0;right:0;top:8vh;text-align:center;font-weight:800;font-size:25vw;line-height:.8;letter-spacing:-.07em;color:#fff;pointer-events:none;animation:wr 1.6s cubic-bezier(.16,1,.3,1) both}
 .word.s{mix-blend-mode:normal;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)}
 @keyframes wr{from{transform:translateY(18%);opacity:0}}
-.side{position:absolute;z-index:4;left:3vw;bottom:14vh;display:flex;flex-direction:column;gap:10px}
+.side{position:absolute;z-index:5;left:3vw;bottom:14vh;display:flex;flex-direction:column;gap:10px}
 .side a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:12px;font-weight:700}
-.rtxt{position:absolute;z-index:4;right:3vw;top:16vh;text-align:right;font-size:13px;line-height:1.7;color:rgba(255,255,255,.85)}
+.rtxt{position:absolute;z-index:5;right:3vw;top:16vh;text-align:right;font-size:13px;line-height:1.7;color:rgba(255,255,255,.85)}
 .rtxt b{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
-.bot{position:absolute;z-index:4;left:calc(3vw + 60px);right:3vw;bottom:5vh;display:flex;justify-content:space-between;align-items:end;gap:30px}
+.bot{position:absolute;z-index:5;left:calc(3vw + 60px);right:3vw;bottom:5vh;display:flex;justify-content:space-between;align-items:end;gap:30px}
 .search{display:flex;align-items:center;gap:4px;padding:6px;border-radius:20px;background:rgba(255,255,255,.16);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.25)}
 .search label{padding:10px 18px;border-right:1px solid rgba(255,255,255,.18)}
 .search label:last-of-type{border:0}
@@ -138,11 +138,11 @@ footer .row2{display:flex;justify-content:space-between;margin-top:3vh;font-size
 </head>
 <body>
 <header class="hero">
- <video autoplay muted loop playsinline poster="https://images.pexels.com/photos/29693417/pexels-photo-29693417.jpeg?auto=compress&cs=tinysrgb&w=1920"><source src="https://videos.pexels.com/video-files/40808151/17436667_1920_1080_30fps.mp4" type="video/mp4"></video>
+ <img class="bgv" src="img/webora-emlak-villa.jpg" alt=""><img class="fgv" src="img/webora-emlak-villa-on.webp" alt="">
  <nav><a class="logo" href="#"><i>⌂</i>Avlu</a><div class="pillnav"><a class="on" href="#">Ana sayfa</a><a href="#projeler">Projeler</a><a href="#ilanlar">İlanlar</a><a href="#iletisim">Değerleme</a></div><a class="cta" href="#iletisim">Bize ulaşın</a></nav>
  <div class="word">Avlu</div>
  <div class="side"><a href="#">ig</a><a href="#">in</a><a href="#">wa</a></div>
- <div class="rtxt"><b>Isparta · Antalya</b>Satılık<br>Kiralık<br>Proje</div>
+ <div class="rtxt"><b>Isparta · Antalya</b>Hayalinizdeki evi<br>konumdan bütçeye<br>birlikte planlıyoruz.</div>
  <div class="bot">
   <form class="search" onsubmit="event.preventDefault();location.hash='ilanlar'">
    <label><small>Konum</small><select><option>Isparta Merkez</option><option>Eğirdir</option><option>Antalya</option></select></label>
@@ -150,30 +150,21 @@ footer .row2{display:flex;justify-content:space-between;margin-top:3vh;font-size
    <label><small>Bütçe</small><select><option>5 – 10 Milyon ₺</option><option>10 – 20 Milyon ₺</option><option>20 Milyon ₺ +</option></select></label>
    <button>Ara →</button>
   </form>
-  <p>Hayalinizdeki evi bulmanız için konumdan bütçeye her adımı sizinle birlikte planlıyoruz.</p>
  </div>
 </header>
 
-<div class="float"><div class="lc"><img src="https://images.pexels.com/photos/6957083/pexels-photo-6957083.jpeg?auto=compress&cs=tinysrgb&w=700" alt=""><div class="t"><div><b>8.750.000 ₺</b><br><span>3+1 · 180 m² · Isparta Merkez</span></div><span class="tg">YENİ</span></div></div></div>
+<div class="float"><div class="lc"><img src="img/webora-emlak-salon.jpg" alt=""><div class="t"><div><b>8.750.000 ₺</b><br><span>3+1 · 180 m² · Isparta Merkez</span></div><span class="tg">YENİ</span></div></div></div>
 
 <section class="proj" id="projeler">
  <div class="sec-h"><h2 class="fu">Projelerimiz <span>/ portföy</span></h2><p class="fu">Bölgenin seçkin konut projeleri. Üzerine gelin, projeyi görün.</p></div>
  <div class="ph"><span>No</span><span>Proje</span><span style="justify-self:center">Konum</span><span style="justify-self:end">Detay</span></div>
- <div class="row" data-img="29693417"><span class="n">01</span><h3>Gül Vadisi Evleri</h3><span class="loc">Isparta · Çünür</span><span class="go">İncele →</span></div>
- <div class="row" data-img="15422346"><span class="n">02</span><h3>Göl Kenarı Villa</h3><span class="loc">Eğirdir</span><span class="go">İncele →</span></div>
- <div class="row" data-img="18153132"><span class="n">03</span><h3>Avlu Rezidans</h3><span class="loc">Isparta · Merkez</span><span class="go">İncele →</span></div>
- <div class="row" data-img="16573669"><span class="n">04</span><h3>Zeytin Konakları</h3><span class="loc">Antalya · Konyaaltı</span><span class="go">İncele →</span></div>
+ <div class="row" data-img="rezidans"><span class="n">01</span><h3>Avlu Rezidans</h3><span class="loc">Isparta · Merkez</span><span class="go">İncele →</span></div>
+ <div class="row" data-img="gol"><span class="n">02</span><h3>Göl Kenarı Villa</h3><span class="loc">Eğirdir</span><span class="go">İncele →</span></div>
+ <div class="row" data-img="villa"><span class="n">03</span><h3>Palmiye Villa</h3><span class="loc">Antalya · Konyaaltı</span><span class="go">İncele →</span></div>
+ <div class="row" data-img="salon"><span class="n">04</span><h3>Işık Loft</h3><span class="loc">Isparta · Çünür</span><span class="go">İncele →</span></div>
 </section>
 <div id="peek"><img alt=""></div>
 
-<section class="v3" id="v3">
- <div class="v3pin">
-  <canvas id="gl3d"></canvas>
-  <div class="v3t"><div class="k3">3D proje turu</div><h2>Evi <span>her açıdan</span> gör.</h2><p>Aşağı kaydırdıkça bina döner, katlar açılır. Sürükleyerek kendiniz de çevirebilirsiniz.</p></div>
-  <div class="v3s" id="v3s"><div class="on"><b>01</b>Dış cephe · 280 m²</div><div><b>02</b>Teras ve havuz</div><div><b>03</b>Açık plan salon</div><div><b>04</b>4+1 · Bahçe 600 m²</div></div>
-  <div class="v3c"><b>14.500.000 ₺</b><span>Göl Kenarı Villa · Eğirdir</span></div>
- </div>
-</section>
 <div class="stats">
  <div class="fu"><b data-c="240">0</b><span>satılan konut</span></div>
  <div class="fu"><b data-c="12">0</b><span>yıllık tecrübe</span></div>
@@ -185,9 +176,9 @@ footer .row2{display:flex;justify-content:space-between;margin-top:3vh;font-size
  <div class="sec-h"><h2 class="fu">Öne çıkan <span>ilanlar</span></h2><p class="fu">Her ilanı yerinde gördük, belgelerini kontrol ettik. İlanlar ve fiyatlar örnektir.</p></div>
  <div class="tabs"><button class="on">Tümü</button><button>Satılık</button><button>Kiralık</button></div>
  <div class="grid">
-  <div class="it fu"><div class="im"><img src="https://images.pexels.com/photos/15422346/pexels-photo-15422346.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><span class="badge">Satılık</span></div><div class="b"><div class="pr">14.500.000 ₺</div><h4>Bahçeli modern villa · Eğirdir</h4><div class="sp"><span>4+1</span><span>280 m²</span><span>Havuz</span><span>Otopark</span></div></div></div>
-  <div class="it fu"><div class="im"><img src="https://images.pexels.com/photos/18153132/pexels-photo-18153132.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><span class="badge">Satılık</span></div><div class="b"><div class="pr">4.950.000 ₺</div><h4>Site içi yeni daire · Merkez</h4><div class="sp"><span>3+1</span><span>145 m²</span><span>Asansör</span><span>Güvenlik</span></div></div></div>
-  <div class="it fu"><div class="im"><img src="https://images.pexels.com/photos/6957083/pexels-photo-6957083.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><span class="badge k">Kiralık</span></div><div class="b"><div class="pr">28.000 ₺<small style="font-size:15px;color:#888">/ay</small></div><h4>Eşyalı geniş daire · Merkez</h4><div class="sp"><span>2+1</span><span>110 m²</span><span>Eşyalı</span><span>Merkeze 5 dk</span></div></div></div>
+  <div class="it fu"><div class="im"><img src="img/webora-emlak-gol.jpg" alt=""><span class="badge">Satılık</span></div><div class="b"><div class="pr">14.500.000 ₺</div><h4>Göl kenarı taş villa · Eğirdir</h4><div class="sp"><span>4+1</span><span>280 m²</span><span>Havuz</span><span>Otopark</span></div></div></div>
+  <div class="it fu"><div class="im"><img src="img/webora-emlak-rezidans.jpg" alt=""><span class="badge">Satılık</span></div><div class="b"><div class="pr">4.950.000 ₺</div><h4>Avlu Rezidans 3+1 · Merkez</h4><div class="sp"><span>3+1</span><span>145 m²</span><span>Asansör</span><span>Güvenlik</span></div></div></div>
+  <div class="it fu"><div class="im"><img src="img/webora-emlak-salon.jpg" alt=""><span class="badge k">Kiralık</span></div><div class="b"><div class="pr">28.000 ₺<small style="font-size:15px;color:#888">/ay</small></div><h4>Eşyalı geniş daire · Merkez</h4><div class="sp"><span>2+1</span><span>110 m²</span><span>Eşyalı</span><span>Merkeze 5 dk</span></div></div></div>
  </div>
  <p class="note">Tüm ilanlar örnek amaçlıdır.</p>
 </section>
@@ -200,58 +191,20 @@ footer .row2{display:flex;justify-content:space-between;margin-top:3vh;font-size
     <div class="r"><select><option>Değerleme istiyorum</option><option>Ev arıyorum</option><option>Kiraya vermek</option></select><select><option>Isparta</option><option>Eğirdir</option><option>Antalya</option></select></div>
     <button>Gönder →</button>
    </form></div>
-  <div class="r2"><img src="https://images.pexels.com/photos/7314547/pexels-photo-7314547.jpeg?auto=compress&cs=tinysrgb&w=1200" alt=""></div>
+  <div class="r2"><img src="img/webora-emlak-villa.jpg" alt=""></div>
  </div>
 </section>
 
-<footer><div class="big">avlu.</div><div class="row2"><span>© Avlu Gayrimenkul · Isparta</span><span>Örnek tasarım — webora.net.tr · Görseller ve video: Pexels</span></div></footer>
+<footer><div class="big">avlu.</div><div class="row2"><span>© Avlu Gayrimenkul · Isparta</span><span>Örnek tasarım — webora.net.tr · Görseller: yapay zekâ ile üretildi</span></div></footer>
 
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);const b=e.target.querySelector('[data-c]');if(b){const t=+b.dataset.c,s=performance.now();const f=n=>{const p=Math.min((n-s)/1400,1);b.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}}),{threshold:.15});
 document.querySelectorAll('.fu').forEach((e,n)=>{e.style.transitionDelay=(n%3)*.1+'s';io.observe(e)});
 const pk=document.getElementById('peek'),pi=pk.querySelector('img');let x=0,y=0,tx=0,ty=0;
-document.querySelectorAll('.row').forEach(r=>{r.addEventListener('mouseenter',()=>{pi.src=`https://images.pexels.com/photos/${r.dataset.img}/pexels-photo-${r.dataset.img}.jpeg?auto=compress&cs=tinysrgb&w=700`;pk.classList.add('on')});r.addEventListener('mouseleave',()=>pk.classList.remove('on'))});
+document.querySelectorAll('.row').forEach(r=>{r.addEventListener('mouseenter',()=>{pi.src=`img/webora-emlak-${r.dataset.img}.jpg`;pk.classList.add('on')});r.addEventListener('mouseleave',()=>pk.classList.remove('on'))});
 addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
 (function lp(){x+=(tx-x)*.12;y+=(ty-y)*.12;pk.style.left=x+'px';pk.style.top=y+'px';requestAnimationFrame(lp)})();
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
-</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const cv=document.getElementById('gl3d'),sec=document.getElementById('v3');
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
-const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
-const C=new THREE.PerspectiveCamera(30,1,.1,200);
-const sun=new THREE.DirectionalLight(0xffe2b8,3);sun.position.set(12,16,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14});sun.shadow.bias=-.0004;S.add(sun);
-S.add(new THREE.HemisphereLight(0xcfe3ff,0x2a2520,.6));
-const W=new THREE.MeshStandardMaterial({color:0xf2efe9,roughness:.55}),D=new THREE.MeshStandardMaterial({color:0x2b2b2b,roughness:.4,metalness:.3}),Wd=new THREE.MeshStandardMaterial({color:0x8a6a4a,roughness:.6}),
-Gl=new THREE.MeshPhysicalMaterial({color:0x9fc4d8,roughness:.05,metalness:.1,transparent:true,opacity:.45,clearcoat:1}),Wt=new THREE.MeshPhysicalMaterial({color:0x3fb8d6,roughness:.05,clearcoat:1,transparent:true,opacity:.85}),Gr=new THREE.MeshStandardMaterial({color:0x3b4636,roughness:.95}),St=new THREE.MeshStandardMaterial({color:0xd8d2c6,roughness:.8});
-const H=new THREE.Group();S.add(H);
-const box=(w,h,d,m,x,y,z,g=H)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o};
-box(22,.4,16,Gr,0,-.2,0);box(14,.2,10,St,0,.1,0);
-const F0=new THREE.Group(),F1=new THREE.Group(),RF=new THREE.Group();H.add(F0,F1,RF);
-box(9,.3,6,W,-.5,.35,-.5,F0);box(.3,2.6,6,W,-4.85,1.8,-.5,F0);box(9,2.6,.3,W,-.5,1.8,-3.35,F0);box(2.6,2.6,.3,W,2.65,1.8,2.35,F0);
-box(.08,2.4,5.4,Gl,3.85,1.75,-.5,F0);box(6.2,2.4,.08,Gl,-1.6,1.75,2.4,F0);
-box(1.8,.9,.9,Wd,-2.4,.95,-1.6,F0);box(2.6,.5,1,D,.5,.75,-2.4,F0);
-box(11,.35,7,W,.4,3.3,-.2,F1);box(7.2,2.4,.3,W,-.6,4.65,-3.4,F1);box(.3,2.4,5.5,W,-4.1,4.65,-.95,F1);box(.08,2.2,5.4,Gl,3,4.6,-.9,F1);box(7,2.2,.08,Gl,-.6,4.6,1.8,F1);
-box(4,.15,.6,Wd,4.1,3.55,3.2,F1);for(let i=0;i<5;i++)box(.06,1,.06,D,2.4+i*.85,4,3.4,F1);box(4,.05,.05,D,4.1,4.5,3.4,F1);
-box(12,.4,8,W,.3,6,-.4,RF);box(.2,.6,8,Wd,-5.7,6.4,-.4,RF);
-const pool=box(6,.25,3,Wt,3.5,.12,5.2);box(6.6,.25,.3,St,3.5,.2,6.85);box(6.6,.25,.3,St,3.5,.2,3.55);box(.3,.25,3.6,St,6.65,.2,5.2);box(.3,.25,3.6,St,.35,.2,5.2);
-for(let i=0;i<3;i++){box(1.6,.15,.7,Wd,-2.5+i*1.9,.3,4.8);}
-const tr=(x,z,s)=>{const t=new THREE.Group();const tk=new THREE.Mesh(new THREE.CylinderGeometry(.08*s,.12*s,1.6*s,8),Wd);tk.position.y=.8*s;tk.castShadow=true;t.add(tk);const cr=new THREE.Mesh(new THREE.SphereGeometry(.9*s,32,24),new THREE.MeshStandardMaterial({color:0xe8e4dc,roughness:.7}));cr.position.y=2*s;cr.castShadow=true;t.add(cr);t.position.set(x,0,z);H.add(t)};
-tr(-8,-5,1.3);tr(-8.5,3,1);tr(8.5,-5,1.1);tr(-6,6,.8);tr(9,1,.9);
-H.position.y=-2.4;
-function rs(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}new ResizeObserver(rs).observe(cv);rs();
-const steps=[...document.querySelectorAll('#v3s div')];let drag=false,lx=0,uy=0,mx=0;
-cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX});addEventListener('pointerup',()=>drag=false);addEventListener('pointermove',e=>{if(drag){uy+=(e.clientX-lx)*.006;lx=e.clientX}mx=e.clientX/innerWidth-.5});
-const ck=new THREE.Clock();let cp=0;
-(function lp(){const t=ck.getElapsedTime();const r=sec.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(sec.offsetHeight-innerHeight),0),1);cp+=(p-cp)*.08;
- const st=Math.min(Math.floor(cp*4),3);steps.forEach((s,i)=>s.classList.toggle('on',i===st));
- const ang=-.7+cp*Math.PI*1.3+uy+mx*.15,rad=34-cp*6,hgt=15-cp*4;C.position.set(Math.sin(ang)*rad,hgt,Math.cos(ang)*rad);C.lookAt(0,1.2-cp*.6,0);
- const op=Math.max(0,Math.min(1,(cp-.45)*4));RF.position.y=op*5;RF.rotation.z=op*.05;F1.position.y=op*2.4;F1.position.x=op*.6;
- pool.material.color.setHSL(.53,.6,.5+Math.sin(t*2)*.03);
- R.render(S,C);requestAnimationFrame(lp)})();
 </script>
 </body>
 </html>
