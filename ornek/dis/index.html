@@ -55,6 +55,17 @@ h1 b{font-weight:600;background:linear-gradient(90deg,var(--blue),#6aa0ff);-webk
 @keyframes br{50%{transform:scaleY(.55)}}
 .bars i{transform-origin:bottom;height:60%}.bars i:nth-child(2n){height:90%}.bars i:nth-child(3n){height:40%}.bars i:nth-child(5n){height:100%}.bars i:nth-child(4){animation-delay:-.6s}.bars i:nth-child(7){animation-delay:-1.2s}
 
+.plan{background:#fff!important;border:1px solid var(--line);display:grid;place-items:center}
+#fp{width:92%;height:auto}
+#fp .w{fill:none;stroke:#1c2b3a;stroke-width:3;stroke-dasharray:3000;stroke-dashoffset:3000;animation:dw 3.2s ease forwards}
+#fp .fur rect,#fp .fur circle{fill:#eef3fa;stroke:#9fb3c8;stroke-width:1.5;opacity:0;animation:fi .8s ease forwards 2.2s}
+#fp .lb text{font:600 12px Manrope,sans-serif;fill:#6b7a8a;text-anchor:middle;opacity:0;animation:fi .8s ease forwards 2.6s}
+#fp .rt{fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:8 8;opacity:0;animation:fi .6s ease forwards 3s,da 1s linear infinite}
+#fp .pt{fill:var(--blue);stroke:#fff;stroke-width:3}
+#fp .pin circle{fill:var(--blue)}#fp .pin .pulse{fill:rgba(47,107,255,.2);animation:pl 2s ease-out infinite;transform-origin:center}
+@keyframes dw{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}@keyframes da{to{stroke-dashoffset:-16}}@keyframes pl{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.pcard{position:absolute;right:18px;top:18px;display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:8px 14px 8px 8px;box-shadow:0 14px 30px rgba(13,27,42,.12);animation:fl 6s ease-in-out infinite}
+.pcard img{width:56px;height:56px;border-radius:12px;object-fit:cover}.pcard b{display:block;font-size:14px}.pcard small{font-size:12px;color:#13b28a}
 /* testimonials */
 .say{padding:6vh 3vw 14vh}
 .say h2{text-align:center}
@@ -101,7 +112,7 @@ h2 b{font-weight:600}
 .team .hd{display:flex;justify-content:space-between;align-items:end;margin-bottom:6vh;gap:20px}
 .tm{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .dr{background:linear-gradient(170deg,#e4edff,#fff 70%);border-radius:28px;padding:26px;border:1px solid var(--line);min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.dr:hover{transform:translateY(-8px)}
+.dr:hover{transform:translateY(-8px)}.dr{position:relative;overflow:hidden}.dr .dp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}.dr .dp~.ic{display:none}.dr .dp~div{position:relative;z-index:1;margin-top:auto;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-radius:18px;padding:14px 16px}.dr:has(.dp){min-height:420px;padding:12px}.dr:nth-child(2):has(.dp),.dr:nth-child(4):has(.dp){transform:translateY(30px)}
 .dr .ic{width:64px;height:64px;border-radius:20px;background:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 10px 24px rgba(47,107,255,.12)}
 .dr h4{font-size:20px;font-weight:600;margin-top:24px}
 .dr small{color:var(--mute);font-size:14px;line-height:1.6;display:block;margin-top:6px}
@@ -132,14 +143,28 @@ footer{padding:4vh 3vw 5vh;display:flex;justify-content:space-between;color:var(
 <header class="hero">
  <div>
   <span class="pill"><b>●</b> Isparta · Ağız ve diş sağlığı</span>
-  <h1>Gülüşünüz için <b>modern</b> diş hekimliği.</h1>
-  <p>Ağrısız tedavi, dijital planlama ve şeffaf fiyat. İlk muayenede ne yapılacağını ve maliyetini önceden, açıkça konuşuruz.</p>
+  <h1>Kapıdan koltuğa, <b>tek katta</b> tüm bakım.</h1>
+  <p>Röntgen, muayene, tedavi ve kontrol aynı katta. Beklemeden, oradan oraya gitmeden; ağrısız tedavi ve şeffaf fiyatla.</p>
   <div class="b"><a class="bt" href="#randevu">Muayene randevusu <span class="d">→</span></a><a class="bt o" href="#tedaviler">Tedavileri gör</a></div>
   <div class="trust"><div class="av"><span style="background:#2f6bff">AY</span><span style="background:#13b28a">MK</span><span style="background:#f08a24">SE</span><span style="background:#8b5cf6">+</span></div><div><b>1.200+ mutlu hasta</b><small>Google'da 4,9 puan</small></div></div>
  </div>
  <div class="vis fu">
-  <div class="vid" style="background:radial-gradient(70% 60% at 55% 40%,#ffffff 0%,#e3edff 45%,#c9dbff 100%)"><img class="hi" src="img/webora-dis-3d.jpg" alt=""></div>
-  <div class="glass ap"><small>Bugünkü uygunluk</small><b>3 boş randevu saati</b><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="vid plan"><svg viewBox="0 0 640 560" id="fp" aria-label="Klinik kat planı">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#c9d6e6" stroke-width="2"/></pattern></defs>
+<rect x="20" y="20" width="600" height="520" rx="4" class="w"/>
+<path class="w" d="M20 200 H250 M250 20 V140 M250 170 V320 M20 320 H120 M150 320 H250 M380 20 V200 M380 230 V300 M380 200 H620 M380 300 H520 M550 300 H620 M250 380 H380 M380 380 V540 M250 380 V540 M500 380 V540 M380 380 H470 M500 380 H620"/>
+<rect x="30" y="30" width="210" height="160" fill="url(#hatch)" opacity=".35"/>
+<g class="fur"><rect x="60" y="60" width="70" height="34" rx="6"/><rect x="150" y="60" width="70" height="34" rx="6"/><rect x="60" y="120" width="160" height="10" rx="5"/>
+<rect x="290" y="60" width="60" height="100" rx="20"/><rect x="420" y="60" width="60" height="100" rx="20"/><rect x="530" y="60" width="60" height="100" rx="20"/>
+<circle cx="90" cy="400" r="28"/><circle cx="180" cy="460" r="22"/><rect x="290" y="420" width="60" height="90" rx="20"/><rect x="410" y="420" width="60" height="90" rx="20"/><rect x="530" y="420" width="60" height="90" rx="20"/>
+<rect x="420" y="235" width="120" height="40" rx="8"/></g>
+<g class="lb"><text x="135" y="215">Bekleme salonu</text><text x="315" y="185">Muayene 1</text><text x="450" y="185">Muayene 2</text><text x="560" y="185">Röntgen</text><text x="80" y="345">Danışma</text><text x="450" y="290">Sterilizasyon</text><text x="315" y="530">Cerrahi</text><text x="440" y="530">Çocuk odası</text><text x="560" y="530">Ortodonti</text><text x="135" y="530">Kafe köşesi</text></g>
+<path id="route" class="rt" d="M135 535 V350 H135 V250 H310 V170"/>
+<circle r="9" class="pt"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion></circle>
+<g class="pin" transform="translate(320,110)"><circle r="16"/><circle r="30" class="pulse"/></g>
+</svg>
+<div class="pcard"><img src="img/webora-dis-klinik.jpg" alt=""><div><b>Muayene 1</b><small>Şu an müsait</small></div></div></div>
+  
   <div class="glass rt"><div class="n">4,9</div><div><div style="color:#f5b400;letter-spacing:2px">★★★★★</div><small>Hasta memnuniyeti</small></div></div>
  </div>
 </header>
@@ -176,10 +201,10 @@ footer{padding:4vh 3vw 5vh;display:flex;justify-content:space-between;color:var(
 <section class="team" id="ekip">
  <div class="hd"><h2 class="fu">Uzman <b>ekibimiz</b></h2><a class="bt o" href="#randevu">Hekim seçerek randevu al</a></div>
  <div class="tm">
-  <div class="dr fu"><div class="ic">🦷</div><div><h4>Başhekim</h4><small>Genel diş hekimliği · Estetik dolgu</small><span class="tg2">15 yıl deneyim</span></div></div>
-  <div class="dr fu"><div class="ic">🔩</div><div><h4>Ağız cerrahı</h4><small>İmplant · Gömülü diş · Kemik grefti</small><span class="tg2">İmplant uzmanı</span></div></div>
-  <div class="dr fu"><div class="ic">😁</div><div><h4>Ortodontist</h4><small>Şeffaf plak · Braket · Çene düzeltme</small><span class="tg2">Şeffaf plak sertifikalı</span></div></div>
-  <div class="dr fu"><div class="ic">🧸</div><div><h4>Pedodontist</h4><small>Çocuk diş hekimliği · Koruyucu tedavi</small><span class="tg2">0 – 14 yaş</span></div></div>
+  <div class="dr fu"><img class="dp" src="img/webora-dis-dr1.jpg" alt="" onerror="this.remove()"><div class="ic">🦷</div><div><h4>Başhekim</h4><small>Genel diş hekimliği · Estetik dolgu</small><span class="tg2">15 yıl deneyim</span></div></div>
+  <div class="dr fu"><img class="dp" src="img/webora-dis-dr2.jpg" alt="" onerror="this.remove()"><div class="ic">🔩</div><div><h4>Ağız cerrahı</h4><small>İmplant · Gömülü diş · Kemik grefti</small><span class="tg2">İmplant uzmanı</span></div></div>
+  <div class="dr fu"><img class="dp" src="img/webora-dis-dr3.jpg" alt="" onerror="this.remove()"><div class="ic">😁</div><div><h4>Ortodontist</h4><small>Şeffaf plak · Braket · Çene düzeltme</small><span class="tg2">Şeffaf plak sertifikalı</span></div></div>
+  <div class="dr fu"><img class="dp" src="img/webora-dis-dr4.jpg" alt="" onerror="this.remove()"><div class="ic">🧸</div><div><h4>Pedodontist</h4><small>Çocuk diş hekimliği · Koruyucu tedavi</small><span class="tg2">0 – 14 yaş</span></div></div>
  </div>
 </section>
 
