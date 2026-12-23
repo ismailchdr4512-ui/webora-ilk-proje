@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nokta Diş — Ağız ve Diş Sağlığı · Isparta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#ecf1ef;--paper:#f8fbfa;--ink:#0f2a2e;--mute:#5d7175;--ember:#1f8a80;--olive:#3d6a66;--line:rgba(15,42,46,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.s{font-family:"Instrument Serif",serif;font-weight:400}
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:20px 4vw;background:color-mix(in srgb,var(--cream) 85%,transparent);backdrop-filter:blur(10px)}
+.logo{font-family:"Instrument Serif";font-size:34px;letter-spacing:-.02em}
+.logo i{color:var(--ember)}
+nav .l{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px}
+nav .l a{padding:9px 18px;border-radius:99px;font-size:14px;font-weight:500;transition:background .3s}
+nav .l a:hover,nav .l a.on{background:var(--ink);color:var(--paper)}
+.pill{background:var(--ember);color:#fff;padding:12px 22px;border-radius:99px;font-weight:600;font-size:14px;display:inline-flex;gap:10px;align-items:center;transition:transform .3s}
+.pill:hover{transform:translateY(-2px)}
+.pill.dark{background:var(--ink)}
+.pill.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:3vw;padding:3vh 4vw 6vh;align-items:center;min-height:calc(100vh - 80px)}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 5px rgba(31,138,128,.15)}
+h1{font-family:"Instrument Serif";font-size:clamp(64px,8.6vw,148px);line-height:.88;letter-spacing:-.035em;margin:22px 0 26px}
+h1 i{color:var(--ember)}
+.line{display:block;overflow:hidden}.line>span{display:inline-block;animation:up 1.2s cubic-bezier(.16,1,.3,1) both}.line:nth-child(2)>span{animation-delay:.1s}.line:nth-child(3)>span{animation-delay:.2s}
+@keyframes up{from{transform:translateY(105%)}}
+.hero p{font-size:18px;line-height:1.6;color:var(--mute);max-width:430px}
+.hb{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.chips{display:flex;gap:26px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.chips b{display:block;font-family:"Instrument Serif";font-size:36px;font-weight:400}
+.chips span{font-size:13px;color:var(--mute)}
+.art{position:relative;height:min(78vh,720px)}
+.arch{position:absolute;inset:0 6% 0 0;border-radius:400px 400px 36px 36px;overflow:hidden;background:#0f2a2e;box-shadow:0 40px 80px rgba(10,40,45,.25)}
+.arch video{width:100%;height:100%;object-fit:cover;transform:scale(1.05)}
+.arch:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,25,28,.35))}
+.badge{position:absolute;left:-46px;top:12%;width:132px;height:132px;border-radius:50%;background:var(--ink);display:grid;place-items:center;z-index:3}
+.badge svg{position:absolute;inset:8px;animation:spin 16s linear infinite}
+.badge text{fill:var(--cream);font-size:10.5px;letter-spacing:2.8px;font-weight:600}
+.badge b{font-size:28px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fc{position:absolute;z-index:3;background:var(--paper);border-radius:22px;padding:16px 18px;box-shadow:0 20px 50px rgba(10,40,45,.18);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+.fc.open{right:0;top:9%;display:flex;gap:12px;align-items:center}
+.fc.open i{width:10px;height:10px;border-radius:50%;background:#3aa65a;box-shadow:0 0 0 5px rgba(58,166,90,.18)}
+.fc.open b{display:block;font-size:15px}.fc.open span{font-size:13px;color:var(--mute)}
+.fc.dish{left:-30px;bottom:9%;display:flex;gap:14px;align-items:center;padding:10px 20px 10px 10px;animation-delay:-3s}
+.fc.dish img{width:74px;height:74px;border-radius:16px;object-fit:cover}
+.fc.dish b{font-family:"Instrument Serif";font-size:26px;font-weight:400;display:block}
+.fc.dish span{font-size:13px;color:var(--mute)}
+.fc.dish em{font-style:normal;color:var(--ember);font-weight:700;font-size:15px}
+
+/* marquee */
+.mq{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;padding:22px 0}
+.mq div{display:inline-flex;gap:40px;font-family:"Instrument Serif";font-size:42px;animation:mq 34s linear infinite}
+.mq span:after{content:"✦";color:var(--ember);margin-left:40px;font-size:.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* menu */
+.sec{padding:16vh 4vw}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:7vh}
+h2{font-family:"Instrument Serif";font-size:clamp(48px,6vw,104px);line-height:.92;letter-spacing:-.03em;font-weight:400}
+h2 i{color:var(--ember)}
+.sh p{max-width:360px;color:var(--mute);line-height:1.6}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dishc{background:var(--paper);border-radius:32px;padding:14px 14px 24px;border:1px solid var(--line);transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}
+.dishc:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(10,40,45,.14)}
+.dishc .im{height:300px;border-radius:22px 22px 140px 22px;overflow:hidden}
+.dishc:nth-child(2) .im{border-radius:140px 140px 22px 22px}
+.dishc:nth-child(3) .im{border-radius:22px 140px 22px 22px}
+.dishc img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.dishc:hover img{transform:scale(1.07)}
+.dishc .t{display:flex;justify-content:space-between;align-items:baseline;padding:20px 10px 6px}
+.dishc h3{font-family:"Instrument Serif";font-size:34px;font-weight:400}
+.dishc .pr{font-weight:700;color:var(--ember)}
+.dishc p{padding:0 10px;color:var(--mute);font-size:15px;line-height:1.5}
+
+/* story split */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:0 4vw 16vh}
+.story .ph{height:76vh;border-radius:36px 36px 300px 36px;overflow:hidden;position:relative}
+.story .ph img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover}
+.story blockquote{font-family:"Instrument Serif";font-size:clamp(34px,3.4vw,56px);line-height:1.1;letter-spacing:-.01em}
+.story blockquote i{color:var(--ember)}
+.story .who{margin-top:24px;color:var(--mute);font-size:15px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.feat div{border-top:1px solid var(--line);padding-top:16px}
+.feat b{display:block;font-size:15px;margin-bottom:6px}
+.feat span{font-size:14px;color:var(--mute);line-height:1.5}
+
+/* bento */
+.bento{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto auto;gap:18px;padding:0 4vw 16vh}
+.b{background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:30px;position:relative;overflow:hidden}
+.b h4{font-family:"Instrument Serif";font-size:36px;font-weight:400;margin-bottom:16px}
+.b.res{grid-row:span 2;background:var(--ink);color:var(--cream)}
+.b.res h4{font-size:52px;line-height:1}
+.b.res h4 i{color:var(--ember)}
+.b.res p{color:rgba(243,236,226,.65);margin:14px 0 26px;line-height:1.6}
+.f{display:grid;gap:12px}
+.f label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,236,226,.55)}
+.f input,.f select{width:100%;background:rgba(243,236,226,.07);border:1px solid rgba(243,236,226,.16);border-radius:14px;padding:14px 16px;color:var(--cream);font:inherit;outline:none}
+.f .r{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f button{margin-top:10px;background:var(--ember);color:#fff;border:0;border-radius:99px;padding:16px;font:inherit;font-weight:700;cursor:pointer}
+.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hours div span:last-child{font-weight:600}
+.map{padding:0}
+.map svg{width:100%;height:100%;min-height:240px;display:block}
+.map .cap{position:absolute;left:20px;bottom:20px;background:var(--paper);border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.map .cap b{display:block}.map .cap span{font-size:13px;color:var(--mute)}
+.b.img{padding:0;min-height:240px}
+.b.img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.b.img .ov{position:absolute;left:22px;bottom:20px;color:#fff;font-family:"Instrument Serif";font-size:34px;line-height:1;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+
+footer{background:var(--ink);color:var(--cream);padding:12vh 4vw 4vh}
+footer .big{font-family:"Instrument Serif";font-size:20vw;line-height:.8;letter-spacing:-.05em;text-align:center}
+footer .big i{color:var(--ember)}
+footer .row{display:flex;justify-content:space-between;margin-top:6vh;font-size:13px;color:rgba(243,236,226,.55);flex-wrap:wrap;gap:14px}
+.fu{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.16,1,.3,1)}
+.fu.in{opacity:1;transform:none}
+@media(max-width:900px){nav .l{display:none}.hero,.story{grid-template-columns:1fr}.art{height:62vh;margin-top:20px}.badge{left:0}.fc.dish{left:0}.menu,.feat{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.b.res{grid-row:auto}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">nokta<i>.</i>diş</a><div class="l"><a class="on" href="#">Ana sayfa</a><a href="#menu">Tedaviler</a><a href="#hikaye">Klinik</a><a href="#rezervasyon">Randevu</a></div><a class="pill" href="#rezervasyon">Randevu al →</a></nav>
+
+<header class="hero">
+ <div>
+  <div class="tag">Ağız ve diş sağlığı · Isparta</div>
+  <h1><span class="line"><span>Korkmadan</span></span><span class="line"><span><i>gülümseyin.</i></span></span><span class="line"><span>Rahat olun.</span></span></h1>
+  <p>Ağrısız tedavi, şeffaf fiyat ve acele etmeyen bir ekip. İlk muayenede ne yapılacağını ve maliyetini önceden, açıkça konuşuruz.</p>
+  <div class="hb"><a class="pill dark" href="#menu">Tedavileri gör →</a><a class="pill ghost" href="#rezervasyon">Randevu</a></div>
+  <div class="chips"><div><b>Dijital</b><span>röntgen</span></div><div><b>Steril</b><span>tek kullanımlık set</span></div><div><b>Randevulu</b><span>bekleme yok</span></div></div>
+ </div>
+ <div class="art">
+  <div class="arch"><video autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/photos/4269265/pexels-photo-4269265.jpeg?auto=compress&cs=tinysrgb&w=1200"><source src="https://videos.pexels.com/video-files/6763242/6763242-hd_1920_1080_25fps.mp4" type="video/mp4"></video></div>
+  <div class="badge"><svg viewBox="0 0 116 116"><defs><path id="c" d="M58,58 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#c">İMPLANT · ORTODONTİ · ESTETİK · </textPath></text></svg><b>✦</b></div>
+  <div class="fc open"><i></i><div><b>Acil hasta kabulü</b><span>Aynı gün muayene</span></div></div>
+  <div class="fc dish"><img src="https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg?auto=compress&cs=tinysrgb&w=300" alt=""><div><span>En çok sorulan</span><b>İmplant</b><em>Ücretsiz plan</em></div></div>
+ </div>
+</header>
+
+<div class="mq"><div><span>İmplant</span><span>Diş beyazlatma</span><span>Şeffaf plak</span><span>Kanal tedavisi</span><span>Zirkonyum</span><span>Çocuk diş</span><span>İmplant</span><span>Diş beyazlatma</span><span>Şeffaf plak</span><span>Kanal tedavisi</span><span>Zirkonyum</span><span>Çocuk diş</span></div></div>
+
+<section class="sec" id="menu">
+ <div class="sh"><h2 class="fu">Her gülüşe <i>ayrı</i><br>bir plan.</h2><p class="fu">Önce muayene ve röntgen, sonra yazılı tedavi planı. Sürpriz ücret yok. Bilgiler örnektir.</p></div>
+ <div class="menu">
+  <div class="dishc fu"><div class="im"><img src="https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg?auto=compress&cs=tinysrgb&w=900" alt="İmplant"></div><div class="t"><h3>İmplant</h3><span class="pr">Plan ücretsiz</span></div><p>Eksik dişe kalıcı çözüm; dijital planlama ile hızlı iyileşme.</p></div><div class="dishc fu"><div class="im"><img src="https://images.pexels.com/photos/33394245/pexels-photo-33394245.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Beyazlatma"></div><div class="t"><h3>Beyazlatma</h3><span class="pr">1 seans</span></div><p>Klinikte tek seansta, hassasiyeti azaltan jel ile.</p></div><div class="dishc fu"><div class="im"><img src="https://images.pexels.com/photos/6502341/pexels-photo-6502341.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Şeffaf plak"></div><div class="t"><h3>Şeffaf plak</h3><span class="pr">12–18 ay</span></div><p>Tel olmadan, görünmez plaklarla diş düzeltme.</p></div>
+ </div>
+</section>
+
+<section class="story" id="hikaye">
+ <div class="ph fu"><img id="sp" src="https://images.pexels.com/photos/4269265/pexels-photo-4269265.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" style="position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover"></div>
+ <div class="fu">
+  <div class="tag">Kliniğimiz</div>
+  <blockquote style="margin-top:22px">"Diş hekimine gitmek <i>korkutucu</i> olmak zorunda değil."</blockquote>
+  <div class="who">— Başhekimimiz</div>
+  <div class="feat"><div><b>Ağrısız</b><span>Lokal anestezi ve sakin tempo.</span></div><div><b>Şeffaf fiyat</b><span>Tedavi planı yazılı verilir.</span></div><div><b>Takip</b><span>Tedavi sonrası kontrol bizde.</span></div></div>
+ </div>
+</section>
+
+<section class="bento" id="rezervasyon">
+ <div class="b res fu"><h4>İlk adım<br><i>bir muayene.</i></h4><p>Tedaviyi ve saati seçin, sizi arayıp onaylayalım. Acil durumda aynı gün bakıyoruz.</p>
+  <form class="f" onsubmit="event.preventDefault();this.querySelector('button').textContent='Talebiniz alındı ✓'">
+   <div class="r"><div><label>Tarih</label><input type="date"></div><div><label>Saat</label><select><option>10:00</option><option>11:30</option><option>14:00</option><option>15:30</option><option>17:00</option></select></div></div>
+   <div class="r"><div><label>Hizmet</label><select><option>Muayene</option><option>İmplant</option><option>Beyazlatma</option><option>Şeffaf plak</option><option>Acil</option></select></div><div><label>Telefon</label><input type="tel" placeholder="05xx xxx xx xx"></div></div>
+   <button>Randevu iste →</button>
+  </form></div>
+ <div class="b fu"><h4>Çalışma saatleri</h4><div class="hours"><div><span>Pazartesi – Cuma</span><span>09:00 – 19:00</span></div><div><span>Cumartesi</span><span>09:00 – 15:00</span></div><div><span>Pazar</span><span>Kapalı</span></div></div></div>
+ <div class="b img fu"><img src="https://images.pexels.com/photos/19814026/pexels-photo-19814026.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""><div class="ov">Steril,<br>her hasta.</div></div>
+ <div class="b map fu" style="grid-column:span 2"><svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice"><rect width="600" height="260" fill="#dde7e4"/><path d="M0 180 C120 160 180 200 300 170 S480 120 600 150" stroke="#fff" stroke-width="16" fill="none"/><path d="M220 0 L260 260" stroke="#fff" stroke-width="12"/><path d="M420 0 L380 260" stroke="#fff" stroke-width="10"/><path d="M0 70 L600 95" stroke="#fff" stroke-width="8"/><rect x="40" y="105" width="140" height="50" rx="8" fill="#c9d9d5"/><rect x="300" y="190" width="70" height="60" rx="8" fill="#c9d9d5"/><circle cx="470" cy="40" r="26" fill="#bcd8d1"/><g transform="translate(318,120)"><circle r="26" fill="rgba(31,138,128,.2)"/><path d="M0 -22 C12 -22 18 -12 18 -4 C18 8 0 22 0 22 C0 22 -18 8 -18 -4 C-18 -12 -12 -22 0 -22Z" fill="#1f8a80"/><circle cy="-5" r="6" fill="#fff"/></g></svg><div class="cap"><b>Isparta Merkez</b><span>Yol tarifi için dokunun</span></div></div>
+</section>
+
+<footer><div class="big">nokta<i>.</i></div><div class="row"><span>© Nokta Diş Kliniği · Isparta</span><span>Örnek tasarım — webora.net.tr · Görseller ve videolar: Pexels</span></div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.fu').forEach((e,n)=>{e.style.transitionDelay=(n%3)*.1+'s';io.observe(e)});
+addEventListener('scroll',()=>{const sp=document.getElementById('sp'),r=sp.parentElement.getBoundingClientRect();sp.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-.12}px)`},{passive:true});
+</script>
+</body>
+</html>
