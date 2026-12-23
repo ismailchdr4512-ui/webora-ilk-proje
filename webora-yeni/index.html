@@ -114,8 +114,8 @@ h2 .serif{color:var(--acc2)}
 .reveal{height:230vh;position:relative}
 .reveal .sticky{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
 .reveal .frame{position:absolute;inset:0;clip-path:inset(24% 32% 24% 32% round 30px);will-change:clip-path;background:#0b1430}
-.reveal .frame .im{position:absolute;inset:-8%;background:url(img/kovanera.jpg) center top/cover;will-change:transform;filter:saturate(1.1)}
-.reveal .frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,12,.35),rgba(7,8,12,.7))}
+.reveal .frame .im{position:absolute;inset:-8%;background:url(img/kovanera.jpg) center top/cover;will-change:transform;filter:blur(8px) saturate(1.2) brightness(.55)}
+.reveal .frame:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(7,8,12,.55),rgba(7,8,12,.85))}
 .reveal .cap{position:relative;z-index:2;text-align:center;font-size:clamp(46px,8vw,140px);font-weight:700;letter-spacing:-.045em;line-height:.9}
 .reveal .cap .serif{color:var(--acc2)}
 .reveal .cap small{display:block;font-size:18px;letter-spacing:0;font-weight:500;color:#c3c8d6;margin-top:28px;line-height:1.5}
