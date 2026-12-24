@@ -217,6 +217,21 @@ body.ready .badge-rot{opacity:1}
 .mega span{display:inline-block;transform:translateY(60%);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
 .mega.in span{transform:none}
 @media(max-width:900px){.badge-rot{display:none}.r{grid-template-columns:50px 1fr 50px}.r p{display:none}#peek{display:none}}
+.demos{padding:16vh 4vw}
+.demos .dh{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:7vh;flex-wrap:wrap}
+.demos h2{margin-top:18px}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dm{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .6s cubic-bezier(.16,1,.3,1),border-color .4s}
+.dm:hover{transform:translateY(-8px);border-color:var(--acc)}
+.dm .di{aspect-ratio:16/10;overflow:hidden}
+.dm img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.dm:hover img{transform:scale(1.07)}
+.dm .dt{display:flex;justify-content:space-between;align-items:center;padding:20px 22px}
+.dm h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.dm span{font-size:13px;color:var(--mute)}
+.dm b{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:400;transition:background .3s}
+.dm:hover b{background:var(--acc);border-color:var(--acc)}
+@media(max-width:900px){.dg{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="lock">
@@ -224,7 +239,7 @@ body.ready .badge-rot{opacity:1}
 <div id="loader"><div class="lt">WEBORA — DİJİTAL TASARIM</div><div class="num"><span id="ln">0</span>%</div><div class="bar"><i id="lb"></i></div></div>
 
 <nav id="nav"><a class="logo" href="#">web<i>ora</i></a>
- <div class="links"><a href="#isler">İşlerimiz</a><a href="#hizmetler">Hizmetler</a><a href="#surec">Süreç</a><a href="#paketler">Paketler</a><a href="https://webora.net.tr/rehber/">Rehber</a></div>
+ <div class="links"><a href="#isler">İşlerimiz</a><a href="#demolar">Demolar</a><a href="#hizmetler">Hizmetler</a><a href="#surec">Süreç</a><a href="#paketler">Paketler</a><a href="https://webora.net.tr/rehber/">Rehber</a></div>
  <a class="pill" href="https://webora.net.tr/teklif-al/">Ücretsiz taslak iste</a></nav>
 
 <header class="hero">
@@ -255,6 +270,17 @@ body.ready .badge-rot{opacity:1}
  </div>
 </section>
 
+<section class="demos" id="demolar">
+ <div class="dh"><div><div class="eyebrow">Sektör demoları</div><h2>Sizin sektörünüz için <span class="serif">hazır örnekler.</span></h2></div><p class="lead">Tıklayın, canlı inceleyin. Hepsi sizin işletmenize göre uyarlanır.</p></div>
+ <div class="dg">
+  <a class="dm" href="https://ismailchdr4512-ui.github.io/webora-ilk-proje/ornek/kuafor/" target="_blank" rel="noopener"><div class="di"><img src="img/demo-kuafor.jpg" alt="Kuaför demo sitesi" loading="lazy"></div><div class="dt"><div><h3>Lâl Saç Stüdyosu</h3><span>Kuaför · Güzellik salonu</span></div><b>↗</b></div></a>
+  <a class="dm" href="https://ismailchdr4512-ui.github.io/webora-ilk-proje/ornek/emlak/" target="_blank" rel="noopener"><div class="di"><img src="img/demo-emlak.jpg" alt="Emlak demo sitesi" loading="lazy"></div><div class="dt"><div><h3>Avlu Gayrimenkul</h3><span>Emlak · İnşaat</span></div><b>↗</b></div></a>
+  <a class="dm" href="https://ismailchdr4512-ui.github.io/webora-ilk-proje/ornek/dis/" target="_blank" rel="noopener"><div class="di"><img src="img/demo-dis.jpg" alt="Diş kliniği demo sitesi" loading="lazy"></div><div class="dt"><div><h3>Nokta Diş</h3><span>Diş kliniği · Sağlık</span></div><b>↗</b></div></a>
+  <a class="dm" href="https://ismailchdr4512-ui.github.io/webora-ilk-proje/ornek/parfum/" target="_blank" rel="noopener"><div class="di"><img src="img/demo-parfum.jpg" alt="Parfüm demo sitesi" loading="lazy"></div><div class="dt"><div><h3>Esans Parfüm Evi</h3><span>Parfüm · Kozmetik</span></div><b>↗</b></div></a>
+  <a class="dm" href="https://ismailchdr4512-ui.github.io/webora-ilk-proje/ornek/ayakkabi/" target="_blank" rel="noopener"><div class="di"><img src="https://images.pexels.com/photos/11962269/pexels-photo-11962269.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Ayakkabı mağazası demo sitesi" loading="lazy"></div><div class="dt"><div><h3>Adım Ayakkabı</h3><span>Ayakkabı · Mağaza</span></div><b>↗</b></div></a>
+  <a class="dm" href="https://ismailchdr4512-ui.github.io/webora-ilk-proje/ornek/dondurma/" target="_blank" rel="noopener"><div class="di"><img src="https://images.pexels.com/photos/7761650/pexels-photo-7761650.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Dondurmacı demo sitesi" loading="lazy"></div><div class="dt"><div><h3>Kaymak & Külah</h3><span>Dondurma · Kafe</span></div><b>↗</b></div></a>
+ </div>
+</section>
 <section class="sec" id="hizmetler">
  <div class="eyebrow">Hizmetler</div>
  <h2 class="sw" style="margin-top:20px">Dükkânınız kadar <span class="serif">özenli.</span></h2>
