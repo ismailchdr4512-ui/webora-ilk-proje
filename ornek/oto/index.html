@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VİTES — Oto Galeri · Isparta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--card:#111318;--txt:#f2f4f7;--mute:#8a909a;--acc:#4fd1ff;--line:rgba(255,255,255,.09)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.ar{font-family:Archivo,sans-serif}
+nav{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;background:linear-gradient(180deg,rgba(7,8,10,.85),transparent)}
+.logo{font-family:Archivo;font-weight:900;font-size:24px;letter-spacing:.08em;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border:2px solid var(--acc);border-radius:7px;transform:skewX(-14deg);display:inline-block;box-shadow:0 0 18px rgba(79,209,255,.6)}
+nav .l{display:flex;gap:34px;font-size:14px;color:var(--mute)}
+nav .l a:hover{color:var(--txt)}
+.pb{padding:11px 20px;border:1px solid rgba(255,255,255,.25);border-radius:99px;font-size:13px;font-weight:600;transition:background .3s,color .3s}
+.pb:hover{background:var(--txt);color:var(--bg)}
+
+/* hero slider */
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden;background:radial-gradient(70% 60% at 68% 60%,#14202b 0%,var(--bg) 70%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(60% 60% at 60% 60%,#000,transparent);opacity:.5}
+.sl{position:absolute;inset:0;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;padding:0 4vw;pointer-events:none}
+.sl.on{pointer-events:auto}.sl .tx,.sl .rings{opacity:0;transition:opacity .6s}.sl.on .tx,.sl.on .rings{opacity:1}
+.tx{position:relative;z-index:3}
+.tx .k{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}
+.tx h1{font-family:Archivo;font-weight:900;font-size:clamp(54px,6.6vw,118px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase;margin:20px 0 22px}
+.tx h1 span{display:block;overflow:hidden}
+.tx h1 span b{display:block;font-weight:900;transform:translateY(105%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.sl.on .tx h1 span b{transform:none}
+.tx h1 span:nth-child(2) b{transition-delay:.08s}.tx h1 span:nth-child(3) b{transition-delay:.16s}
+.tx p{color:var(--mute);font-size:17px;line-height:1.6;max-width:420px;margin-bottom:30px;opacity:0;transform:translateY(16px);transition:opacity .8s .25s,transform .8s .25s}
+.sl.on .tx p,.sl.on .tx .bt{opacity:1;transform:none}
+.bt{display:inline-flex;align-items:center;gap:12px;background:var(--txt);color:var(--bg);padding:15px 26px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;transform:translateY(16px);transition:opacity .8s .35s,transform .8s .35s,box-shadow .3s}
+.bt:hover{box-shadow:0 0 0 6px rgba(79,209,255,.25)}
+.vis{position:relative;height:78vh;display:grid;place-items:center}
+.shoe{position:relative;z-index:2;width:min(46vw,640px);aspect-ratio:4/3;border-radius:28px;overflow:hidden;box-shadow:0 50px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);opacity:0;transform:translateX(120px) rotate(-6deg) scale(.9);transition:opacity 1s,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.sl.on .shoe{opacity:1;transform:rotate(-3deg);animation:hov 5s ease-in-out 1.4s infinite}
+@keyframes hov{50%{translate:0 -14px}}
+.shoe img{width:100%;height:100%;object-fit:cover}
+.rings{position:absolute;z-index:1;left:50%;bottom:4%;width:min(42vw,560px);height:120px;transform:translateX(-50%)}
+.rings i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);box-shadow:0 0 30px rgba(79,209,255,.55),inset 0 0 30px rgba(79,209,255,.3);opacity:0;animation:rg 3s ease-out infinite}
+.rings i:nth-child(2){animation-delay:1s}.rings i:nth-child(3){animation-delay:2s}
+@keyframes rg{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+.spec{position:absolute;z-index:3;right:4vw;top:auto;bottom:15vh;grid-auto-flow:column;display:grid;gap:10px}
+.spec div{background:rgba(17,19,24,.75);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:12px;color:var(--mute)}
+.spec b{display:block;color:var(--txt);font-size:15px;margin-top:2px}
+.hc{position:absolute;z-index:5;left:4vw;right:4vw;bottom:5vh;display:flex;justify-content:space-between;align-items:center}
+.num{font-family:Archivo;font-weight:800;font-size:14px;letter-spacing:.2em;display:flex;align-items:center;gap:14px}
+.num .bar{width:120px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.num .bar i{position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+.num .bar i.run{animation:pg 6s linear forwards}
+@keyframes pg{to{transform:scaleX(1)}}
+.arw{display:flex;gap:10px}
+.arw button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--txt);font-size:18px;cursor:pointer;transition:background .3s,border-color .3s}
+.arw button:hover{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+
+/* marquee */
+.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0}
+.mq div{display:inline-flex;gap:50px;animation:mq 26s linear infinite;font-family:Archivo;font-weight:900;font-size:46px;text-transform:uppercase}
+.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.4)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* categories */
+.sec{padding:15vh 4vw}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:6vh}
+h2{font-family:Archivo;font-weight:900;font-size:clamp(44px,5.4vw,96px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+h2 em{font-style:normal;color:var(--acc)}
+.sh p{max-width:360px;color:var(--mute);line-height:1.6}
+.cats{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:300px 300px;gap:16px}
+.ct{position:relative;border-radius:24px;overflow:hidden;background:var(--card)}
+.ct:first-child{grid-row:span 2}
+.ct img,.ct video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1),filter .6s}
+.ct:hover img,.ct:hover video{transform:scale(1.07);filter:brightness(.7)}
+.ct:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 55%)}
+.ct .in{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:end}
+.ct h3{font-family:Archivo;font-weight:800;font-size:30px;text-transform:uppercase}
+.ct small{color:rgba(255,255,255,.7);font-size:13px}
+.ct .go{width:44px;height:44px;border-radius:50%;background:var(--txt);color:var(--bg);display:grid;place-items:center;transform:rotate(-45deg);transition:transform .4s,background .3s}
+.ct:hover .go{transform:rotate(0);background:var(--acc)}
+
+/* products */
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pd{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px;transition:border-color .4s,transform .5s cubic-bezier(.16,1,.3,1)}
+.pd:hover{border-color:rgba(79,209,255,.5);transform:translateY(-6px)}
+.pd .im{height:260px;border-radius:15px;overflow:hidden;position:relative}
+.pd img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.pd:hover img{transform:scale(1.06)}
+.pd .tag{position:absolute;top:12px;left:12px;background:var(--acc);color:var(--bg);font-size:11px;font-weight:700;padding:6px 10px;border-radius:99px}
+.pd .b{padding:16px 8px 8px}
+.pd h4{font-size:16px;font-weight:600}
+.pd .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.pd .pr{font-family:Archivo;font-weight:800;font-size:22px}
+.sz{display:flex;gap:5px;margin-top:12px}
+.sz button{flex:1;padding:8px 0;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:12px;cursor:pointer;transition:all .25s}
+.sz button.on,.sz button:hover{border-color:var(--acc);color:var(--txt)}
+.wa{font-size:12px;font-weight:600;padding:9px 13px;border-radius:99px;background:#25d366;color:#052;}
+
+/* store video */
+.store{position:relative;height:90vh;overflow:hidden;margin:0 4vw;border-radius:32px}
+.store video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.store:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,10,.85),rgba(7,8,10,.15))}
+.store .in{position:absolute;z-index:2;left:5vw;top:50%;transform:translateY(-50%);max-width:520px}
+.store p{color:rgba(255,255,255,.75);line-height:1.7;margin:18px 0 28px}
+.store .info{display:flex;gap:30px;margin-top:34px;flex-wrap:wrap}
+.store .info b{display:block;font-family:Archivo;font-size:22px}
+.store .info span{font-size:13px;color:var(--mute)}
+footer{padding:14vh 4vw 4vh}
+footer .big{font-family:Archivo;font-weight:900;font-size:24vw;line-height:.8;letter-spacing:-.04em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18)}
+footer .r{display:flex;justify-content:space-between;margin-top:4vh;color:var(--mute);font-size:13px;flex-wrap:wrap;gap:12px}
+.fu{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.16,1,.3,1)}
+.fu.in{opacity:1;transform:none}
+@media(max-width:900px){nav .l{display:none}.sl{grid-template-columns:1fr;align-content:center;gap:20px}.vis{height:40vh}.shoe{width:80vw}.spec{display:none}.cats{grid-template-columns:1fr;grid-template-rows:none}.ct{height:260px}.ct:first-child{grid-row:auto}.pg{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#"><i></i>VİTES</a><div class="l"><a href="#koleksiyon">Kategoriler</a><a href="#urunler">Stoktakiler</a><a href="#magaza">Galeri</a></div><a class="pb" href="#urunler">Araçları gör</a></nav>
+
+<header class="hero" id="hero">
+ <div class="sl"><div class="tx"><div class="k">Ekspertizli · Garantili</div><h1><span><b>Yolun</b></span><span><b>sahibi</b></span><span><b>sen ol.</b></span></h1><p>Ekspertiz raporlu, tramer kayıtlı, bakımı yapılmış ikinci el araçlar. Takas ve kredi imkânıyla.</p><a class="bt" href="#urunler">Stoğu incele →</a></div><div class="vis"><div class="rings"><i></i><i></i><i></i></div><div class="shoe"><img src="img/webora-oto-suv.jpg" alt=""></div></div></div>
+ <div class="sl"><div class="tx"><div class="k">Spor serisi</div><h1><span><b>Gece</b></span><span><b>sürüşüne</b></span><span><b>hazır.</b></span></h1><p>Performans araçlarında 12 ay mekanik garanti ve ücretsiz ilk bakım.</p><a class="bt" href="#urunler">Spor araçlar →</a></div><div class="vis"><div class="rings"><i></i><i></i><i></i></div><div class="shoe"><img src="img/webora-oto-gece.jpg" alt=""></div></div></div>
+ <div class="sl"><div class="tx"><div class="k">Konfor paketi</div><h1><span><b>İçeride</b></span><span><b>lüks</b></span><span><b>hisset.</b></span></h1><p>Deri koltuk, dijital gösterge, sunroof; donanımlı araçlar tek çatı altında.</p><a class="bt" href="#urunler">Donanımlı araçlar →</a></div><div class="vis"><div class="rings"><i></i><i></i><i></i></div><div class="shoe"><img src="img/webora-oto-ic.jpg" alt=""></div></div></div>
+ <div class="spec" id="spec"><div>Ekspertiz<b>Tam rapor</b></div><div>Garanti<b>12 ay</b></div><div>Kredi<b>%0 peşinat*</b></div></div>
+ <div class="hc"><div class="num"><span id="ix">01</span><span class="bar"><i id="pb"></i></span><span>03</span></div><div class="arw"><button id="pv" aria-label="Önceki">←</button><button id="nx" aria-label="Sonraki">→</button></div></div>
+</header>
+
+<div class="mq"><div><span>SUV</span><span>Sedan</span><span>Hatchback</span><span>Spor</span><span>Ticari</span><span>SUV</span><span>Sedan</span><span>Hatchback</span><span>Spor</span><span>Ticari</span></div></div>
+
+<section class="sec" id="koleksiyon">
+ <div class="sh"><h2 class="fu">Sana uygun <em>aracı</em><br>seç.</h2><p class="fu">SUV, sedan, spor ve ticari. Tüm araçlar ekspertiz raporuyla, test sürüşüne hazır.</p></div>
+ <div class="cats">
+  <a class="ct fu" href="#urunler"><img src="img/webora-oto-suv.jpg" alt=""><div class="in"><div><h3>SUV</h3><small>18 araç</small></div><span class="go">→</span></div></a>
+  <a class="ct fu" href="#urunler"><img src="img/webora-oto-sira.jpg" alt=""><div class="in"><div><h3>Sedan</h3><small>24 araç</small></div><span class="go">→</span></div></a>
+  <a class="ct fu" href="#urunler"><img src="img/webora-oto-gece.jpg" alt=""><div class="in"><div><h3>Spor</h3><small>9 araç</small></div><span class="go">→</span></div></a>
+  <a class="ct fu" href="#urunler" style="grid-column:span 2"><img src="img/webora-oto-ic.jpg" alt=""><div class="in"><div><h3>Donanımlı araçlar</h3><small>Deri, sunroof, dijital kokpit</small></div><span class="go">→</span></div></a>
+ </div>
+</section>
+
+<section class="sec" id="urunler" style="padding-top:0">
+ <div class="sh"><h2 class="fu">Stoktaki <em>araçlar</em></h2><p class="fu">Beğendiğin aracı WhatsApp'tan sor, test sürüşü ayarlayalım. İlanlar ve fiyatlar örnektir.</p></div>
+ <div class="pg" id="pg"></div>
+</section>
+
+<section class="store fu" id="magaza">
+ <img src="img/webora-oto-sira.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+ <div class="in"><h2>Gel,<br><em>sür.</em></h2><p>Isparta'daki galerimizde tüm araçları yerinde görebilir, test sürüşü yapabilirsiniz. Aracınızı takasa da alıyoruz.</p><a class="bt" style="opacity:1;transform:none" href="https://wa.me/905000000000" target="_blank" rel="noopener">WhatsApp'tan yaz →</a>
+  <div class="info"><div><b>09:00 – 20:00</b><span>Her gün</span></div><div><b>Ücretsiz</b><span>Ekspertiz raporu</span></div><div><b>Aynı gün</b><span>Kredi onayı</span></div></div></div>
+</section>
+
+<footer><div class="big">VİTES</div><div class="r"><span>© Vites Oto Galeri · Isparta</span><span>Örnek tasarım — webora.net.tr · Görseller yapay zekâ ile üretildi</span></div></footer>
+
+<script>
+const sl=[...document.querySelectorAll('.sl')],ix=document.getElementById('ix'),pb=document.getElementById('pb');let cur=-1,tm;
+const specs=[['Tam rapor','12 ay','Takas var'],['Boyasız','12 ay','Kredi uygun'],['Hatasız','6 ay','Takas var']];
+function go(n){n=(n+sl.length)%sl.length;if(cur>=0)sl[cur].classList.remove('on');cur=n;sl[cur].classList.add('on');ix.textContent='0'+(cur+1);
+ document.querySelectorAll('#spec b').forEach((b,i)=>b.textContent=specs[cur][i]);
+ pb.classList.remove('run');void pb.offsetWidth;pb.classList.add('run');clearInterval(tm);tm=setInterval(()=>go(cur+1),6000)}
+document.getElementById('nx').onclick=()=>go(cur+1);document.getElementById('pv').onclick=()=>go(cur-1);go(0);
+const hero=document.getElementById('hero');hero.addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;sl[cur].querySelector('.shoe').style.translate=`${x*-24}px ${y*-18}px`});
+const P=i=>`img/webora-oto-${i}.jpg`;
+const pr=[['suv','Siyah SUV · 2022','2.450.000 ₺','Yeni geldi','48.000 km · Dizel · Otomatik'],['gece','Spor coupe · 2021','3.150.000 ₺','','32.000 km · Benzin · Otomatik'],['sira','Sedan · 2020','1.290.000 ₺','Kredi uygun','86.000 km · Dizel · Otomatik'],['ic','Premium sedan · 2023','2.890.000 ₺','Boyasız','21.000 km · Hibrit · Otomatik']];
+document.getElementById('pg').innerHTML=pr.map(p=>`<div class="pd fu"><div class="im"><img src="${P(p[0])}" alt="${p[1]}">${p[3]?`<span class="tag">${p[3]}</span>`:''}</div><div class="b"><h4>${p[1]}</h4><div style="font-size:13px;color:var(--mute);margin-top:8px">${p[4]}</div><div class="row"><span class="pr">${p[2]}</span><a class="wa" target="_blank" rel="noopener" href="https://wa.me/905000000000?text=${encodeURIComponent('Merhaba, '+p[1]+' ilanını sormak istiyorum.')}">Sor →</a></div></div></div>`).join('');
+document.querySelectorAll('.sz').forEach(z=>z.querySelectorAll('button').forEach(b=>b.onclick=()=>{z.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.fu').forEach((e,n)=>{e.style.transitionDelay=(n%4)*.08+'s';io.observe(e)});
+</script>
+</body>
+</html>
