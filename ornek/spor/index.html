@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEMİR Fitness — Isparta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--or:#ff5a1f;--ink:#111;--g:#f3f3f1;--mut:#6b6b6b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.disp{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 4vw;background:#fff;border-bottom:1px solid #eee}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.06em}
+.logo i{width:24px;height:24px;background:var(--or);border-radius:5px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;font-weight:800}
+nav ul{display:flex;gap:28px;list-style:none;font-size:13px;color:#444}
+nav ul a:hover{color:var(--or)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid transparent;transition:.25s;cursor:pointer}
+.btn.o{background:var(--or);color:#fff}
+.btn.o:hover{background:#e14a12}
+.btn.l{background:rgba(255,255,255,.85);border-color:#ddd;color:#111}
+.btn.d{background:#111;color:#fff}
+.btn.l:hover{background:#fff}
+/* TOUR */
+#tour{height:520vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#ddd}
+.shot{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot.on{opacity:1}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%);pointer-events:none}
+.hero-t{position:absolute;left:4vw;top:50%;transform:translateY(-38%);max-width:640px;transition:opacity .5s,transform .5s}
+.hero-t h1{font-size:clamp(46px,6.4vw,100px);color:#111}
+.hero-t h1 span{display:block;-webkit-text-stroke:2px #111;color:transparent}
+.hero-t p{margin:18px 0 22px;font-size:15px;color:#333;max-width:380px;line-height:1.55}
+.hero-t .b{display:flex;gap:10px;flex-wrap:wrap}
+.hide{opacity:0!important;transform:translateY(-30%)!important;pointer-events:none}
+.card{position:absolute;right:4vw;top:50%;width:250px;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-radius:16px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.15);opacity:0;transform:translate(30px,-50%);transition:.55s}
+.card.on{opacity:1;transform:translate(0,-50%)}
+.card small{font-size:10px;letter-spacing:.14em;color:var(--or);font-weight:700}
+.card h3{font-family:Anton,sans-serif;font-size:30px;text-transform:uppercase;line-height:1;margin:8px 0 10px}
+.card p{font-size:12.5px;color:#555;line-height:1.5}
+.card .sp{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #eee}
+.card .sp b{display:block;font-size:17px}
+.card .sp span{font-size:10px;color:#888}
+.card .who{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11px;color:#555}
+.card .who i{width:22px;height:22px;border-radius:50%;background:var(--or);display:inline-block}
+.chips{position:absolute;left:4vw;bottom:24px;display:flex;gap:8px}
+.chip{background:rgba(255,255,255,.92);border-radius:999px;padding:7px 13px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px}
+.chip i{width:7px;height:7px;border-radius:50%;background:#bbb}
+.chip.on i{background:var(--or)}
+.fs{position:absolute;right:4vw;bottom:24px;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.dots{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);transition:.3s}
+.dots i.on{background:#fff;width:20px;border-radius:4px}
+/* HARDWARE */
+.hw{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:110px 8vw}
+.eb{font-size:11px;letter-spacing:.2em;color:#888;font-weight:600}
+.hw h2{font-size:clamp(40px,5.2vw,78px);margin:16px 0}
+.hw h2 em{font-style:normal;color:var(--or)}
+.hw p{color:#555;line-height:1.6;max-width:440px;font-size:15px}
+.hw .b{display:flex;gap:10px;margin:24px 0 36px}
+.mini h4{font-family:Anton,sans-serif;font-size:20px;text-transform:uppercase}
+.mini p{font-size:12.5px;margin:6px 0 14px}
+.st{display:flex;gap:34px}
+.st b{display:block;font-size:22px}
+.st span{font-size:11px;color:#888}
+.prod{background:var(--g);border-radius:22px;aspect-ratio:1/1;position:relative;overflow:hidden;display:grid;place-items:center}
+.prod img{width:100%;height:100%;object-fit:cover;transition:transform .2s linear}
+.prod .tag{position:absolute;left:18px;top:16px;font-size:11px;font-weight:600;background:#fff;border-radius:999px;padding:6px 12px}
+.prod .sh{position:absolute;bottom:12%;left:50%;width:46%;height:14px;transform:translateX(-50%);background:radial-gradient(rgba(0,0,0,.18),transparent 70%)}
+/* STATEMENT */
+.stm{padding:90px 8vw 40px;border-top:1px solid #eee}
+.stm h2{font-size:clamp(46px,7.5vw,120px)}
+.stm h2 span{color:#c9c9c9}
+.mq{overflow:hidden;white-space:nowrap;padding:30px 0;border-bottom:1px solid #eee}
+.mq div{display:inline-block;animation:mq 26s linear infinite;font-family:Anton,sans-serif;font-size:30px;text-transform:uppercase;color:#111}
+.mq div b{color:var(--or);margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* EQUIP GRID */
+.eq{padding:90px 8vw;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.eq .it{background:var(--g);border-radius:18px;overflow:hidden}
+.eq .it img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .6s}
+.eq .it:hover img{transform:scale(1.06)}
+.eq .it div{padding:16px 18px}
+.eq h4{font-family:Anton,sans-serif;font-size:22px;text-transform:uppercase}
+.eq p{font-size:12.5px;color:#666;margin-top:4px}
+/* PLANS */
+.pl{padding:40px 8vw 100px}
+.pl h2{font-size:clamp(40px,5vw,72px);margin-bottom:34px}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.p{border:1px solid #e6e6e6;border-radius:20px;padding:28px}
+.p.hot{background:#111;color:#fff;border-color:#111}
+.p small{font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--or)}
+.p .pr{font-family:Anton,sans-serif;font-size:52px;margin:12px 0 4px}
+.p .pr span{font-family:Inter;font-size:14px;color:#888}
+.p ul{list-style:none;margin:18px 0 24px;font-size:13.5px;line-height:2}
+.p li:before{content:"— ";color:var(--or)}
+/* CTA + FOOT */
+.cta{margin:0 4vw 4vw;border-radius:26px;overflow:hidden;position:relative;min-height:440px;display:flex;align-items:flex-end;padding:50px}
+.cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 70%)}
+.cta div{position:relative;z-index:2;color:#fff}
+.cta h2{font-size:clamp(44px,6vw,96px)}
+.cta p{margin:12px 0 22px;color:#ddd}
+footer{padding:30px 4vw;display:flex;justify-content:space-between;font-size:12px;color:#777;border-top:1px solid #eee;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){nav ul{display:none}.hw,.eq,.pg{grid-template-columns:1fr}.card{width:200px;right:12px;padding:14px}.card h3{font-size:22px}.chips{display:none}.hero-t{top:44%}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#"><i>D</i>DEMİR</a>
+  <ul><li><a href="#tour">Salon</a></li><li><a href="#ekipman">Ekipman</a></li><li><a href="#dersler">Dersler</a></li><li><a href="#uyelik">Üyelik</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+  <a class="btn o" href="https://wa.me/905000000000?text=Merhaba%2C%20%C3%BCcretsiz%20deneme%20dersi%20istiyorum">Üye Ol</a>
+</nav>
+
+<section id="tour">
+  <div class="stage">
+    <div class="shot on" data-i="0"><img src="img/webora-spor-h1.jpg" alt="Salon koridoru"></div>
+    <div class="shot" data-i="1"><img src="img/webora-spor-h2.jpg" alt="Kablo kulesi"></div>
+    <div class="shot" data-i="2"><img src="img/webora-spor-h3.jpg" alt="Kablo kulesinde antrenman"></div>
+    <div class="shot" data-i="3"><img src="img/webora-spor-h4.jpg" alt="Flywheel platformu"></div>
+    <div class="veil"></div>
+    <div class="hero-t" id="ht">
+      <h1 class="disp">Güç,<span>Mühendislikle.</span></h1>
+      <p>Isparta'nın en yeni ekipmanlı salonu. Akıllı makineler, kişisel antrenör ve sana göre program.</p>
+      <div class="b"><a class="btn o" href="#uyelik">Ücretsiz Deneme →</a><a class="btn l" href="#ekipman">Salonu Gez</a></div>
+    </div>
+    <div class="card" data-c="1"><small>EKİPMAN 01</small><h3>Akıllı<br>Kablo Kulesi</h3><p>Ekranlı, ağırlığı kendisi ayarlayan çift kablo istasyonu. 200+ hareket.</p><div class="sp"><div><b>90 kg</b><span>Direnç</span></div><div><b>200+</b><span>Hareket</span></div><div><b>1:1</b><span>Koç</span></div></div></div>
+    <div class="card" data-c="2"><small>CANLI ANTRENMAN</small><h3>Kablo<br>Kulesi</h3><p>Antrenörün ekranda formunu izler, set ve tekrarları kaydeder.</p><div class="who"><i></i>Koç Elif · Kuvvet</div></div>
+    <div class="card" data-c="3"><small>EKİPMAN 02</small><h3>Flywheel<br>Platformu</h3><p>Ataletle çalışan platform: squat ve deadliftte daha güvenli, daha güçlü.</p><div class="sp"><div><b>0 sn</b><span>Ağırlık takma</span></div><div><b>%30</b><span>Daha fazla güç</span></div></div><div class="who"><i></i>Koç Merve · Atletik</div></div>
+    <div class="chips"><span class="chip on" data-k="0"><i></i>Giriş</span><span class="chip" data-k="1"><i></i>Kablo kulesi</span><span class="chip" data-k="3"><i></i>Flywheel</span></div>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    <a class="fs" href="#ekipman" aria-label="Devam"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></a>
+  </div>
+</section>
+
+<section class="hw" id="ekipman">
+  <div>
+    <div class="eb">— DEMİR EKİPMAN</div>
+    <h2 class="disp">Kaldırmadan önce <em>hissettiğin</em> ekipman.</h2>
+    <p>Salonumuzdaki her makine, sakatlanma riskini azaltmak ve gelişimini ölçmek için seçildi. Antrenörün yanında, verilerin telefonunda.</p>
+    <div class="b"><a class="btn d" href="#uyelik">Üyelikleri Gör</a><a class="btn l" href="#iletisim">Bizi Ziyaret Et</a></div>
+    <div class="mini"><h4>Flywheel Platformu</h4><p>Ağırlık plakası yok, ayarı saniyeler sürüyor.</p></div>
+    <div class="st"><div><b>1.200 m²</b><span>Antrenman alanı</span></div><div><b>06–24</b><span>Her gün açık</span></div><div><b>8</b><span>Uzman koç</span></div></div>
+  </div>
+  <div class="prod"><span class="tag">Flywheel · 360°</span><img id="pimg" src="img/webora-spor-urun.jpg" alt="Flywheel ekipmanı"></div>
+</section>
+
+<section class="stm">
+  <h2 class="disp">Koşu bandı sırası yok.<br><span>Sadece güç.</span></h2>
+</section>
+<div class="mq"><div>Kuvvet <b>●</b> Fonksiyonel <b>●</b> Pilates reformer <b>●</b> Boks <b>●</b> Kişisel antrenör <b>●</b> Kuvvet <b>●</b> Fonksiyonel <b>●</b> Pilates reformer <b>●</b> Boks <b>●</b> Kişisel antrenör <b>●</b></div></div>
+
+<section class="eq" id="dersler">
+  <div class="it"><img src="img/webora-spor-h2.jpg" alt=""><div><h4>Kuvvet</h4><p>Serbest ağırlık ve akıllı kablo istasyonları.</p></div></div>
+  <div class="it"><img src="img/webora-spor-h4.jpg" alt=""><div><h4>Atletik Performans</h4><p>Flywheel, sled ve sprint hattı.</p></div></div>
+  <div class="it"><img src="img/webora-spor-h1.jpg" alt=""><div><h4>Grup Dersleri</h4><p>Haftada 30+ ders: HIIT, mobilite, boks.</p></div></div>
+</section>
+
+<section class="pl" id="uyelik">
+  <div class="eb">— ÜYELİK</div>
+  <h2 class="disp" style="margin-top:14px">Sana uygun plan.</h2>
+  <div class="pg">
+    <div class="p"><small>AYLIK</small><div class="pr">1.250 ₺<span> / ay</span></div><ul><li>Tüm ekipmanlar</li><li>Soyunma ve duş</li><li>İlk ölçüm ücretsiz</li></ul><a class="btn l" href="https://wa.me/905000000000?text=Ayl%C4%B1k%20%C3%BCyelik">Başla</a></div>
+    <div class="p hot"><small>6 AYLIK</small><div class="pr">990 ₺<span> / ay</span></div><ul><li>Tüm ekipmanlar + grup dersleri</li><li>Aylık vücut analizi</li><li>2 kişisel antrenör seansı</li></ul><a class="btn o" href="https://wa.me/905000000000?text=6%20ayl%C4%B1k%20%C3%BCyelik">En çok tercih edilen</a></div>
+    <div class="p"><small>KİŞİSEL ANTRENÖR</small><div class="pr">4.500 ₺<span> / 8 seans</span></div><ul><li>Sana özel program</li><li>Beslenme planı</li><li>WhatsApp takibi</li></ul><a class="btn l" href="https://wa.me/905000000000?text=Ki%C5%9Fisel%20antren%C3%B6r">Koçla görüş</a></div>
+  </div>
+</section>
+
+<section class="cta" id="iletisim">
+  <img src="img/webora-spor-h3.jpg" alt="">
+  <div><h2 class="disp">İlk ders bizden.</h2><p>Merkez, Isparta · Her gün 06:00 – 24:00</p><a class="btn o" href="https://wa.me/905000000000?text=Merhaba%2C%20%C3%BCcretsiz%20deneme%20dersi%20istiyorum">WhatsApp'tan Randevu Al →</a></div>
+</section>
+<footer><span>© 2026 DEMİR Fitness · Isparta</span><span>Bu bir Webora demo sitesidir · webora.net.tr</span></footer>
+
+<script>
+const tour=document.getElementById('tour'),shots=[...document.querySelectorAll('.shot')],cards=[...document.querySelectorAll('.card')],ht=document.getElementById('ht'),dots=[...document.querySelectorAll('.dots i')],chips=[...document.querySelectorAll('.chip')];
+const N=shots.length;
+function tick(){
+  const r=tour.getBoundingClientRect(),tot=tour.offsetHeight-innerHeight;
+  const p=Math.min(Math.max(-r.top/tot,0),.9999);
+  const f=p*N,i=Math.floor(f),t=f-i;
+  shots.forEach((s,k)=>{
+    let o=0,sc=1;
+    if(k===i){o=(t>.8&&i<N-1)?1-(t-.8)/.2:1;sc=1+t*.22}
+    else if(k===i+1&&t>.8){o=(t-.8)/.2;sc=1+(t-.8)*.15}
+    s.style.opacity=o;s.style.transform='scale('+sc+')';
+  });
+  ht.classList.toggle('hide',p>.12);
+  cards.forEach(c=>c.classList.toggle('on',+c.dataset.c===i&&t>.15&&t<.8));
+  dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+  chips.forEach(c=>c.classList.toggle('on',+c.dataset.k<=i&&(chips[chips.indexOf(c)+1]?+chips[chips.indexOf(c)+1].dataset.k>i:true)));
+  const pi=document.getElementById('pimg'),pr=pi.getBoundingClientRect();
+  pi.style.transform='scale('+(1+Math.max(0,Math.min(1,(innerHeight-pr.top)/innerHeight))*.12)+')';
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+chips.forEach(c=>c.onclick=()=>{const tot=tour.offsetHeight-innerHeight;scrollTo({top:tour.offsetTop+tot*(+c.dataset.k+.4)/N})});
+</script>
+</body>
+</html>
