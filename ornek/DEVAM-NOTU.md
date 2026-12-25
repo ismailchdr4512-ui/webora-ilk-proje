@@ -33,7 +33,8 @@ Kullanım hakkı biterse iş durur, hak gelince kaldığı yerden devam edilir.
   - Yapı birebir kuruldu ve commit'lendi.
   - Yapay zekâ görselleri: h1, h2 ve h3 açılış görselleri.
   - Slaytlar arasında canvas ile altın ışık çizgisi efekti var.
-  - EKSİK görseller (sayfa şu an yedek görsellerle açılıyor; dosyalar `ornek/kuafor/img/` içine bırakılınca otomatik yerine oturur):
+  - 24 Aralık 14:15: p1–p6, t1–t3 ve s1–s3 eklendi. t4 yok, yerine h3 gösteriliyor.
+  - (eski not) EKSİK görseller:
     - p1–p6: 3:4 model portreleri (imza kesim, saç rengi, cilt ritüeli, gelin, özel gün, komple bakım)
     - t1–t4: dönüşüm mozaiği
     - s1–s3: stüdyo galerisi
@@ -55,3 +56,8 @@ Kullanım hakkı biterse iş durur, hak gelince kaldığı yerden devam edilir.
 - Repo: C:\Users\user\webora-ilk-proje, klasörler ornek/<site>/
 - Görseller Gemini'de üretilir. Chrome'da gemini.google.com açılır, görseller tek paket .bin olarak Downloads klasörüne indirilir ve açılır.
 - İsmail `git push`'u kendisi yapar.
+
+## 25 Aralık
+- Diş sitesine dr1–dr4 doktor portreleri eklendi.
+- Yeni demolar yapıldı: kafe (Çekirdek & Fincan, dondurma iskeleti) ve oto galeri (Vites, ayakkabı iskeleti). İkisi de ana sayfadaki Demolar bölümüne eklendi.
+- Kalan iş: düğün salonu demosu (Gemini görselleri gerekiyor).
