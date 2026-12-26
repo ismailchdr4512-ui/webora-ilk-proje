@@ -119,7 +119,7 @@ footer{padding:30px 4vw;display:flex;justify-content:space-between;font-size:12p
 
 <section id="tour">
   <div class="stage">
-    <div class="shot on" data-i="0"><video id="tv" src="img/webora-spor-tur.mp4" poster="img/webora-spor-h1.jpg" muted playsinline preload="auto"></video></div>
+    <div class="shot on" data-i="0"><video id="tv" src="img/webora-spor-tur-loop.mp4" poster="img/webora-spor-h1.jpg" autoplay loop muted playsinline preload="auto"></video></div>
     <div class="shot" data-i="1"><img src="img/webora-spor-h2.jpg" alt="Kablo kulesi"></div>
     <div class="shot" data-i="2"><img src="img/webora-spor-h3.jpg" alt="Kablo kulesinde antrenman"></div>
     <div class="shot" data-i="3"><img src="img/webora-spor-h4.jpg" alt="Flywheel platformu"></div>
@@ -188,7 +188,7 @@ function tick(){
     let o=0,sc=1;
     if(k===i){o=(t>.8&&i<N-1)?1-(t-.8)/.2:1;sc=1+t*.22}
     else if(k===i+1&&t>.8){o=(t-.8)/.2;sc=1+(t-.8)*.15}
-    if(k===0){sc=1;if(tv.duration){const want=(i===0?Math.min(t/.8,1):1)*(tv.duration-.05);if(Math.abs(tv.currentTime-want)>.04)tv.currentTime=want}}
+    if(k===0)sc=1;
     s.style.opacity=o;s.style.transform='scale('+sc+')';
   });
   ht.classList.toggle('hide',p>.12);
@@ -201,6 +201,7 @@ function tick(){
 }
 requestAnimationFrame(tick);
 chips.forEach(c=>c.onclick=()=>{const tot=tour.offsetHeight-innerHeight;scrollTo({top:tour.offsetTop+tot*(+c.dataset.k+.4)/N})});
+document.addEventListener('touchstart',()=>{tv.play().catch(()=>{})},{once:true});
 </script>
 </body>
 </html>

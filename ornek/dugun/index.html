@@ -126,7 +126,7 @@ footer{background:#101a17;color:#9d947f;padding:28px 4vw;display:flex;justify-co
 </nav>
 
 <header class="hero">
-  <video src="img/webora-dugun-hero.mp4" poster="img/webora-dugun-hero.jpg" autoplay muted playsinline preload="auto"></video>
+  <video id="hv" src="img/webora-dugun-hero-loop.mp4" poster="img/webora-dugun-hero.jpg" autoplay loop muted playsinline preload="auto"></video>
   <h1 class="serif"><span class="sc">A</span>nlar sonsuzluğa dönüşür.</h1>
   <div class="bl">Isparta'nın gül bahçeleri arasında düğün, nişan, kına ve nikâh için saray avlusu.</div>
   <div class="cta"><a class="pill" href="#paket">Tarih ayırt</a><a class="ar" href="#portal" aria-label="Aşağı">↓</a></div>
@@ -219,6 +219,7 @@ function tick(){
 requestAnimationFrame(tick);
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.addEventListener('touchstart',()=>{document.getElementById('hv').play().catch(()=>{})},{once:true});
 </script>
 </body>
 </html>
