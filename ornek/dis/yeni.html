@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nokta Diş Kliniği — Isparta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--ink:#0d1b2a;--mute:#6b7a8a;--blue:#2f6bff;--sky:#dfeaff;--line:rgba(13,27,42,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:12px;z-index:40;margin:12px 3vw 0;display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 22px;border-radius:99px;background:rgba(255,255,255,.75);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(13,27,42,.04)}
+.logo{font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fb2ff,var(--blue));display:inline-block}
+nav .l{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--mute)}
+nav .l a:hover{color:var(--ink)}
+nav .r{display:flex;gap:10px;align-items:center}
+.ph{font-size:14px;font-weight:600;padding:0 10px}
+.bt{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;padding:13px 22px;border-radius:99px;font-weight:600;font-size:14px;transition:transform .3s,box-shadow .3s;box-shadow:0 10px 24px rgba(47,107,255,.3)}
+.bt:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(47,107,255,.38)}
+.bt .d{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:12px}
+.bt{white-space:nowrap}.bt.o{padding:15px 24px;background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:3vw;padding:8vh 3vw 10vh;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;color:var(--mute)}
+.pill b{color:var(--blue)}
+h1{font-weight:300;font-size:clamp(52px,6.4vw,108px);line-height:.98;letter-spacing:-.045em;margin:24px 0}
+h1 b{font-weight:600;background:linear-gradient(90deg,var(--blue),#6aa0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18px;line-height:1.65;color:var(--mute);max-width:470px;margin-bottom:34px}
+.hero .b{display:flex;gap:10px;flex-wrap:wrap}
+.trust{display:flex;align-items:center;gap:14px;margin-top:44px}
+.av{display:flex}
+.av span{width:38px;height:38px;border-radius:50%;border:3px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.av span:first-child{margin-left:0}
+.trust small{display:block;color:var(--mute);font-size:13px}
+.trust b{font-size:15px}
+.vis{position:relative;height:min(74vh,680px)}
+.vis .vid{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:var(--sky)}
+.vis video{width:100%;height:100%;object-fit:cover}.vis .hi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 50%;transform:scale(1.02);animation:fz 7s ease-in-out infinite}@keyframes fz{50%{transform:scale(1.06) translateY(-8px)}}.shd{position:absolute;left:30%;right:30%;bottom:12%;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,60,120,.28),transparent);filter:blur(4px);animation:sh 6s ease-in-out infinite}@keyframes sh{50%{transform:scaleX(.85);opacity:.7}}
+.glass{position:absolute;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:18px 20px;box-shadow:0 20px 50px rgba(13,27,42,.12);animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -10px}}
+.glass.rt{left:-30px;bottom:12%;display:flex;gap:16px;align-items:center}
+.glass.rt .n{font-size:44px;font-weight:600;letter-spacing:-.04em}
+.glass.rt small{color:var(--mute);font-size:13px}
+.glass.ap{left:22px;top:22px;animation-delay:-3s;min-width:230px}
+.glass.ap small{font-size:12px;color:var(--mute)}
+.glass.ap b{display:block;font-size:16px;margin:4px 0 10px}
+.bars{display:flex;gap:4px;align-items:end;height:38px}
+.bars i{flex:1;border-radius:4px;background:var(--blue);opacity:.25;animation:br 2.4s ease-in-out infinite}
+.bars i:nth-child(odd){opacity:.6}
+@keyframes br{50%{transform:scaleY(.55)}}
+.bars i{transform-origin:bottom;height:60%}.bars i:nth-child(2n){height:90%}.bars i:nth-child(3n){height:40%}.bars i:nth-child(5n){height:100%}.bars i:nth-child(4){animation-delay:-.6s}.bars i:nth-child(7){animation-delay:-1.2s}
+
+.plan{background:#fff!important;border:1px solid var(--line);display:grid;place-items:center}
+#fp{width:92%;height:auto}
+#fp .w{fill:none;stroke:#1c2b3a;stroke-width:3;stroke-dasharray:3000;stroke-dashoffset:3000;animation:dw 3.2s ease forwards}
+#fp .fur rect,#fp .fur circle{fill:#eef3fa;stroke:#9fb3c8;stroke-width:1.5;opacity:0;animation:fi .8s ease forwards 2.2s}
+#fp .lb text{font:600 12px Manrope,sans-serif;fill:#6b7a8a;text-anchor:middle;opacity:0;animation:fi .8s ease forwards 2.6s}
+#fp .rt{fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:8 8;opacity:0;animation:fi .6s ease forwards 3s,da 1s linear infinite}
+#fp .pt{fill:var(--blue);stroke:#fff;stroke-width:3}
+#fp .pin circle{fill:var(--blue)}#fp .pin .pulse{fill:rgba(47,107,255,.2);animation:pl 2s ease-out infinite;transform-origin:center}
+@keyframes dw{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}@keyframes da{to{stroke-dashoffset:-16}}@keyframes pl{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.pcard{position:absolute;right:18px;top:18px;display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:8px 14px 8px 8px;box-shadow:0 14px 30px rgba(13,27,42,.12);animation:fl 6s ease-in-out infinite}
+.pcard img{width:56px;height:56px;border-radius:12px;object-fit:cover}.pcard b{display:block;font-size:14px}.pcard small{font-size:12px;color:#13b28a}
+/* testimonials */
+.say{padding:6vh 3vw 14vh}
+.say h2{text-align:center}
+h2{font-weight:300;font-size:clamp(40px,4.6vw,78px);letter-spacing:-.045em;line-height:1}
+h2 b{font-weight:600}
+.tg{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:18px;margin-top:7vh}
+.t{background:#fff;border-radius:26px;padding:28px;border:1px solid var(--line)}
+.t.hl{background:linear-gradient(160deg,#cfe0ff,#eef4ff);border:0}
+.t.hl .n{font-size:72px;font-weight:600;letter-spacing:-.05em;line-height:1}
+.t .st{color:#f5b400;letter-spacing:2px;font-size:14px;margin-bottom:14px}
+.t p{line-height:1.7;color:#3d4b5a}
+.t .who{display:flex;gap:12px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.t .who span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.t .who small{display:block;color:var(--mute);font-size:12px}
+
+/* reveal statement */
+.st2{padding:12vh 3vw 16vh;max-width:1250px}
+.st2 .k{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:26px;letter-spacing:.06em}
+.rv{font-size:clamp(32px,3.8vw,62px);line-height:1.15;letter-spacing:-.035em;font-weight:500}
+.rv span{color:#c9d2dc;transition:color .4s}
+.rv span.on{color:var(--ink)}
+
+/* solutions */
+.sol{padding:0 3vw 16vh}
+.sol .hd{text-align:center;margin-bottom:7vh}
+.sg{display:grid;grid-template-columns:1.05fr .95fr;gap:3vw;align-items:center}
+.sg .img{position:relative;height:600px;border-radius:32px;overflow:hidden;background:var(--sky)}
+.sg .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.sg .img img.on,.sg .img video.on{opacity:1!important;transform:none}
+.sg .img .glass{left:20px;bottom:20px;animation:none}
+.opt{display:grid;gap:4px}
+.o{padding:22px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.o .h{display:flex;align-items:center;gap:16px;font-size:24px;font-weight:500;letter-spacing:-.02em;color:#9aa6b2;transition:color .3s}
+.sw{width:46px;height:26px;border-radius:99px;background:#dfe5ec;position:relative;flex:0 0 auto;transition:background .3s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.o.on .sw{background:var(--blue)}
+.o.on .sw:after{transform:translateX(20px)}
+.o.on .h{color:var(--ink)}
+.o p{max-height:0;overflow:hidden;opacity:0;color:var(--mute);line-height:1.7;padding-left:62px;transition:max-height .6s,opacity .5s,margin .5s}
+.o.on p{max-height:140px;opacity:1;margin-top:12px}
+
+/* team */
+.team{padding:0 3vw 16vh}
+.team .hd{display:flex;justify-content:space-between;align-items:end;margin-bottom:6vh;gap:20px}
+.tm{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dr{background:linear-gradient(170deg,#e4edff,#fff 70%);border-radius:28px;padding:26px;border:1px solid var(--line);min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.dr:hover{transform:translateY(-8px)}.dr{position:relative;overflow:hidden}.dr .dp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}.dr .dp~.ic{display:none}.dr .dp~div{position:relative;z-index:1;margin-top:auto;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-radius:18px;padding:14px 16px}.dr:has(.dp){min-height:420px;padding:12px}.dr:nth-child(2):has(.dp),.dr:nth-child(4):has(.dp){transform:translateY(30px)}
+.dr .ic{width:64px;height:64px;border-radius:20px;background:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 10px 24px rgba(47,107,255,.12)}
+.dr h4{font-size:20px;font-weight:600;margin-top:24px}
+.dr small{color:var(--mute);font-size:14px;line-height:1.6;display:block;margin-top:6px}
+.dr .tg2{display:inline-block;margin-top:16px;font-size:12px;font-weight:600;color:var(--blue);background:#fff;padding:6px 12px;border-radius:99px}
+
+/* appointment */
+.appt{margin:0 3vw 10vh;border-radius:40px;background:linear-gradient(135deg,#1f4fd6,#2f6bff 55%,#7aa6ff);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:9vh 5vw;position:relative;overflow:hidden}
+.appt:before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:rgba(255,255,255,.08);right:-200px;top:-260px}
+.appt h2{color:#fff}
+.appt p{color:rgba(255,255,255,.8);line-height:1.7;margin-top:20px;max-width:420px}
+.appt .hr{margin-top:34px;display:grid;gap:10px;font-size:15px}
+.appt .hr div{display:flex;justify-content:space-between;max-width:360px;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:10px}
+.f{background:#fff;color:var(--ink);border-radius:28px;padding:30px;display:grid;gap:12px;position:relative}
+.f .r{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{font-size:12px;font-weight:600;color:var(--mute);display:block;margin-bottom:6px}
+.f input,.f select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font:inherit;outline:none}
+.f input:focus,.f select:focus{border-color:var(--blue)}
+.f button{margin-top:6px;padding:16px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+footer{padding:4vh 3vw 5vh;display:flex;justify-content:space-between;color:var(--mute);font-size:13px;flex-wrap:wrap;gap:12px}
+.fu{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.16,1,.3,1)}
+.fu.in{opacity:1;transform:none}
+@media(max-width:900px){nav .l,.ph{display:none}.hero,.sg,.appt{grid-template-columns:1fr}.vis{height:56vh}.glass.rt{left:10px}.tg,.tm{grid-template-columns:1fr}.sg .img{height:380px}}
+</style>
+<style>
+/* Webora satış araçları kiti */
+html,body{overflow-x:clip}
+.wk{background:var(--k-bg);color:var(--k-ink);padding:clamp(64px,12vh,130px) clamp(18px,5vw,64px);font-family:var(--k-sans);border-top:1px solid var(--k-line)}
+.wk *{box-sizing:border-box;min-width:0}
+.wk .wk-in{max-width:1240px;margin:0 auto}
+.wk .wk-k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--k-acc2,var(--k-acc));margin-bottom:14px}
+.wk h2.wk-h{font-family:var(--k-serif);font-size:clamp(36px,5.4vw,72px);line-height:1.02;font-weight:var(--k-hw,500);margin:0 0 16px;letter-spacing:-.01em}
+.wk h2.wk-h em{font-style:italic;color:var(--k-acc2,var(--k-acc))}
+.wk .wk-ld{color:var(--k-mute);max-width:60ch;font-size:16px;line-height:1.7;margin:0}
+.wk .wk-note{font-size:13.5px;color:var(--k-mute);border-left:2px solid var(--k-acc2,var(--k-acc));padding:4px 0 4px 12px;margin:22px 0 0;max-width:72ch;line-height:1.6}
+.wk .wk-g{display:grid;gap:18px;margin-top:clamp(28px,5vh,48px)}
+@media(min-width:900px){.wk .wk-g.two{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}.wk .wk-g.two>.wk-sum{position:sticky;top:90px}}
+.wk .wk-box{background:var(--k-card);border:1px solid var(--k-line);border-radius:var(--k-r,16px);padding:clamp(16px,2.4vw,26px)}
+.wk fieldset{border:0;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.wk legend{font-weight:700;font-size:14px;margin-bottom:10px;padding:0}
+.wk .wk-op{display:flex;gap:8px;flex-wrap:wrap}
+.wk .wk-op label{position:relative}
+.wk .wk-op input{position:absolute;opacity:0;width:1px;height:1px}
+.wk .wk-op span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:1px solid var(--k-line);border-radius:var(--k-rb,999px);cursor:pointer;font-weight:600;font-size:14.5px;background:transparent;transition:background .25s,color .25s,border-color .25s}
+.wk .wk-op span small{font-weight:500;opacity:.75;font-size:13px}
+.wk .wk-op input:checked+span{background:var(--k-acc);color:var(--k-acc-ink);border-color:var(--k-acc)}
+.wk .wk-op input:focus-visible+span{outline:2px solid var(--k-acc);outline-offset:3px}
+.wk .wk-op input:disabled+span{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.wk .wk-chip{min-height:44px;padding:0 16px;border-radius:var(--k-rb,999px);border:1px solid var(--k-line);background:transparent;color:inherit;cursor:pointer;font:600 14.5px var(--k-sans)}
+.wk .wk-chip[aria-pressed=true]{background:var(--k-acc);color:var(--k-acc-ink);border-color:var(--k-acc)}
+.wk .wk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:var(--k-rb,999px);border:1px solid var(--k-acc);background:var(--k-acc);color:var(--k-acc-ink);font:700 15px var(--k-sans);cursor:pointer;text-decoration:none;transition:filter .2s,transform .2s}
+.wk .wk-btn:hover{filter:brightness(1.08)}
+.wk .wk-btn.o{background:transparent;color:inherit;border-color:var(--k-line)}
+.wk .wk-btn:disabled,.wk .wk-btn[aria-disabled=true]{opacity:.35;cursor:not-allowed}
+.wk .wk-btn.full{width:100%}
+.wk :focus-visible{outline:2px solid var(--k-acc);outline-offset:3px}
+.wk input[type=number],.wk input[type=text],.wk select{min-height:48px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-field,transparent);color:inherit;padding:0 12px;font:500 16px var(--k-sans);width:100%}
+.wk select option{color:#111;background:#fff}
+.wk input[type=range]{width:100%;accent-color:var(--k-acc);height:40px}
+.wk .wk-fld{display:grid;gap:6px;font-size:14.5px;font-weight:700}
+.wk .wk-fld small,.wk .wk-hint{font-weight:500;color:var(--k-mute);font-size:13.5px;line-height:1.5}
+.wk .wk-row{display:grid;gap:12px}
+@media(min-width:600px){.wk .wk-row.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.wk .wk-row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wk .wk-err{font-size:14px;font-weight:700;color:#d8574a;min-height:22px}
+.wk .wk-sum{display:grid;gap:8px;align-content:start}
+.wk .wk-tt{font-family:var(--k-serif);font-size:clamp(40px,6vw,58px);line-height:1;color:var(--k-acc2,var(--k-acc));font-weight:var(--k-hw,500)}
+.wk .wk-ln{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;border-bottom:1px solid var(--k-line);padding:9px 0}
+.wk .wk-ln span:last-child{font-weight:700;text-align:right}
+.wk .wk-days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(66px,1fr);gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.wk .wk-days button{scroll-snap-align:start;min-height:64px;border:1px solid var(--k-line);border-radius:12px;background:transparent;color:inherit;cursor:pointer;font:600 13px var(--k-sans);display:grid;gap:2px;place-content:center}
+.wk .wk-days button b{font-size:20px}
+.wk .wk-days button[aria-pressed=true]{background:var(--k-acc);color:var(--k-acc-ink);border-color:var(--k-acc)}
+.wk .wk-days button:disabled{opacity:.3;cursor:not-allowed}
+.wk .wk-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.wk .wk-slots button{min-height:44px;border:1px solid var(--k-line);border-radius:10px;background:transparent;color:inherit;cursor:pointer;font:600 14.5px var(--k-sans)}
+.wk .wk-slots button[aria-pressed=true]{background:var(--k-acc);color:var(--k-acc-ink);border-color:var(--k-acc)}
+.wk .wk-slots button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.wk .wk-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.wk .wk-card{background:var(--k-card);border:1px solid var(--k-line);border-radius:var(--k-r,16px);overflow:hidden;display:flex;flex-direction:column}
+.wk .wk-card .im{aspect-ratio:4/3;overflow:hidden;background:var(--k-line)}
+.wk .wk-card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.wk .wk-card .bd{padding:16px;display:grid;gap:8px}
+.wk .wk-card h3{font-family:var(--k-serif);font-size:24px;line-height:1.1;margin:0;font-weight:var(--k-hw,500)}
+.wk .wk-card .pr{font-weight:800;font-size:18px;color:var(--k-acc2,var(--k-acc))}
+.wk .wk-card .mt{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13.5px;color:var(--k-mute)}
+.wk .wk-empty{padding:30px;text-align:center;color:var(--k-mute);border:1px dashed var(--k-line);border-radius:14px}
+.wk .wk-flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.wk .wk-ok{display:none;text-align:center;gap:14px;padding:12px 0}
+.wk .wk-ok.on{display:grid}
+.wk .wk-ok .ic{width:60px;height:60px;border-radius:50%;margin:0 auto;border:2px solid var(--k-acc2,var(--k-acc));display:grid;place-items:center;color:var(--k-acc2,var(--k-acc));font-size:28px}
+.wk .wk-ok code{font-family:var(--k-sans);font-weight:800;color:var(--k-acc2,var(--k-acc))}
+.wk .wk-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:20px;background:var(--k-acc);color:var(--k-acc-ink)}
+.wk .wk-q{display:grid;gap:14px}
+.wk .wk-prog{height:4px;background:var(--k-line);border-radius:4px;overflow:hidden}
+.wk .wk-prog i{display:block;height:100%;background:var(--k-acc);transition:width .4s}
+.wk .wk-cart{display:grid;gap:8px}
+.wk-rv{opacity:0;transform:translateY(26px)}
+@media (prefers-reduced-motion:reduce){.wk *{transition:none!important}.wk-rv{opacity:1;transform:none}}
+.wk-demo{position:fixed;left:12px;bottom:12px;z-index:60;font:800 12px/1 system-ui,sans-serif;letter-spacing:.08em;background:#111;color:#fff;padding:8px 10px;border-radius:20px;opacity:.85;pointer-events:none}
+
+.wk{--k-bg:#f4f7fa;--k-bg2:#e9f0f8;--k-card:#fff;--k-ink:#0d1b2a;--k-mute:#5d6b7a;--k-acc:#2f6bff;--k-acc-ink:#fff;--k-line:rgba(13,27,42,.1);--k-serif:Manrope,sans-serif;--k-sans:Manrope,sans-serif;--k-hw:700;--k-r:20px}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#"><i></i>nokta diş</a><div class="l"><a href="#tedaviler">Tedaviler</a><a href="#ekip">Ekibimiz</a><a href="#yorumlar">Yorumlar</a><a href="#randevu">İletişim</a><a href="#fiyat">Fiyat tahmini</a><a href="#online-randevu">Randevu</a></div><div class="r"><span class="ph">0246 000 00 00</span><a class="bt" href="#online-randevu">Randevu al <span class="d">→</span></a></div></nav>
+
+<header class="hero">
+ <div>
+  <span class="pill"><b>●</b> Isparta · Ağız ve diş sağlığı</span>
+  <h1>Kapıdan koltuğa, <b>tek katta</b> tüm bakım.</h1>
+  <p>Röntgen, muayene, tedavi ve kontrol aynı katta. Beklemeden, oradan oraya gitmeden; ağrısız tedavi ve şeffaf fiyatla.</p>
+  <div class="b"><a class="bt" href="#randevu">Muayene randevusu <span class="d">→</span></a><a class="bt o" href="#tedaviler">Tedavileri gör</a></div>
+  <div class="trust"><div class="av"><span style="background:#2f6bff">AY</span><span style="background:#13b28a">MK</span><span style="background:#f08a24">SE</span><span style="background:#8b5cf6">+</span></div><div><b>1.200+ mutlu hasta</b><small>Google'da 4,9 puan</small></div></div>
+ </div>
+ <div class="vis fu">
+  <div class="vid plan"><svg viewBox="0 0 640 560" id="fp" aria-label="Klinik kat planı">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#c9d6e6" stroke-width="2"/></pattern></defs>
+<rect x="20" y="20" width="600" height="520" rx="4" class="w"/>
+<path class="w" d="M20 200 H250 M250 20 V140 M250 170 V320 M20 320 H120 M150 320 H250 M380 20 V200 M380 230 V300 M380 200 H620 M380 300 H520 M550 300 H620 M250 380 H380 M380 380 V540 M250 380 V540 M500 380 V540 M380 380 H470 M500 380 H620"/>
+<rect x="30" y="30" width="210" height="160" fill="url(#hatch)" opacity=".35"/>
+<g class="fur"><rect x="60" y="60" width="70" height="34" rx="6"/><rect x="150" y="60" width="70" height="34" rx="6"/><rect x="60" y="120" width="160" height="10" rx="5"/>
+<rect x="290" y="60" width="60" height="100" rx="20"/><rect x="420" y="60" width="60" height="100" rx="20"/><rect x="530" y="60" width="60" height="100" rx="20"/>
+<circle cx="90" cy="400" r="28"/><circle cx="180" cy="460" r="22"/><rect x="290" y="420" width="60" height="90" rx="20"/><rect x="410" y="420" width="60" height="90" rx="20"/><rect x="530" y="420" width="60" height="90" rx="20"/>
+<rect x="420" y="235" width="120" height="40" rx="8"/></g>
+<g class="lb"><text x="135" y="215">Bekleme salonu</text><text x="315" y="185">Muayene 1</text><text x="450" y="185">Muayene 2</text><text x="560" y="185">Röntgen</text><text x="80" y="345">Danışma</text><text x="450" y="290">Sterilizasyon</text><text x="315" y="530">Cerrahi</text><text x="440" y="530">Çocuk odası</text><text x="560" y="530">Ortodonti</text><text x="135" y="530">Kafe köşesi</text></g>
+<path id="route" class="rt" d="M135 535 V350 H135 V250 H310 V170"/>
+<circle r="9" class="pt"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion></circle>
+<g class="pin" transform="translate(320,110)"><circle r="16"/><circle r="30" class="pulse"/></g>
+</svg>
+<div class="pcard"><img src="img/webora-dis-klinik.jpg" alt=""><div><b>Muayene 1</b><small>Şu an müsait</small></div></div></div>
+  
+  <div class="glass rt"><div class="n">4,9</div><div><div style="color:#f5b400;letter-spacing:2px">★★★★★</div><small>Hasta memnuniyeti</small></div></div>
+ </div>
+</header>
+
+<section class="say" id="yorumlar">
+ <h2 class="fu">Hastalarımız <b>ne diyor?</b></h2>
+ <div class="tg">
+  <div class="t hl fu"><div class="n">4,9</div><p style="margin-top:12px">Google'da 300'den fazla değerlendirme ortalaması.</p><div class="av" style="margin-top:22px"><span style="background:#2f6bff">AY</span><span style="background:#13b28a">MK</span><span style="background:#f08a24">SE</span></div></div>
+  <div class="t fu"><div class="st">★★★★★</div><p>"Diş hekiminden çok korkardım. Her adımı anlattılar, hiç acı hissetmedim. Artık kontrollerimi aksatmıyorum."</p><div class="who"><span style="background:#13b28a">MK</span><div><b>M. K.</b><small>Kanal tedavisi</small></div></div></div>
+  <div class="t fu"><div class="st">★★★★★</div><p>"İmplant sürecinde fiyatı en başta yazılı verdiler, sürpriz çıkmadı. Klinik tertemiz, ekip çok ilgili."</p><div class="who"><span style="background:#f08a24">SE</span><div><b>S. E.</b><small>İmplant</small></div></div></div>
+ </div>
+ <p style="text-align:center;margin-top:20px;font-size:13px;color:var(--mute)">Yorumlar örnektir.</p>
+</section>
+
+<section class="st2">
+ <div class="k">BİZ KİMİZ</div>
+ <p class="rv" id="rv">Hasta odaklı, modern teknolojiyle çalışan ve sizi dinleyen bir ekibiz. Her ziyaretinizin güvenli, sakin ve açık olması için buradayız.</p>
+</section>
+
+<section class="sol" id="tedaviler">
+ <div class="hd"><h2 class="fu">Tedavi <b>çözümlerimiz</b></h2></div>
+ <div class="sg">
+  <div class="img fu"><img class="on" src="img/webora-dis-implant.jpg" alt=""><img src="img/webora-dis-plak.jpg" alt=""><img src="img/webora-dis-3d.jpg" alt=""><img src="img/webora-dis-klinik.jpg" alt=""><video class="vimg" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s"><source src="https://videos.pexels.com/video-files/6763242/6763242-hd_1920_1080_25fps.mp4" type="video/mp4"></video><div class="glass"><small style="color:var(--mute);font-size:12px">Ortalama süre</small><b id="sd" style="display:block;font-size:20px">2 – 3 ay</b></div></div>
+  <div class="opt">
+   <div class="o on" data-d="2 – 3 ay"><div class="h"><span class="sw"></span>İmplant</div><p>Eksik dişe kalıcı çözüm. Dijital tomografi ile planlanır, iyileşme süreci boyunca kontrolleriniz bizde.</p></div>
+   <div class="o" data-d="12 – 18 ay"><div class="h"><span class="sw"></span>Şeffaf plak / ortodonti</div><p>Tel olmadan, neredeyse görünmeyen plaklarla diş düzeltme. Yetişkin ve gençler için.</p></div>
+   <div class="o" data-d="1 seans"><div class="h"><span class="sw"></span>Diş beyazlatma</div><p>Klinikte tek seansta, hassasiyeti azaltan jel ile birkaç ton daha beyaz dişler.</p></div>
+   <div class="o" data-d="1 – 2 seans"><div class="h"><span class="sw"></span>Kanal tedavisi</div><p>Lokal anestezi ile ağrısız; dişinizi çekmeden kurtarmayı hedefleriz.</p></div>
+   <div class="o" data-d="30 dk"><div class="h"><span class="sw"></span>Çocuk diş hekimliği</div><p>Oyunla tanışma, flor uygulaması ve koruyucu dolgu. Çocuklar için korkusuz ilk ziyaret.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="team" id="ekip">
+ <div class="hd"><h2 class="fu">Uzman <b>ekibimiz</b></h2><a class="bt o" href="#randevu">Hekim seçerek randevu al</a></div>
+ <div class="tm">
+  <div class="dr fu"><img class="dp" src="img/webora-dis-dr1.jpg" alt="" onerror="this.remove()"><div class="ic">🦷</div><div><h4>Başhekim</h4><small>Genel diş hekimliği · Estetik dolgu</small><span class="tg2">15 yıl deneyim</span></div></div>
+  <div class="dr fu"><img class="dp" src="img/webora-dis-dr2.jpg" alt="" onerror="this.remove()"><div class="ic">🔩</div><div><h4>Ağız cerrahı</h4><small>İmplant · Gömülü diş · Kemik grefti</small><span class="tg2">İmplant uzmanı</span></div></div>
+  <div class="dr fu"><img class="dp" src="img/webora-dis-dr3.jpg" alt="" onerror="this.remove()"><div class="ic">😁</div><div><h4>Ortodontist</h4><small>Şeffaf plak · Braket · Çene düzeltme</small><span class="tg2">Şeffaf plak sertifikalı</span></div></div>
+  <div class="dr fu"><img class="dp" src="img/webora-dis-dr4.jpg" alt="" onerror="this.remove()"><div class="ic">🧸</div><div><h4>Pedodontist</h4><small>Çocuk diş hekimliği · Koruyucu tedavi</small><span class="tg2">0 – 14 yaş</span></div></div>
+ </div>
+</section>
+
+<section class="wk" id="fiyat"><div class="wk-in">
+<div class="wk-k wk-rv">Tedavi fiyat tahmini</div><h2 class="wk-h wk-rv">Tedavinizin <em>yaklaşık</em> maliyeti.</h2><p class="wk-ld wk-rv">Tedaviyi ve adedi seçin; muayene sonrası kesinleşecek tahmini tutarı görün.</p>
+<div id="fiyat-w"></div>
+<p class="wk-note">Fiyatlar örnektir; gerçek tutar muayene ve röntgen sonrası hekim tarafından belirlenir. Bu araç tıbbi öneri değildir.</p></div></section>
+<section class="wk" id="online-randevu" style="background:var(--k-bg2,var(--k-bg))"><div class="wk-in">
+<div class="wk-k wk-rv">Online randevu</div><h2 class="wk-h wk-rv">Muayene saatinizi <em>seçin.</em></h2><p class="wk-ld wk-rv">Bölümü, hekimi ve boş saati seçin.</p>
+<div id="online-randevu-w"></div>
+<p class="wk-note">Demo: randevu oluşturulmaz, kişisel veri istenmez ve gönderilmez. Saatler örnektir.</p></div></section>
+<section class="appt" id="randevu">
+ <div><h2>İlk adım <b>bir muayene.</b></h2><p>Formu doldurun, sizi 1 saat içinde arayıp randevunuzu ayarlayalım. Acil durumda aynı gün bakıyoruz.</p>
+  <div class="hr"><div><span>Pazartesi – Cuma</span><b>09:00 – 19:00</b></div><div><span>Cumartesi</span><b>09:00 – 15:00</b></div><div><span>Pazar</span><b>Kapalı</b></div></div></div>
+ <form class="f" onsubmit="event.preventDefault();this.querySelector('button').textContent='Talebiniz alındı ✓'">
+  <div class="r"><div><label>Ad soyad</label><input placeholder="Adınız"></div><div><label>Telefon</label><input type="tel" placeholder="05xx xxx xx xx"></div></div>
+  <div class="r"><div><label>Tedavi</label><select><option>Muayene</option><option>İmplant</option><option>Ortodonti</option><option>Beyazlatma</option><option>Acil</option></select></div><div><label>Tarih</label><input type="date"></div></div>
+  <button>Randevu talebi gönder →</button>
+ </form>
+</section>
+
+<footer><span>© Nokta Diş Kliniği · Isparta</span><span>Örnek tasarım — webora.net.tr · Görseller: yapay zekâ ile üretildi + Pexels</span></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.fu').forEach((e,n)=>{e.style.transitionDelay=(n%3)*.1+'s';io.observe(e)});
+const rv=document.getElementById('rv');rv.innerHTML=rv.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const ws=[...rv.children];
+addEventListener('scroll',()=>{const r=rv.getBoundingClientRect(),p=Math.min(Math.max((innerHeight*.85-r.top)/(r.height+innerHeight*.4),0),1);const k=Math.floor(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<k))},{passive:true});
+const os=[...document.querySelectorAll('.o')],is=[...document.querySelectorAll('.sg .img img,.sg .img video')],sd=document.getElementById('sd');
+os.forEach((o,i)=>o.onclick=()=>{os.forEach(x=>x.classList.remove('on'));is.forEach(x=>x.classList.remove('on'));o.classList.add('on');is[i].classList.add('on');sd.textContent=o.dataset.d});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+/* Webora satış araçları kiti — tüm veriler örnektir, hiçbir şey gönderilmez */
+window.WK=(()=>{
+const tl=n=>Math.round(n).toLocaleString('tr-TR')+' ₺';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)%100};
+const trDate=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
+const code=(p,s)=>p+'-'+String(hash(s+Date.now())).padStart(2,'0')+String(hash(s)).padStart(2,'0');
+const h=(tag,attrs,html)=>{const e=document.createElement(tag);if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e};
+const $=(r,s)=>r.querySelector(s),$$=(r,s)=>[...r.querySelectorAll(s)];
+const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);msg.textContent='Özet panoya kopyalandı.'}catch(e){msg.textContent='Bu tarayıcı kopyalamaya izin vermedi; özeti ekrandan okuyabilirsiniz.'}};
+const okScreen=(box,title,lines,pre,note)=>{const no=code(pre,JSON.stringify(lines));const ok=$(box,'.wk-ok');
+ ok.innerHTML=`<div class="ic">✓</div><h3 style="font-family:var(--k-serif);font-size:30px;margin:0">${title}</h3><p class="wk-hint">Numara <code>${no}</code>. ${note||'Bu bir demodur: hiçbir şey gönderilmedi, kayıt yapılmadı, kişisel veri bir yere iletilmedi.'}</p><div class="wk-box" style="text-align:left">${lines.map(([k,v])=>`<div class="wk-ln"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" class="wk-btn" data-cp>Özeti kopyala</button><button type="button" class="wk-btn o" data-rs>Yeniden dene</button></div><div class="wk-hint" data-cm aria-live="polite"></div>`;
+ ok.classList.add('on');const txt=[title+' '+no,...lines.map(([k,v])=>k+': '+v)].join('\n');
+ $(ok,'[data-cp]').onclick=()=>copy(txt,$(ok,'[data-cm]'));return {ok,no}};
+
+/* ---------- randevu / rezervasyon ---------- */
+function booking(root,c){
+ const id=c.id;const st={sv:c.multi?[]:[c.services[0].id],staff:c.staff?c.staff[0].id:null,day:null,slot:null,x:{}};
+ (c.fields||[]).forEach(f=>st.x[f.id]=f.def);
+ const days=[];for(let i=0;days.length<(c.days||14);i++){const d=new Date(today);d.setDate(d.getDate()+i);days.push(d)}
+ root.innerHTML=`<div class="wk-g two"><div class="wk-box"><form novalidate data-f>
+  <fieldset><legend>${c.svLabel||'Hizmet'}${c.multi?' <span class="wk-hint">(birden fazla seçilebilir)</span>':''}</legend><div class="wk-op">${c.services.map(s=>`<label><input type="${c.multi?'checkbox':'radio'}" name="${id}-sv" id="${id}-sv-${s.id}" value="${s.id}"><span>${esc(s.ad)}${s.fiyat!=null?` <small>${s.fiyatTxt||tl(s.fiyat)}</small>`:''}</span></label>`).join('')}</div></fieldset>
+  ${c.staff?`<fieldset><legend>${c.staffLabel||'Uzman'}</legend><div class="wk-op">${c.staff.map(s=>`<label><input type="radio" name="${id}-st" id="${id}-st-${s.id}" value="${s.id}"><span>${esc(s.ad)}</span></label>`).join('')}</div></fieldset>`:''}
+  ${(c.fields||[]).map(f=>`<fieldset><legend>${f.label}</legend>${f.type==='select'?`<select id="${id}-x-${f.id}">${f.opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select>`:`<input type="number" id="${id}-x-${f.id}" inputmode="numeric" min="${f.min}" max="${f.max}" value="${f.def}">`}${f.hint?`<div class="wk-hint">${f.hint}</div>`:''}</fieldset>`).join('')}
+  <fieldset><legend>Gün</legend><div class="wk-days" data-days></div></fieldset>
+  <fieldset><legend>Saat</legend><div class="wk-slots" data-slots></div><div class="wk-hint" data-sh></div></fieldset>
+  <div class="wk-err" role="alert" data-e></div></form>
+  <div class="wk-ok" aria-live="polite"></div></div>
+  <aside class="wk-box wk-sum" aria-live="polite"><div class="wk-k" style="margin:0">Özet</div><div class="wk-tt" data-tt>—</div><div data-tl></div><p class="wk-hint">${c.note||'Fiyatlar ve boş saatler örnektir.'}</p><button type="button" class="wk-btn full" data-go>${c.confirm||'Randevuyu oluştur (demo)'}</button></aside></div>`;
+ const f=$(root,'[data-f]');
+ const dur=()=>c.multi?st.sv.reduce((a,v)=>a+(c.services.find(s=>s.id===v).dk||0),0):(c.services.find(s=>s.id===st.sv[0]).dk||c.slotDk||60);
+ const price=()=>c.price?c.price(st):st.sv.reduce((a,v)=>a+(c.services.find(s=>s.id===v).fiyat||0),0);
+ const closed=d=>(c.closed||[]).includes(d.getDay());
+ const slotList=d=>{const out=[];const step=c.step||30;for(let m=c.open*60;m+Math.max(dur(),step)<=c.close*60;m+=step){const hh=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+   let busy=hash(ymd(d)+hh+(st.staff||''))<(c.busy||38);if(+d===+today){const n=new Date();if(m<=n.getHours()*60+n.getMinutes()+30)busy=true}out.push([hh,busy])}return out};
+ const render=()=>{
+  $$(f,`[name=${id}-sv]`).forEach(i=>i.checked=st.sv.includes(i.value));
+  if(c.staff)$$(f,`[name=${id}-st]`).forEach(i=>i.checked=i.value===st.staff);
+  const dh=days.map(d=>{const k=ymd(d),cl=closed(d);return `<button type="button" data-d="${k}" aria-pressed="${st.day===k}" ${cl?'disabled':''} aria-label="${trDate(d)}${cl?', kapalı':''}"><span>${d.toLocaleDateString('tr-TR',{weekday:'short'})}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString('tr-TR',{month:'short'})}</span></button>`}).join('');const dEl=$(f,'[data-days]');if(dEl.__h!==dh){dEl.innerHTML=dh;dEl.__h=dh}
+  const sl=$(f,'[data-slots]');
+  if(!st.day){sl.innerHTML='';sl.__h='';$(f,'[data-sh]').textContent='Önce bir gün seçin.'}
+  else{const L=slotList(new Date(...st.day.split('-').map((v,i)=>i===1?v-1:+v)));if(st.slot&&L.find(x=>x[0]===st.slot&&x[1]))st.slot=null;
+   const shh=L.map(([t,b])=>`<button type="button" data-t="${t}" aria-pressed="${st.slot===t}" ${b?'disabled aria-label="'+t+', dolu"':''}>${t}</button>`).join('');if(sl.__h!==shh){sl.innerHTML=shh;sl.__h=shh}
+   $(f,'[data-sh]').textContent=L.every(x=>x[1])?'Bu gün boş saat kalmadı (örnek). Başka gün seçin.':'Üstü çizili saatler dolu (örnek).'}
+  const lines=[];const sv=st.sv.map(v=>c.services.find(s=>s.id===v));
+  if(sv.length)lines.push([c.svLabel||'Hizmet',sv.map(s=>s.ad).join(', ')]);
+  if(c.staff)lines.push([c.staffLabel||'Uzman',c.staff.find(s=>s.id===st.staff).ad]);
+  (c.fields||[]).forEach(x=>lines.push([x.label,st.x[x.id]+(x.unit||'')]));
+  if(st.day)lines.push(['Gün',trDate(new Date(...st.day.split('-').map((v,i)=>i===1?v-1:+v)))]);if(st.slot)lines.push(['Saat',st.slot]);
+  if(c.multi&&sv.length)lines.push(['Tahmini süre',dur()+' dk']);
+  const p=price();$(root,'[data-tt]').textContent=sv.length?(c.priceTxt?c.priceTxt(p,st):tl(p)):'—';
+  $(root,'[data-tl]').innerHTML=lines.map(([k,v])=>`<div class="wk-ln"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');st.lines=lines};
+ f.addEventListener('change',e=>{const t=e.target;
+  if(t.name===id+'-sv'){st.sv=c.multi?$$(f,`[name=${id}-sv]:checked`).map(i=>i.value):[t.value];st.slot=null}
+  else if(t.name===id+'-st'){st.staff=t.value;st.slot=null}
+  else if(t.id.startsWith(id+'-x-')){const fd=c.fields.find(x=>t.id===id+'-x-'+x.id);st.x[fd.id]=fd.type==='select'?t.value:parseInt(t.value,10)}
+  render()});
+ f.addEventListener('input',e=>{const t=e.target;if(t.type==='number'){const fd=c.fields.find(x=>t.id===id+'-x-'+x.id);if(fd){st.x[fd.id]=parseInt(t.value,10);render()}}});
+ f.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),s=e.target.closest('[data-t]');if(d&&!d.disabled){st.day=d.dataset.d;st.slot=null;render()}if(s&&!s.disabled){st.slot=s.dataset.t;render()}});
+ $(root,'[data-go]').onclick=()=>{const er=$(f,'[data-e]');er.textContent='';
+  if(!st.sv.length)return er.textContent='En az bir '+(c.svLabel||'hizmet').toLowerCase()+' seçin.';
+  for(const x of c.fields||[])if(x.type!=='select'){const v=st.x[x.id];if(!(v>=x.min&&v<=x.max))return er.textContent=`${x.label}: ${x.min}–${x.max} arasında olmalı.`}
+  if(c.check){const m=c.check(st);if(m)return er.textContent=m}
+  if(!st.day)return er.textContent='Bir gün seçin.';if(!st.slot)return er.textContent='Boş bir saat seçin.';
+  f.style.display='none';const p=price();const {ok}=okScreen($(root,'.wk-box'),c.okTitle||'Demo randevu oluşturuldu',[...st.lines,[c.totalLabel||'Tahmini tutar (örnek)',c.priceTxt?c.priceTxt(p,st):tl(p)]],c.code||'RD',c.okNote);
+  $(root,'[data-go]').disabled=true;$(ok,'[data-rs]').onclick=()=>{ok.classList.remove('on');f.style.display='';$(root,'[data-go]').disabled=false;st.day=null;st.slot=null;render()};
+  ok.scrollIntoView({behavior:'smooth',block:'center'})};
+ if(c.staff)st.staff=c.staff[0].id;if(c.defaultSv)st.sv=c.defaultSv.slice();render();
+ return {st,render,set:(k,v)=>{st[k]=v;render()}};
+}
+
+/* ---------- kredi hesaplayıcı ---------- */
+function loan(root,c){const id=c.id;
+ root.innerHTML=`<div class="wk-g two"><div class="wk-box"><form novalidate data-f>
+  <div class="wk-fld">${c.priceLabel||'Fiyat'}<input type="number" id="${id}-p" inputmode="numeric" min="${c.minP}" max="${c.maxP}" step="1000" value="${c.p}"><input type="range" id="${id}-pr" min="${c.minP}" max="${c.maxP}" step="${c.stepP||10000}" value="${c.p}" aria-label="Fiyat kaydırıcı"></div>
+  <div class="wk-fld" style="margin-top:14px">Peşinat <span data-dp class="wk-hint"></span><input type="range" id="${id}-d" min="${c.minDown}" max="80" step="5" value="${c.down}" aria-label="Peşinat yüzdesi"></div>
+  <fieldset style="margin-top:14px"><legend>Vade</legend><div class="wk-op">${c.terms.map(t=>`<label><input type="radio" name="${id}-t" value="${t}" ${t===c.term?'checked':''}><span>${t} ay</span></label>`).join('')}</div></fieldset>
+  <div class="wk-fld">Aylık faiz oranı (örnek, %)<input type="number" id="${id}-r" inputmode="decimal" min="0" max="10" step="0.01" value="${c.rate}"></div>
+  <div class="wk-err" role="alert" data-e></div></form></div>
+  <aside class="wk-box wk-sum" aria-live="polite"><div class="wk-k" style="margin:0">Tahmini aylık taksit</div><div class="wk-tt" data-tt>—</div><div data-tl></div><p class="wk-hint">${c.note||'Örnek hesaplamadır, banka teklifi değildir. Gerçek oran bankaya ve kişiye göre değişir.'}</p>${c.cta?`<button type="button" class="wk-btn full" data-go>${c.cta}</button>`:''}</aside></div>`;
+ const f=$(root,'[data-f]');const st={};
+ const calc=()=>{const P=+$(f,'#'+id+'-p').value,d=+$(f,'#'+id+'-d').value,n=+($(f,`[name=${id}-t]:checked`)||{}).value,r=+$(f,'#'+id+'-r').value/100;
+  $(f,'[data-dp]').textContent=`%${d} · ${tl(P*d/100)}`;const er=$(f,'[data-e]');
+  if(!(P>=c.minP&&P<=c.maxP)){er.textContent=`Fiyat ${tl(c.minP)} ile ${tl(c.maxP)} arasında olmalı.`;$(root,'[data-tt]').textContent='—';$(root,'[data-tl]').innerHTML='';return}
+  if(!(r>=0&&r<=10)){er.textContent='Faiz oranı 0 ile 10 arasında olmalı.';$(root,'[data-tt]').textContent='—';return}
+  er.textContent='';const K=P*(1-d/100);const m=r===0?K/n:K*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  Object.assign(st,{P,d,n,r,K,m});
+  $(root,'[data-tt]').textContent=tl(m);
+  $(root,'[data-tl]').innerHTML=[['Kredi tutarı',tl(K)],['Peşinat',tl(P-K)],['Vade',n+' ay'],['Toplam geri ödeme',tl(m*n)],['Toplam faiz',tl(m*n-K)]].map(([k,v])=>`<div class="wk-ln"><span>${k}</span><span>${v}</span></div>`).join('')};
+ f.addEventListener('input',e=>{if(e.target.id===id+'-pr')$(f,'#'+id+'-p').value=e.target.value;if(e.target.id===id+'-p')$(f,'#'+id+'-pr').value=e.target.value;calc()});
+ f.addEventListener('change',calc);calc();
+ return {st,setPrice:p=>{$(f,'#'+id+'-p').value=p;$(f,'#'+id+'-pr').value=p;calc()},root};
+}
+
+/* ---------- filtreli liste ---------- */
+function filter(root,c){const id=c.id;const st={f:{},sort:c.sorts?c.sorts[0][0]:null};
+ c.filters.forEach(x=>st.f[x.key]=x.type==='range'?x.max:'all');
+ root.innerHTML=`<div class="wk-box" style="margin-top:clamp(28px,5vh,48px)"><div data-fl></div><div class="wk-flt" style="justify-content:space-between;margin:6px 0 0"><span class="wk-hint" data-cnt aria-live="polite"></span>${c.sorts?`<label class="wk-hint" style="display:flex;gap:8px;align-items:center">Sırala <select id="${id}-so" style="width:auto">${c.sorts.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('')}</select></label>`:''}</div></div><div class="wk-cards" style="margin-top:16px" data-list></div>`;
+ $(root,'[data-fl]').innerHTML=c.filters.map(x=>x.type==='range'?`<div class="wk-fld" style="margin-bottom:14px">${x.label}: <span class="wk-hint" data-rv="${x.key}"></span><input type="range" id="${id}-r-${x.key}" data-k="${x.key}" min="${x.min}" max="${x.max}" step="${x.step}" value="${x.max}" aria-label="${x.label}"></div>`
+  :`<div style="margin-bottom:12px"><div class="wk-hint" style="margin-bottom:6px;font-weight:700">${x.label}</div><div class="wk-flt" style="margin:0" role="group" aria-label="${x.label}">${[['all','Tümü'],...x.values].map(([v,t])=>`<button type="button" class="wk-chip" data-k="${x.key}" data-v="${v}" aria-pressed="${v==='all'}">${t}</button>`).join('')}</div></div>`).join('');
+ const render=()=>{let L=c.items.filter(it=>c.filters.every(x=>x.type==='range'?it[x.key]<=st.f[x.key]:(st.f[x.key]==='all'||(x.match?x.match(it,st.f[x.key]):String(it[x.key])===st.f[x.key]))));
+  if(st.sort){const s=c.sorts.find(z=>z[0]===st.sort);L=L.slice().sort(s[2])}
+  c.filters.filter(x=>x.type==='range').forEach(x=>$(root,`[data-rv="${x.key}"]`).textContent=(x.fmt||tl)(st.f[x.key])+' ve altı');
+  $(root,'[data-cnt]').textContent=`${L.length} sonuç`;
+  $(root,'[data-list]').innerHTML=L.length?L.map(c.card).join(''):`<div class="wk-empty">Bu filtrelere uyan sonuç yok. Bir filtreyi gevşetin.</div>`};
+ root.addEventListener('click',e=>{const b=e.target.closest('.wk-chip[data-k]');if(!b)return;st.f[b.dataset.k]=b.dataset.v;$$(root,`.wk-chip[data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+ root.addEventListener('input',e=>{const k=e.target.dataset.k;if(k&&e.target.type==='range'){st.f[k]=+e.target.value;render()}});
+ const so=$(root,'#'+id+'-so');if(so)so.onchange=()=>{st.sort=so.value;render()};
+ render();return {st,render};
+}
+
+/* ---------- test / bulucu ---------- */
+function quiz(root,c){const st={i:0,a:[]};
+ root.innerHTML=`<div class="wk-box wk-q" style="margin-top:clamp(28px,5vh,48px)"><div class="wk-prog"><i style="width:0"></i></div><div data-b aria-live="polite"></div></div>`;
+ const b=$(root,'[data-b]'),pg=$(root,'.wk-prog i');
+ const show=()=>{pg.style.width=(st.i/c.qs.length*100)+'%';
+  if(st.i>=c.qs.length){pg.style.width='100%';b.innerHTML=c.result(st.a)+`<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="wk-btn o" data-re>Testi baştan çöz</button></div>`;$(b,'[data-re]').onclick=()=>{st.i=0;st.a=[];show()};c.onResult&&c.onResult(st.a,b);return}
+  const q=c.qs[st.i];b.innerHTML=`<div class="wk-hint">Soru ${st.i+1} / ${c.qs.length}</div><h3 style="font-family:var(--k-serif);font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:6px 0 16px;font-weight:var(--k-hw,500)">${q.q}</h3><div class="wk-op" role="group" aria-label="${esc(q.q)}">${q.o.map((o,k)=>`<button type="button" class="wk-chip" data-o="${k}" style="min-height:52px">${o.t}</button>`).join('')}</div>${st.i?`<div style="margin-top:14px"><button type="button" class="wk-btn o" data-bk>‹ Geri</button></div>`:''}`;
+  $$(b,'[data-o]').forEach(x=>x.onclick=()=>{st.a[st.i]=q.o[+x.dataset.o];st.i++;show()});const bk=$(b,'[data-bk]');if(bk)bk.onclick=()=>{st.i--;st.a.pop();show()}};
+ show();return st;
+}
+
+/* ---------- oluşturucu (sipariş / paket) ---------- */
+function builder(root,c){const id=c.id;const st={};
+ root.innerHTML=`<div class="wk-g two"><div class="wk-box"><form novalidate data-f>${c.groups.map(g=>`<fieldset><legend>${g.label}${g.max?` <span class="wk-hint">(en fazla ${g.max})</span>`:''}</legend><div class="wk-op">${g.opts.map(o=>`<label><input type="${g.type==='check'?'checkbox':'radio'}" name="${id}-${g.id}" id="${id}-${g.id}-${o.id}" value="${o.id}"><span>${esc(o.ad)}${o.fiyat?` <small>+${tl(o.fiyat)}</small>`:o.txt?` <small>${o.txt}</small>`:''}</span></label>`).join('')}</div>${g.hint?`<div class="wk-hint">${g.hint}</div>`:''}</fieldset>`).join('')}
+  ${c.qty?`<fieldset><legend>${c.qty.label}</legend><input type="number" id="${id}-q" inputmode="numeric" min="${c.qty.min}" max="${c.qty.max}" value="${c.qty.def}" style="max-width:140px"></fieldset>`:''}
+  <div class="wk-err" role="alert" data-e></div></form><div class="wk-ok" aria-live="polite"></div></div>
+  <aside class="wk-box wk-sum" aria-live="polite"><div class="wk-k" style="margin:0">${c.sumLabel||'Toplam'}</div>${c.preview?`<div data-pv></div>`:''}<div class="wk-tt" data-tt>—</div><div data-tl></div><p class="wk-hint">${c.note||'Fiyatlar örnektir.'}</p><button type="button" class="wk-btn full" data-go>${c.confirm||'Siparişi oluştur (demo)'}</button></aside></div>`;
+ const f=$(root,'[data-f]');
+ c.groups.forEach(g=>{st[g.id]=g.type==='check'?(g.def||[]):(g.def||g.opts[0].id)});
+ const sel=g=>g.type==='check'?st[g.id].map(v=>g.opts.find(o=>o.id===v)):[g.opts.find(o=>o.id===st[g.id])];
+ const calc=()=>{const q=c.qty?parseInt($(f,'#'+id+'-q').value,10):1;let sum=c.base||0;const lines=[];
+  c.groups.forEach(g=>{const s=sel(g);sum+=s.reduce((a,o)=>a+(o.fiyat||0),0);lines.push([g.short||g.label,s.length?s.map(o=>o.ad).join(', '):'Yok'])});
+  if(c.extra)sum=c.extra(st,sum);return {q,unit:sum,total:sum*q,lines}};
+ const render=()=>{c.groups.forEach(g=>{$$(f,`[name=${id}-${g.id}]`).forEach(i=>{i.checked=g.type==='check'?st[g.id].includes(i.value):i.value===st[g.id];let ds=false;if(g.type==='check'&&g.max)ds=!i.checked&&st[g.id].length>=g.max;if(c.disable)ds=ds||c.disable(st,g,i.value);i.disabled=ds})});
+  const r=calc(),er=$(f,'[data-e]');const msg=c.check?c.check(st,r):'';const qOk=!c.qty||(r.q>=c.qty.min&&r.q<=c.qty.max);
+  er.textContent=msg||(qOk?'':`${c.qty.label}: ${c.qty.min}–${c.qty.max} arasında olmalı.`);
+  $(root,'[data-tt]').textContent=msg||!qOk?'—':(c.fmt?c.fmt(r.total):tl(r.total));
+  $(root,'[data-tl]').innerHTML=[...r.lines,...(c.qty?[[c.qty.label,r.q+(c.qty.unit||'')],['Birim fiyat',tl(r.unit)]]:[])].map(([k,v])=>`<div class="wk-ln"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
+  if(c.preview)$(root,'[data-pv]').innerHTML=c.preview(st);st._r=r;st._ok=!msg&&qOk};
+ f.addEventListener('change',e=>{const t=e.target,g=c.groups.find(x=>t.name===id+'-'+x.id);if(g){if(g.type==='check')st[g.id]=$$(f,`[name=${id}-${g.id}]:checked`).map(i=>i.value);else st[g.id]=t.value;if(c.onChange)c.onChange(st,g)}render()});
+ f.addEventListener('input',e=>{if(e.target.id===id+'-q')render()});
+ $(root,'[data-go]').onclick=()=>{render();if(!st._ok){$(f,'[data-e]').textContent=$(f,'[data-e]').textContent||'Seçimleri kontrol edin.';return}
+  const r=st._r;f.style.display='none';const {ok}=okScreen($(root,'.wk-box'),c.okTitle||'Demo sipariş oluşturuldu',[...r.lines,...(c.qty?[[c.qty.label,r.q+(c.qty.unit||'')]]:[]),[c.totalLabel||'Toplam (örnek)',c.fmt?c.fmt(r.total):tl(r.total)]],c.code||'SP',c.okNote);
+  $(root,'[data-go]').disabled=true;$(ok,'[data-rs]').onclick=()=>{ok.classList.remove('on');f.style.display='';$(root,'[data-go]').disabled=false};ok.scrollIntoView({behavior:'smooth',block:'center'})};
+ render();return {st,render};
+}
+
+/* ---------- demo sepet ---------- */
+function cart(root,c){const st={items:[]};
+ root.innerHTML=`<div class="wk-box wk-sum"><div class="wk-k" style="margin:0">Sepet <span class="wk-tag" data-n>0</span></div><div class="wk-cart" data-l aria-live="polite"></div><div class="wk-ln"><span>Toplam (örnek)</span><span data-t>0 ₺</span></div><button type="button" class="wk-btn full" data-go>Siparişi tamamla (demo)</button><div class="wk-err" role="alert" data-e></div><div class="wk-ok" aria-live="polite"></div><p class="wk-hint">${c.note||'Demo sepettir: ödeme alınmaz, sipariş gönderilmez.'}</p></div>`;
+ const render=()=>{$(root,'[data-n]').textContent=st.items.reduce((a,i)=>a+i.q,0);
+  $(root,'[data-l]').innerHTML=st.items.length?st.items.map((i,k)=>`<div class="wk-ln"><span>${esc(i.ad)}${i.v?` <small class="wk-hint">${esc(i.v)}</small>`:''} × ${i.q}</span><span>${tl(i.fiyat*i.q)} <button type="button" class="wk-chip" data-rm="${k}" aria-label="${esc(i.ad)} sepetten çıkar" style="min-height:32px;padding:0 10px;margin-left:6px">×</button></span></div>`).join(''):'<div class="wk-hint">Sepet boş.</div>';
+  $(root,'[data-t]').textContent=tl(st.items.reduce((a,i)=>a+i.fiyat*i.q,0))};
+ root.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){st.items.splice(+b.dataset.rm,1);render()}});
+ $(root,'[data-go]').onclick=()=>{const er=$(root,'[data-e]');if(!st.items.length)return er.textContent='Önce sepete ürün ekleyin.';er.textContent='';
+  const {ok}=okScreen(root,'Demo sipariş oluşturuldu',[...st.items.map(i=>[i.ad+(i.v?' ('+i.v+')':'')+' × '+i.q,tl(i.fiyat*i.q)]),['Toplam (örnek)',tl(st.items.reduce((a,i)=>a+i.fiyat*i.q,0))]],c.code||'SP','Bu bir demodur: ödeme alınmadı, sipariş gönderilmedi.');
+  $(ok,'[data-rs]').onclick=()=>{ok.classList.remove('on');st.items=[];render()}};
+ render();
+ return {add:(it)=>{const ex=st.items.find(i=>i.ad===it.ad&&i.v===it.v);if(ex)ex.q++;else st.items.push({...it,q:1});render()},st};
+}
+
+/* ---------- hareket: GSAP + Lenis varsa ---------- */
+function motion(opt){opt=opt||{};const els=$$(document,'.wk-rv');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const show=e=>{e.style.transition='opacity .8s,transform .8s';e.style.opacity=1;e.style.transform='none'};
+ if(rm){els.forEach(e=>{e.style.opacity=1;e.style.transform='none'});return}
+ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis&&opt.lenis!==false&&!window.__lenisOn&&!matchMedia('(pointer:coarse)').matches){const l=new Lenis({duration:1.1,smoothWheel:true});window.__lenis=l;window.__lenisOn=1;l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0);
+   $$(document,'a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length>1&&document.querySelector(t)){e.preventDefault();l.scrollTo(t,{offset:-70})}}))}
+  ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.1})})}
+ else if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){show(x.target);io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}
+ else els.forEach(show);
+ setTimeout(()=>els.forEach(e=>{if(getComputedStyle(e).opacity==='0'&&e.getBoundingClientRect().top<innerHeight)show(e)}),2500)}
+
+return {tl,esc,today,ymd,hash,trDate,booking,loan,filter,quiz,builder,cart,motion};
+})();
+
+</script>
+<script>
+{
+WK.builder(document.getElementById('fiyat-w'),{id:'df',sumLabel:'Tahmini tutar',confirm:'Ön teklif oluştur (demo)',okTitle:'Demo ön teklif oluşturuldu',code:'NKT',totalLabel:'Tahmini tutar (örnek)',
+ groups:[{id:'t',label:'Tedavi',opts:[{id:'imp',ad:'İmplant',fiyat:22000},{id:'kanal',ad:'Kanal tedavisi',fiyat:4500},{id:'dolgu',ad:'Kompozit dolgu',fiyat:1800},{id:'zirk',ad:'Zirkonyum kaplama',fiyat:7500},{id:'beyaz',ad:'Diş beyazlatma',fiyat:6000},{id:'temiz',ad:'Diş taşı temizliği',fiyat:1500}]}],
+ qty:{label:'Diş / seans adedi',min:1,max:16,def:1},
+ check:(s,r)=>s.t==='beyaz'&&r.q>2?'Beyazlatma en fazla 2 seans olarak hesaplanır.':''});
+WK.booking(document.getElementById('online-randevu-w'),{id:'dr',svLabel:'Bölüm',services:[{id:'muayene',ad:'Genel muayene',fiyat:500},{id:'implant',ad:'İmplant görüşmesi',fiyat:0,fiyatTxt:'Ücretsiz'},{id:'ortodonti',ad:'Ortodonti',fiyat:600},{id:'cocuk',ad:'Çocuk diş hekimliği',fiyat:500}],
+ staff:[{id:'f',ad:'İlk boş hekim'},{id:'d1',ad:'Dt. Selin A.'},{id:'d2',ad:'Dt. Emre K.'},{id:'d3',ad:'Dt. Zeynep T.'}],staffLabel:'Hekim',open:9,close:18,step:30,slotDk:30,closed:[0],busy:45,
+ totalLabel:'Muayene ücreti (örnek)',priceTxt:p=>p?WK.tl(p):'Ücretsiz',confirm:'Randevu oluştur (demo)',code:'NKT',note:'Ücretler ve boş saatler örnektir. Pazar kapalı (örnek).'});
+}
+WK.motion();
+</script>
+<div class="wk-demo" aria-hidden="true">WEBORA DEMO</div>
+</body>
+</html>
