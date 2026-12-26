@@ -26,10 +26,10 @@ nav ul a:hover{color:var(--or)}
 .btn.d{background:#111;color:#fff}
 .btn.l:hover{background:#fff}
 /* TOUR */
-#tour{height:520vh;position:relative}
+#tour{height:640vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#ddd}
 .shot{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot img,.shot video{width:100%;height:100%;object-fit:cover;display:block}
 .shot.on{opacity:1}
 .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%);pointer-events:none}
 .hero-t{position:absolute;left:4vw;top:50%;transform:translateY(-38%);max-width:640px;transition:opacity .5s,transform .5s}
@@ -119,7 +119,7 @@ footer{padding:30px 4vw;display:flex;justify-content:space-between;font-size:12p
 
 <section id="tour">
   <div class="stage">
-    <div class="shot on" data-i="0"><img src="img/webora-spor-h1.jpg" alt="Salon koridoru"></div>
+    <div class="shot on" data-i="0"><video id="tv" src="img/webora-spor-tur.mp4" poster="img/webora-spor-h1.jpg" muted playsinline preload="auto"></video></div>
     <div class="shot" data-i="1"><img src="img/webora-spor-h2.jpg" alt="Kablo kulesi"></div>
     <div class="shot" data-i="2"><img src="img/webora-spor-h3.jpg" alt="Kablo kulesinde antrenman"></div>
     <div class="shot" data-i="3"><img src="img/webora-spor-h4.jpg" alt="Flywheel platformu"></div>
@@ -179,7 +179,7 @@ footer{padding:30px 4vw;display:flex;justify-content:space-between;font-size:12p
 
 <script>
 const tour=document.getElementById('tour'),shots=[...document.querySelectorAll('.shot')],cards=[...document.querySelectorAll('.card')],ht=document.getElementById('ht'),dots=[...document.querySelectorAll('.dots i')],chips=[...document.querySelectorAll('.chip')];
-const N=shots.length;
+const N=shots.length,tv=document.getElementById('tv');
 function tick(){
   const r=tour.getBoundingClientRect(),tot=tour.offsetHeight-innerHeight;
   const p=Math.min(Math.max(-r.top/tot,0),.9999);
@@ -188,6 +188,7 @@ function tick(){
     let o=0,sc=1;
     if(k===i){o=(t>.8&&i<N-1)?1-(t-.8)/.2:1;sc=1+t*.22}
     else if(k===i+1&&t>.8){o=(t-.8)/.2;sc=1+(t-.8)*.15}
+    if(k===0){sc=1;if(tv.duration){const want=(i===0?Math.min(t/.8,1):1)*(tv.duration-.05);if(Math.abs(tv.currentTime-want)>.04)tv.currentTime=want}}
     s.style.opacity=o;s.style.transform='scale('+sc+')';
   });
   ht.classList.toggle('hide',p>.12);
