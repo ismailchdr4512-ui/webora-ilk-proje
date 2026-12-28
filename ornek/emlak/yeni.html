@@ -220,6 +220,7 @@ html,body{overflow-x:clip}
 .wk-demo{position:fixed;left:12px;bottom:12px;z-index:60;font:800 12px/1 system-ui,sans-serif;letter-spacing:.08em;background:#111;color:#fff;padding:8px 10px;border-radius:20px;opacity:.85;pointer-events:none}
 
 .wk{--k-bg:#0e0f10;--k-bg2:#141618;--k-card:#17191b;--k-ink:#f3f2ef;--k-mute:#a3a5a8;--k-acc:#d8ff5a;--k-acc-ink:#0e0f10;--k-line:rgba(255,255,255,.12);--k-serif:'Inter Tight',sans-serif;--k-sans:'Inter Tight',sans-serif;--k-hw:600;--k-r:18px}
+#takas .wk-tt{font-size:clamp(28px,4vw,42px)}
 </style>
 </head>
 <body>
@@ -378,7 +379,7 @@ function booking(root,c){
   if(!st.day)return er.textContent='Bir gün seçin.';if(!st.slot)return er.textContent='Boş bir saat seçin.';
   f.style.display='none';const p=price();const {ok}=okScreen($(root,'.wk-box'),c.okTitle||'Demo randevu oluşturuldu',[...st.lines,[c.totalLabel||'Tahmini tutar (örnek)',c.priceTxt?c.priceTxt(p,st):tl(p)]],c.code||'RD',c.okNote);
   $(root,'[data-go]').disabled=true;$(ok,'[data-rs]').onclick=()=>{ok.classList.remove('on');f.style.display='';$(root,'[data-go]').disabled=false;st.day=null;st.slot=null;render()};
-  ok.scrollIntoView({behavior:'smooth',block:'center'})};
+  (window.__lenis?window.__lenis.scrollTo(ok,{offset:-120}):ok.scrollIntoView({behavior:'smooth',block:'center'}))};
  if(c.staff)st.staff=c.staff[0].id;if(c.defaultSv)st.sv=c.defaultSv.slice();render();
  return {st,render,set:(k,v)=>{st[k]=v;render()}};
 }
@@ -456,7 +457,7 @@ function builder(root,c){const id=c.id;const st={};
  f.addEventListener('input',e=>{if(e.target.id===id+'-q')render()});
  $(root,'[data-go]').onclick=()=>{render();if(!st._ok){$(f,'[data-e]').textContent=$(f,'[data-e]').textContent||'Seçimleri kontrol edin.';return}
   const r=st._r;f.style.display='none';const {ok}=okScreen($(root,'.wk-box'),c.okTitle||'Demo sipariş oluşturuldu',[...r.lines,...(c.qty?[[c.qty.label,r.q+(c.qty.unit||'')]]:[]),[c.totalLabel||'Toplam (örnek)',c.fmt?c.fmt(r.total):tl(r.total)]],c.code||'SP',c.okNote);
-  $(root,'[data-go]').disabled=true;$(ok,'[data-rs]').onclick=()=>{ok.classList.remove('on');f.style.display='';$(root,'[data-go]').disabled=false};ok.scrollIntoView({behavior:'smooth',block:'center'})};
+  $(root,'[data-go]').disabled=true;$(ok,'[data-rs]').onclick=()=>{ok.classList.remove('on');f.style.display='';$(root,'[data-go]').disabled=false};(window.__lenis?window.__lenis.scrollTo(ok,{offset:-120}):ok.scrollIntoView({behavior:'smooth',block:'center'}))};
  render();return {st,render};
 }
 

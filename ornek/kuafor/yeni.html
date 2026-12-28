@@ -191,11 +191,12 @@ html,body{overflow-x:clip}
 .wk-demo{position:fixed;left:12px;bottom:12px;z-index:60;font:800 12px/1 system-ui,sans-serif;letter-spacing:.08em;background:#111;color:#fff;padding:8px 10px;border-radius:20px;opacity:.85;pointer-events:none}
 
 .wk{--k-bg:#efe6da;--k-bg2:#e7dccd;--k-card:#fbf7f1;--k-ink:#1c1612;--k-mute:#6f6152;--k-acc:#1c1612;--k-acc-ink:#f3ece2;--k-acc2:#8a6a3a;--k-line:rgba(28,22,18,.14);--k-serif:'Cormorant Garamond',serif;--k-sans:Jost,sans-serif;--k-hw:400;--k-r:6px}
+#takas .wk-tt{font-size:clamp(28px,4vw,42px)}
 </style>
 </head>
 <body>
 <div class="ann"><span>Isparta · Merkez</span><span>Isparta'nın premium saç & güzellik stüdyosu</span><a href="#randevu">Randevu al ›</a></div>
-<nav id="nv"><a class="logo" href="#">LÂL</a><div class="l"><a class="on" href="#">Ana sayfa</a><a href="#hizmetler">Hizmetler</a><a href="#galeri">Galeri</a><a href="#studyo">Stüdyo</a><a href="#online-randevu">Online randevu</a></div><div class="r"><a href="#iletisim">İletişim</a><a class="pill" href="#online-randevu">Randevu</a></div></nav>
+<nav id="nv"><a class="logo" href="#">LÂL</a><div class="l"><a class="on" href="#">Ana sayfa</a><a href="#hizmetler">Hizmetler</a><a href="#galeri">Galeri</a><a href="#studyo">Stüdyo</a><a href="#online-randevu">Saat seç</a></div><div class="r"><a href="#iletisim">İletişim</a><a class="pill" href="#online-randevu">Randevu</a></div></nav>
 
 <header class="hero" id="hero">
  <div class="sl on"><img src="img/webora-kuafor-h1.jpg" alt=""></div>
@@ -372,7 +373,7 @@ function booking(root,c){
   if(!st.day)return er.textContent='Bir gün seçin.';if(!st.slot)return er.textContent='Boş bir saat seçin.';
   f.style.display='none';const p=price();const {ok}=okScreen($(root,'.wk-box'),c.okTitle||'Demo randevu oluşturuldu',[...st.lines,[c.totalLabel||'Tahmini tutar (örnek)',c.priceTxt?c.priceTxt(p,st):tl(p)]],c.code||'RD',c.okNote);
   $(root,'[data-go]').disabled=true;$(ok,'[data-rs]').onclick=()=>{ok.classList.remove('on');f.style.display='';$(root,'[data-go]').disabled=false;st.day=null;st.slot=null;render()};
-  ok.scrollIntoView({behavior:'smooth',block:'center'})};
+  (window.__lenis?window.__lenis.scrollTo(ok,{offset:-120}):ok.scrollIntoView({behavior:'smooth',block:'center'}))};
  if(c.staff)st.staff=c.staff[0].id;if(c.defaultSv)st.sv=c.defaultSv.slice();render();
  return {st,render,set:(k,v)=>{st[k]=v;render()}};
 }
@@ -450,7 +451,7 @@ function builder(root,c){const id=c.id;const st={};
  f.addEventListener('input',e=>{if(e.target.id===id+'-q')render()});
  $(root,'[data-go]').onclick=()=>{render();if(!st._ok){$(f,'[data-e]').textContent=$(f,'[data-e]').textContent||'Seçimleri kontrol edin.';return}
   const r=st._r;f.style.display='none';const {ok}=okScreen($(root,'.wk-box'),c.okTitle||'Demo sipariş oluşturuldu',[...r.lines,...(c.qty?[[c.qty.label,r.q+(c.qty.unit||'')]]:[]),[c.totalLabel||'Toplam (örnek)',c.fmt?c.fmt(r.total):tl(r.total)]],c.code||'SP',c.okNote);
-  $(root,'[data-go]').disabled=true;$(ok,'[data-rs]').onclick=()=>{ok.classList.remove('on');f.style.display='';$(root,'[data-go]').disabled=false};ok.scrollIntoView({behavior:'smooth',block:'center'})};
+  $(root,'[data-go]').disabled=true;$(ok,'[data-rs]').onclick=()=>{ok.classList.remove('on');f.style.display='';$(root,'[data-go]').disabled=false};(window.__lenis?window.__lenis.scrollTo(ok,{offset:-120}):ok.scrollIntoView({behavior:'smooth',block:'center'}))};
  render();return {st,render};
 }
 
